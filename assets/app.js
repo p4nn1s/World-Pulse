@@ -17,7 +17,9 @@
 
   const PAGE_SIZE = 10;
   const READ_KEY = 'wp_read_ids_v1';
-  const SAVED_KEY = 'wp_saved_ids_v1';
+  const LEGACY_SAVED_KEY = 'wp_saved_ids_v1';
+  const SAVED_MAP_KEY = 'wp_saved_articles_v2';
+  const UNSAVED_HISTORY_KEY = 'wp_unbookmarked_history_v1';
 
   const loadIdSet = (key) => {
     try {
@@ -27,15 +29,65 @@
     }
   };
   const saveIdSet = (key, set, maxSize = 400) => {
-    const arr = Array.from(set).slice(-maxSize);
-    localStorage.setItem(key, JSON.stringify(arr));
+    try {
+      const arr = Array.from(set).slice(-maxSize);
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch {}
   };
+  const loadJsonMap = (key) => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(key) || '{}');
+      return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+    } catch {
+      return {};
+    }
+  };
+  const saveJsonMap = (key, mapObj) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(mapObj));
+    } catch {
+      try {
+        const entries = Object.entries(mapObj).sort(
+          (a, b) => (b[1].savedAt || b[1].unbookmarkedAt || 0) - (a[1].savedAt || a[1].unbookmarkedAt || 0)
+        );
+        const trimmed = Object.fromEntries(entries.slice(0, 120));
+        localStorage.setItem(key, JSON.stringify(trimmed));
+      } catch {}
+    }
+  };
+
+  function snapshotArticle(a) {
+    return {
+      id: a.id,
+      category: a.category,
+      source: a.source,
+      source_tier: a.source_tier || '',
+      origin_tag: a.origin_tag || '国际',
+      url: a.url,
+      published_cst: a.published_cst || '',
+      published_date: a.published_date || '',
+      published_ts: a.published_ts || 0,
+      region_zh: a.region_zh || '全球',
+      lat: a.lat,
+      lon: a.lon,
+      title_en: a.title_en || '',
+      title_zh: a.title_zh || a.title_en || '',
+      tldr: a.tldr || '',
+      fact_detail: a.fact_detail || a.summary_en || '',
+      context_impact: a.context_impact || '',
+      outlook_prediction: a.outlook_prediction || '',
+      terms: Array.isArray(a.terms) ? a.terms : [],
+      also_reported: Array.isArray(a.also_reported) ? a.also_reported : [],
+    };
+  }
 
   const state = {
     briefing: null,
     archive: { retention_days: 14, articles: [] },
     readIds: loadIdSet(READ_KEY),
-    savedIds: loadIdSet(SAVED_KEY),
+    savedMap: loadJsonMap(SAVED_MAP_KEY),
+    unbookmarkedMap: loadJsonMap(UNSAVED_HISTORY_KEY),
+    pendingFeedRefreshOnReaderClose: false,
     activeCat: 'featured',
     activeOrigin: 'all',
     activeHistoryDate: 'all',
@@ -112,7 +164,9 @@
 
   const articles = state.briefing.articles || [];
   const archiveArticles = state.archive.articles || [];
-  explainer.registerArticleTerms([...articles, ...archiveArticles]);
+  migrateLegacySavedIds([...articles, ...archiveArticles]);
+  pruneUnbookmarkedHistory();
+  registerAllKnownTerms();
 
   renderHeader(state.briefing);
   renderExecSummary(state.briefing);
@@ -166,19 +220,96 @@
     updateUnreadHint();
   }
 
-  function toggleSaved(articleId) {
+  function migrateLegacySavedIds(knownList) {
+    const legacy = loadIdSet(LEGACY_SAVED_KEY);
+    if (!legacy.size) return;
+    const byId = new Map(knownList.map((a) => [a.id, a]));
+    let changed = false;
+    legacy.forEach((id) => {
+      if (!state.savedMap[id] && byId.has(id)) {
+        state.savedMap[id] = { ...snapshotArticle(byId.get(id)), savedAt: Date.now() };
+        changed = true;
+      }
+    });
+    if (changed) saveJsonMap(SAVED_MAP_KEY, state.savedMap);
+    try { localStorage.removeItem(LEGACY_SAVED_KEY); } catch {}
+  }
+
+  function pruneUnbookmarkedHistory() {
+    const days = state.archive?.retention_days || 14;
+    const windowMs = days * 86400 * 1000;
+    const now = Date.now();
+    let changed = false;
+    for (const [id, item] of Object.entries(state.unbookmarkedMap)) {
+      const ts = Number(item?.unbookmarkedAt || 0);
+      if (!ts || now - ts > windowMs || state.savedMap[id]) {
+        delete state.unbookmarkedMap[id];
+        changed = true;
+      }
+    }
+    if (changed) saveJsonMap(UNSAVED_HISTORY_KEY, state.unbookmarkedMap);
+  }
+
+  function registerAllKnownTerms() {
+    explainer.registerArticleTerms([
+      ...(state.briefing?.articles || []),
+      ...(state.archive?.articles || []),
+      ...Object.values(state.savedMap),
+      ...Object.values(state.unbookmarkedMap),
+    ]);
+  }
+
+  function findArticleById(articleId) {
+    if (!articleId) return null;
+    for (const a of state.briefing?.articles || []) if (a.id === articleId) return a;
+    for (const a of state.archive?.articles || []) if (a.id === articleId) return a;
+    if (state.savedMap[articleId]) return state.savedMap[articleId];
+    if (state.unbookmarkedMap[articleId]) return state.unbookmarkedMap[articleId];
+    return null;
+  }
+
+  function isArticleSaved(articleId) {
+    return Boolean(articleId && state.savedMap[articleId]);
+  }
+
+  function toggleSaved(articleId, { fromReader = false } = {}) {
     if (!articleId) return false;
-    const nowSaved = !state.savedIds.has(articleId);
-    if (nowSaved) state.savedIds.add(articleId);
-    else state.savedIds.delete(articleId);
-    saveIdSet(SAVED_KEY, state.savedIds);
+    const currentlySaved = isArticleSaved(articleId);
+    const nowSaved = !currentlySaved;
+
+    if (nowSaved) {
+      const art = findArticleById(articleId);
+      if (!art) return false;
+      state.savedMap[articleId] = { ...snapshotArticle(art), savedAt: Date.now() };
+      if (state.unbookmarkedMap[articleId]) {
+        delete state.unbookmarkedMap[articleId];
+        saveJsonMap(UNSAVED_HISTORY_KEY, state.unbookmarkedMap);
+      }
+      saveJsonMap(SAVED_MAP_KEY, state.savedMap);
+    } else {
+      const art = state.savedMap[articleId] || findArticleById(articleId);
+      delete state.savedMap[articleId];
+      saveJsonMap(SAVED_MAP_KEY, state.savedMap);
+      if (art) {
+        state.unbookmarkedMap[articleId] = { ...snapshotArticle(art), unbookmarkedAt: Date.now() };
+        saveJsonMap(UNSAVED_HISTORY_KEY, state.unbookmarkedMap);
+      }
+    }
+
+    registerAllKnownTerms();
+    renderHistoryDatePills();
     updateTabCounts();
-    if (state.activeCat === 'saved') renderFeed();
-    else {
-      document.querySelectorAll(`.card-save-btn[data-save-id="${CSS.escape(articleId)}"]`).forEach((btn) => {
-        btn.classList.toggle('saved', nowSaved);
-        btn.textContent = nowSaved ? '★' : '☆';
-      });
+
+    document.querySelectorAll(`.card-save-btn[data-save-id="${CSS.escape(articleId)}"]`).forEach((btn) => {
+      btn.classList.toggle('saved', nowSaved);
+      btn.textContent = nowSaved ? '★' : '☆';
+      btn.title = nowSaved ? '取消收藏' : '收藏稍后读';
+    });
+
+    if (fromReader) {
+      state.pendingFeedRefreshOnReaderClose = true;
+    } else if (state.activeCat === 'saved' || state.activeCat === 'history') {
+      renderFeed();
     }
     return nowSaved;
   }
@@ -303,20 +434,63 @@
       .join('');
   }
 
+  function getSavedArticles() {
+    const serverById = new Map();
+    for (const a of [...(state.briefing?.articles || []), ...(state.archive?.articles || [])]) {
+      if (a.id && !serverById.has(a.id)) serverById.set(a.id, a);
+    }
+    return Object.values(state.savedMap)
+      .map((saved) => {
+        const fresh = serverById.get(saved.id);
+        return fresh ? { ...fresh, savedAt: saved.savedAt } : saved;
+      })
+      .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  }
+
+  function getHistoryArticles() {
+    pruneUnbookmarkedHistory();
+    const activeIds = new Set((state.briefing?.articles || []).map((a) => a.id));
+    const map = new Map();
+
+    for (const a of state.archive?.articles || []) {
+      if (!a.id || activeIds.has(a.id)) continue;
+      map.set(a.id, { ...a });
+    }
+
+    for (const [id, item] of Object.entries(state.unbookmarkedMap)) {
+      if (!id || activeIds.has(id) || state.savedMap[id]) continue;
+      const existing = map.get(id);
+      if (existing) {
+        existing._unbookmarkedAt = item.unbookmarkedAt;
+      } else {
+        map.set(id, { ...item, _unbookmarkedAt: item.unbookmarkedAt });
+      }
+    }
+
+    return Array.from(map.values()).sort((a, b) => {
+      const ta = Math.max(Number(a.published_ts || 0), Math.floor((a._unbookmarkedAt || 0) / 1000));
+      const tb = Math.max(Number(b.published_ts || 0), Math.floor((b._unbookmarkedAt || 0) / 1000));
+      return tb - ta;
+    });
+  }
+
   function renderHistoryDatePills() {
     const ruleEl = document.getElementById('history-rule-text');
     const days = state.archive.retention_days || 14;
-    if (ruleEl) ruleEl.textContent = `收录 2 天前至 ${days} 天内简报 · 超期自动清理`;
+    if (ruleEl) ruleEl.textContent = `保留 2~${days} 天历史简报 · 取消收藏重置 ${days} 天找回期`;
 
     const wrap = document.getElementById('history-date-pills');
     if (!wrap) return;
-    const list = state.archive.articles || [];
+    const list = getHistoryArticles();
     const dateCounts = new Map();
     for (const a of list) {
       const d = a.published_date || (a.published_cst ? a.published_cst.slice(0, 5) : '过往');
       dateCounts.set(d, (dateCounts.get(d) || 0) + 1);
     }
     const dates = Array.from(dateCounts.keys()).sort((a, b) => (a < b ? 1 : -1));
+    if (state.activeHistoryDate !== 'all' && !dateCounts.has(state.activeHistoryDate)) {
+      state.activeHistoryDate = 'all';
+    }
     const pills = [
       `<button class="history-date-pill ${state.activeHistoryDate === 'all' ? 'active' : ''}" data-date="all">全部日期 ${list.length}</button>`,
       ...dates.map((dt) => {
@@ -335,19 +509,10 @@
     });
   }
 
-  function getAllUniqueArticles() {
-    const map = new Map();
-    for (const a of [...(state.briefing?.articles || []), ...(state.archive?.articles || [])]) {
-      if (a.id && !map.has(a.id)) map.set(a.id, a);
-    }
-    return Array.from(map.values());
-  }
-
   function updateTabCounts() {
     const list = state.briefing?.articles || [];
-    const archList = state.archive?.articles || [];
-    const allMap = getAllUniqueArticles();
-    const savedCount = allMap.filter((a) => state.savedIds.has(a.id)).length;
+    const historyList = getHistoryArticles();
+    const savedCount = Object.keys(state.savedMap).length;
     const counts = {
       featured: list.filter((a) => a.featured).length || Math.min(15, list.length),
       military: list.filter((a) => a.category === 'military').length,
@@ -356,7 +521,7 @@
       gaming: list.filter((a) => a.category === 'gaming').length,
       entertainment: list.filter((a) => a.category === 'entertainment').length,
       all: list.length,
-      history: archList.length,
+      history: historyList.length,
       saved: savedCount,
     };
     const names = {
@@ -381,9 +546,9 @@
     const isHistory = state.activeCat === 'history';
     const isSaved = state.activeCat === 'saved';
     const list = isSaved
-      ? getAllUniqueArticles().filter((a) => state.savedIds.has(a.id))
+      ? getSavedArticles()
       : isHistory
-      ? state.archive.articles || []
+      ? getHistoryArticles()
       : state.briefing.articles || [];
     const q = state.searchQuery.trim().toLowerCase();
 
@@ -412,18 +577,25 @@
     const title = a.title_zh || a.title_en;
     const tldr = a.tldr || (a.fact_detail || a.summary_en || '').slice(0, 72);
     const isRead = state.readIds.has(a.id);
-    const isSaved = state.savedIds.has(a.id);
+    const isSaved = isArticleSaved(a.id);
     const origTag = a.origin_tag || '';
     const origCls = origTag === '国内' ? 'origin-badge-cn' : origTag === '台湾' ? 'origin-badge-tw' : '';
     const origBadge = origTag && origTag !== '国际'
       ? `<span class="origin-badge ${origCls}">${escapeHtml(origTag)}</span>`
       : '';
     const also = Array.isArray(a.also_reported) ? a.also_reported : [];
-    const alsoHtml = also.length
-      ? `<span class="also-reported-pill">同题 · ${escapeHtml(also.map((x) => x.source).slice(0, 2).join(' / '))}${also.length > 2 ? ` +${also.length - 2}` : ''}</span>`
-      : isRead
-      ? `<span class="read-badge">已读</span>`
-      : '';
+    const daysTotal = state.archive?.retention_days || 14;
+    let leftBadgeHtml = '';
+    if (state.activeCat === 'history' && a._unbookmarkedAt) {
+      const remDays = Math.max(1, Math.ceil((daysTotal * 86400 * 1000 - (Date.now() - a._unbookmarkedAt)) / (86400 * 1000)));
+      leftBadgeHtml = `<span class="recovery-badge">已取消收藏 · 剩余 ${remDays} 天可找回</span>`;
+    } else if (state.activeCat === 'saved') {
+      leftBadgeHtml = `<span class="saved-perm-badge">永久保留</span>`;
+    } else if (also.length) {
+      leftBadgeHtml = `<span class="also-reported-pill">同题 · ${escapeHtml(also.map((x) => x.source).slice(0, 2).join(' / '))}${also.length > 2 ? ` +${also.length - 2}` : ''}</span>`;
+    } else if (isRead) {
+      leftBadgeHtml = `<span class="read-badge">已读</span>`;
+    }
 
     return `
       <article class="intel-card ${isRead ? 'is-read' : ''}" data-article-id="${escapeHtml(a.id)}" data-idx="${idx}">
@@ -439,7 +611,7 @@
         <h2 class="card-title">${escapeHtml(title)}</h2>
         <p class="card-tldr">${escapeHtml(tldr)}</p>
         <div class="card-bottom-row">
-          <div class="card-left-meta">${alsoHtml}</div>
+          <div class="card-left-meta">${leftBadgeHtml}</div>
           <div class="card-right-links">
             <button class="card-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${escapeHtml(a.id)}" title="${isSaved ? '取消收藏' : '收藏稍后读'}" aria-label="收藏">${isSaved ? '★' : '☆'}</button>
             <a class="card-src-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">原文 ↗</a>
@@ -543,7 +715,7 @@
     const catLabel = CAT_LABELS[a.category] || '综合';
     metaPill.innerHTML = `<span class="cat-dot cat-dot-${escapeHtml(a.category)}"></span><span>${catLabel} · ${escapeHtml(a.region_zh || '全球')}</span>`;
 
-    const isSaved = state.savedIds.has(a.id);
+    const isSaved = isArticleSaved(a.id);
     if (saveBtn) {
       saveBtn.classList.toggle('saved', isSaved);
       saveBtn.textContent = isSaved ? '★' : '☆';
@@ -653,6 +825,12 @@
     backdropEl.classList.add('hidden');
     const anyOpen = document.querySelector('.sheet-backdrop:not(.hidden)');
     if (!anyOpen) document.body.style.overflow = '';
+    if (backdropEl.id === 'reader-backdrop' && state.pendingFeedRefreshOnReaderClose) {
+      state.pendingFeedRefreshOnReaderClose = false;
+      if (state.activeCat === 'saved' || state.activeCat === 'history') {
+        renderFeed();
+      }
+    }
   }
 
   function bindReaderSheet() {
@@ -676,7 +854,7 @@
     });
     document.getElementById('btn-reader-save')?.addEventListener('click', (e) => {
       const aid = e.currentTarget.dataset.articleId;
-      const nowSaved = toggleSaved(aid);
+      const nowSaved = toggleSaved(aid, { fromReader: true });
       e.currentTarget.classList.toggle('saved', nowSaved);
       e.currentTarget.textContent = nowSaved ? '★' : '☆';
     });

@@ -850,6 +850,23 @@ html.is-standalone .sticky-nav-wrap {
   color: var(--text-muted);
 }
 
+.saved-perm-badge {
+  font-size: 10.5px;
+  color: var(--term-color);
+  background: var(--term-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.recovery-badge {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-hairline);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
 .card-right-links {
   display: inline-flex;
   align-items: center;
