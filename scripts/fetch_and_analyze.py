@@ -433,6 +433,13 @@ def detect_llm_config():
             "base_url": "https://api.siliconflow.cn/v1",
             "model": os.environ.get("SILICONFLOW_MODEL", "Qwen/Qwen2.5-7B-Instruct").strip(),
         }
+    if os.environ.get("ZHIPU_API_KEY"):
+        return {
+            "provider": "openai",
+            "api_key": os.environ["ZHIPU_API_KEY"].strip(),
+            "base_url": "https://open.bigmodel.cn/api/paas/v4",
+            "model": os.environ.get("ZHIPU_MODEL", "glm-4-flash").strip(),
+        }
     if os.environ.get("GROQ_API_KEY"):
         return {
             "provider": "openai",
@@ -482,13 +489,27 @@ def call_llm_json(prompt, cfg):
     return json.loads(match.group(1) if match else cleaned)
 
 
-def enrich_articles_with_ai(articles, cfg):
+def enrich_articles_with_ai(articles, cfg, existing_cache=None):
     if not cfg or not articles:
         return None
 
+    existing_cache = existing_cache or {}
+    to_translate = []
+    reused_count = 0
+    for a in articles:
+        prev = existing_cache.get(a["id"])
+        if prev and prev.get("fact_detail") and prev.get("context_impact") and prev.get("tldr"):
+            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "context_impact", "outlook_prediction", "terms"):
+                if prev.get(k):
+                    a[k] = prev[k]
+            reused_count += 1
+        else:
+            to_translate.append(a)
+    print(f"[INFO] Incremental AI cache: reused={reused_count}, new_to_translate={len(to_translate)}")
+
     enriched_map = {}
-    for i in range(0, len(articles), 8):
-        chunk = articles[i : i + 8]
+    for i in range(0, len(to_translate), 8):
+        chunk = to_translate[i : i + 8]
         slim_input = [
             {
                 "id": a["id"],
@@ -545,7 +566,7 @@ def enrich_articles_with_ai(articles, cfg):
         except Exception as e:
             print(f"[WARN] AI batch {i} failed: {e}", file=sys.stderr)
 
-    for a in articles:
+    for a in to_translate:
         en = enriched_map.get(a["id"])
         if en:
             a["region_zh"] = en.get("region_zh") or a["region_zh"]
@@ -823,7 +844,7 @@ def main():
     exec_summary = None
     if cfg:
         print(f"[INFO] Running free AI deep Chinese analysis via {cfg['provider']} ({cfg['model']})...")
-        exec_summary = enrich_articles_with_ai(articles, cfg)
+        exec_summary = enrich_articles_with_ai(articles, cfg, existing_cache)
     else:
         print("[INFO] No LLM API key detected in env; reusing cached Chinese items and native CN/TW feeds.")
         for a in articles:
