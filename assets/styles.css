@@ -107,6 +107,40 @@ html, body {
   padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px calc(env(safe-area-inset-bottom, 20px) + 74px);
 }
 
+/* iPhone Home Screen Standalone PWA: clear Dynamic Island + iOS top progressive blur zone cleanly */
+html.is-standalone .app-shell,
+.standalone-shell-pad {
+  padding-top: max(calc(env(safe-area-inset-top, 44px) + 32px), 74px);
+}
+html.is-standalone body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg-page);
+  z-index: 30;
+  pointer-events: none;
+}
+
+@media (display-mode: standalone) {
+  .app-shell {
+    padding-top: max(calc(env(safe-area-inset-top, 44px) + 32px), 74px);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg-page);
+    z-index: 30;
+    pointer-events: none;
+  }
+}
+
 /* Top Bar — spacious, crisp, never clipped by iOS top chrome */
 .top-bar {
   position: relative;
@@ -423,6 +457,14 @@ html, body {
   padding: 6px 14px;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s;
+}
+html.is-standalone .sticky-nav-wrap {
+  top: env(safe-area-inset-top, 0px);
+}
+@media (display-mode: standalone) {
+  .sticky-nav-wrap {
+    top: env(safe-area-inset-top, 0px);
+  }
 }
 .sticky-nav-wrap.scrolled {
   border-bottom-color: var(--border-hairline);

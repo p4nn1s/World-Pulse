@@ -50,7 +50,14 @@
     wave: null,
   };
 
-  // 1. Theme init
+  // 1. Detect iOS Home Screen standalone PWA + Theme init
+  const isStandalone =
+    window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (isStandalone) {
+    document.documentElement.classList.add('is-standalone');
+  }
+
   const savedTheme = localStorage.getItem('wp_theme_v2') || 'dark';
   applyTheme(savedTheme);
 
