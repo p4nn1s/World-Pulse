@@ -1,0 +1,1596 @@
+{
+  "date_cst": "2026-12-06",
+  "updated_at_cst": "12-06 04:01 CST",
+  "market_updated_cst": "12-06 04:01 快照",
+  "source_count": 40,
+  "total_configured_sources": 40,
+  "ai_enabled": true,
+  "executive_summary": {
+    "headline": "美机坠海与沙特反击 · 英伟达延交季报 · 祖冲之号登《科学》",
+    "overview": "美军 F-16 在霍尔木兹海峡坠海、沙特联军反击胡塞武装；英伟达曝内控缺陷推迟交季报、比特币跌破 4.1 万美元；中科大量子纠错登《科学》且鸿蒙破 1 亿台；国内 11 月下发 212 款游戏版号。",
+    "threads": [
+      {
+        "tag": "中东战事",
+        "text": "美军一架 F-16 在霍尔木兹海峡附近坠海，飞行员由无人水面艇救起；沙特主导的多国联军同日宣布对也门胡塞武装展开军事反击，波斯湾与红海两条能源航道同时吃紧。",
+        "article_id": "e7be211008fc"
+      },
+      {
+        "tag": "芯片市场",
+        "text": "英伟达披露财报内控存在重大缺陷并推迟提交 10-Q 季报，叠加黄仁勋闭门听证记录流出与特朗普警告未赴美设厂最高加税 300%，美股科技股承压；比特币因加密安全焦虑单月近乎腰斩至 4.1 万美元下方。",
+        "article_id": "e7be211008fc"
+      },
+      {
+        "tag": "国内台湾",
+        "text": "中科大联合清华基于 107 比特“祖冲之 3.2 号”实现超导量子表面码逻辑运算并登上《科学》，华为鸿蒙终端数突破 1 亿台；台湾方面，蓝营立委公开要求卢秀燕等热门人选尽早明确大选表态，美媒同时点名英伟达香港分销伙伴伟仕佳杰，抬高亚太芯片渠道审查风险。",
+        "article_id": "eefbd9a3164d"
+      },
+      {
+        "tag": "游戏新规",
+        "text": "国内 11 月下发 212 款游戏版号（含网易《雾海之下》），库洛公布新作《不完全燃烧》但 Valve 罕见取消明年 2 月 Steam 新品节；YouTube 正式将纯 AI 音乐踢出订阅分润，加州立法要求大企业 2027 年起 15 分钟内须提供真人客服。",
+        "article_id": "b0ca832b85ca"
+      }
+    ],
+    "watchpoints": [
+      "霍尔木兹海峡 F-16 坠海调查：若归因于机械故障局势有望降温；若涉及电磁干扰或敌对行为，布伦特原油与航运战争险将立刻重估。",
+      "英伟达内控与比特币 4 万美元关口：盯紧独立审计意见、美国商务部听证后续，以及周一美股开盘后比特币现货 ETF 是否出现恐慌赎回。",
+      "周一金球奖提名与游戏大作反馈：诺兰《奥德赛》将检验颁奖季领跑成色，微软拟出售 Arkane Lyon 传闻与新批版号重点游戏定档也值得跟踪。"
+    ]
+  },
+  "markets": [
+    {
+      "name": "标普500",
+      "symbol": "^GSPC",
+      "price": "7,297.07",
+      "change_pct": -0.01
+    },
+    {
+      "name": "纳斯达克",
+      "symbol": "^IXIC",
+      "price": "24,186.78",
+      "change_pct": 0.24
+    },
+    {
+      "name": "现货黄金",
+      "symbol": "GC=F",
+      "price": "3,783.3",
+      "change_pct": 3.21
+    },
+    {
+      "name": "WTI原油",
+      "symbol": "CL=F",
+      "price": "83.15",
+      "change_pct": 0.91
+    },
+    {
+      "name": "美元指数",
+      "symbol": "DX-Y.NYB",
+      "price": "104.94",
+      "change_pct": 0.53
+    },
+    {
+      "name": "比特币",
+      "symbol": "BTC-USD",
+      "price": "43,197",
+      "change_pct": -27.55
+    },
+    {
+      "name": "美元/人民币",
+      "symbol": "CNY=X",
+      "price": "6.6548",
+      "change_pct": -0.14
+    }
+  ],
+  "earth_snapshot": {
+    "wildfires": [
+      {
+        "title": "Wildfire Dugger, Cleburne, Alabama",
+        "lon": -85.57,
+        "lat": 33.88,
+        "date": "2026-11-25"
+      },
+      {
+        "title": "Wildfire Bagley, Lafayette, Mississippi",
+        "lon": -89.41,
+        "lat": 34.48,
+        "date": "2026-11-24"
+      },
+      {
+        "title": "Wildfire Little Ridge, Highland, Virginia",
+        "lon": -79.79,
+        "lat": 38.31,
+        "date": "2026-11-21"
+      },
+      {
+        "title": "Wildfire White Oak Flat, Alleghany, Virginia",
+        "lon": -79.86,
+        "lat": 37.84,
+        "date": "2026-11-20"
+      },
+      {
+        "title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
+        "lon": -82.8,
+        "lat": 36.36,
+        "date": "2026-11-18"
+      },
+      {
+        "title": "Wildfire Range 47, Forrest, Mississippi",
+        "lon": -89.16,
+        "lat": 31.1,
+        "date": "2026-11-13"
+      },
+      {
+        "title": "Wildfire 201W, Perry, Mississippi",
+        "lon": -89.08,
+        "lat": 31.12,
+        "date": "2026-11-13"
+      },
+      {
+        "title": "Wildfire Red Hill, Perry, Mississippi",
+        "lon": -89.06,
+        "lat": 31.13,
+        "date": "2026-11-12"
+      },
+      {
+        "title": "Wildfire FOOT CREEK, Johnson, Wyoming",
+        "lon": -106.93,
+        "lat": 44.32,
+        "date": "2026-11-05"
+      },
+      {
+        "title": "Wildfire Wild River, Coos, New Hampshire",
+        "lon": -71.03,
+        "lat": 44.33,
+        "date": "2026-11-02"
+      },
+      {
+        "title": "Wildfire South Tank Trail, Perry, Mississippi",
+        "lon": -89.1,
+        "lat": 31.09,
+        "date": "2026-10-28"
+      },
+      {
+        "title": "Wildfire Range  47B, Forrest, Mississippi",
+        "lon": -89.16,
+        "lat": 31.1,
+        "date": "2026-10-24"
+      },
+      {
+        "title": "Wildfire BEE HAVEN (2) (24-06), Hamilton, Florida",
+        "lon": -82.86,
+        "lat": 30.5,
+        "date": "2026-10-22"
+      },
+      {
+        "title": "Wildfire Bras, Sanders, Montana",
+        "lon": -114.59,
+        "lat": 47.28,
+        "date": "2026-10-17"
+      },
+      {
+        "title": "Wildfire COOLEY, Mendocino, California",
+        "lon": -123.19,
+        "lat": 38.82,
+        "date": "2026-10-16"
+      },
+      {
+        "title": "Wildfire NORTE, Orange, California",
+        "lon": -117.63,
+        "lat": 33.48,
+        "date": "2026-10-16"
+      },
+      {
+        "title": "Wildfire HENDERSON, San Diego, California",
+        "lon": -117.41,
+        "lat": 33.34,
+        "date": "2026-10-15"
+      },
+      {
+        "title": "Wildfire Buckhorn 2, Cassia, Idaho",
+        "lon": -114.1,
+        "lat": 42.34,
+        "date": "2026-10-10"
+      },
+      {
+        "title": "Wildfire PK, Sheridan, Wyoming",
+        "lon": -107.22,
+        "lat": 44.75,
+        "date": "2026-10-09"
+      },
+      {
+        "title": "Wildfire CYRUS, Kern, California",
+        "lon": -118.42,
+        "lat": 35.7,
+        "date": "2026-10-09"
+      },
+      {
+        "title": "Wildfire Craig Lake 1, Baraga, Michigan",
+        "lon": -88.17,
+        "lat": 46.63,
+        "date": "2026-10-08"
+      },
+      {
+        "title": "Wildfire Jones, Elko, Nevada",
+        "lon": -115.21,
+        "lat": 41.02,
+        "date": "2026-10-05"
+      }
+    ],
+    "volcanoes": [],
+    "storms": [
+      {
+        "title": "Tropical Cyclone Xavier",
+        "lon": 169.0,
+        "lat": -11.0,
+        "date": "2026-12-05"
+      },
+      {
+        "title": "Tropical Cyclone Bertrand",
+        "lon": 86.3,
+        "lat": -5.0,
+        "date": "2026-12-05"
+      }
+    ],
+    "earthquakes": [
+      {
+        "title": "M4.8 south of the Kermadec Islands",
+        "mag": 4.8,
+        "lon": -178.24,
+        "lat": -32.32
+      },
+      {
+        "title": "M4.5 83 km SSE of Mil’kovo, Russia",
+        "mag": 4.5,
+        "lon": 159.27,
+        "lat": 54.05
+      },
+      {
+        "title": "M4.9 96 km SE of Ozernovskiy, Russia",
+        "mag": 4.9,
+        "lon": 157.58,
+        "lat": 50.96
+      },
+      {
+        "title": "M4.8 237 km SSE of Sarangani, Philippines",
+        "mag": 4.8,
+        "lon": 126.27,
+        "lat": 3.42
+      },
+      {
+        "title": "M4.6 55 km NNE of Tocopilla, Chile",
+        "mag": 4.6,
+        "lon": -70.07,
+        "lat": -21.61
+      },
+      {
+        "title": "M4.7 40 km SSE of San Mateo del Mar, Mexico",
+        "mag": 4.7,
+        "lon": -94.86,
+        "lat": 15.86
+      },
+      {
+        "title": "M4.7 South Sandwich Islands region",
+        "mag": 4.7,
+        "lon": -26.13,
+        "lat": -58.02
+      },
+      {
+        "title": "M4.5 23 km W of Palora, Ecuador",
+        "mag": 4.5,
+        "lon": -78.17,
+        "lat": -1.72
+      },
+      {
+        "title": "M4.5 237 km WSW of Adak, Alaska",
+        "mag": 4.5,
+        "lon": 180.0,
+        "lat": 51.47
+      },
+      {
+        "title": "M4.5 131 km S of Severo-Kuril’sk, Russia",
+        "mag": 4.5,
+        "lon": 156.1,
+        "lat": 49.49
+      },
+      {
+        "title": "M6.1 southern East Pacific Rise",
+        "mag": 6.1,
+        "lon": -124.37,
+        "lat": -56.09
+      },
+      {
+        "title": "M4.9 77 km ESE of Pangai, Tonga",
+        "mag": 4.9,
+        "lon": -173.72,
+        "lat": -20.17
+      },
+      {
+        "title": "M4.7 232 km E of Lospalos, Timor Leste",
+        "mag": 4.7,
+        "lon": 129.09,
+        "lat": -8.21
+      },
+      {
+        "title": "M4.5 77 km SSW of Severo-Kuril’sk, Russia",
+        "mag": 4.5,
+        "lon": 155.9,
+        "lat": 49.99
+      },
+      {
+        "title": "M6.4 Fiji region",
+        "mag": 6.4,
+        "lon": -179.64,
+        "lat": -21.83
+      }
+    ]
+  },
+  "articles": [
+    {
+      "id": "e7be211008fc",
+      "category": "military",
+      "source": "Defense News",
+      "source_tier": "权威防务媒体",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.defensenews.com/global/mideast-africa/2026/12/04/us-f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-report/",
+      "published_cst": "12-05 07:58",
+      "region_zh": "伊朗 / 霍尔木兹海峡",
+      "lat": 26.56,
+      "lon": 56.25,
+      "title_en": "US F-16 goes down near Iran, pilot rescued by drone boat",
+      "summary_en": "The aircraft was reportedly taking part in a mission near the contested waterway when it went down.",
+      "featured": true,
+      "title_zh": "美军一架 F-16 在伊朗附近海域坠毁，飞行员由无人水面艇救起",
+      "tldr": "美军 F-16 在波斯湾争议水道执行任务时坠毁，无人水面艇完成实战搜救。",
+      "fact_detail": "据 Defense News 报道，一架美军 F-16 战斗机在伊朗附近的争议水道执行任务期间坠毁。事发后，美方派出一艘无人水面艇迅速抵达事发海域并将飞行员安全救起。事故具体诱因仍有待美军正式调查结果。",
+      "context_impact": "事件同时折射两个动向：霍尔木兹海峡一线空中巡逻与摩擦风险仍处于高位；无人水面艇已从测试走向高危海域实战搜救，减少出动有人舰机触发二次交火的风险。",
+      "outlook_prediction": "接下来重点关注美军事故调查结论。若定性为机械故障，局势大概率维持克制；若涉及电磁干扰或外部敌对行动，海峡戒备等级与国际油价的地缘风险溢价将迅速抬升。",
+      "terms": [
+        {
+          "term": "无人水面艇",
+          "category": "海军新装备",
+          "summary": "无需艇员驾驶、靠遥控或自主导航在海面作业的无人船。",
+          "analogy": "海上版的智能快艇，能冲进危险海域探雷或救人，不冒人员伤亡风险。",
+          "impact": "在敏感水道执行搜救时可降低直接军事冲突升级的概率。"
+        },
+        {
+          "term": "霍尔木兹海峡",
+          "category": "战略咽喉",
+          "summary": "连接波斯湾与阿曼湾的狭窄水道，全球约五分之一海运石油经此通过。",
+          "analogy": "全球能源运输的大动脉脖子，局势一紧张油价立刻承压。",
+          "impact": "该区域任何军机舰艇意外都会牵动能源市场与航运保费。"
+        }
+      ],
+      "published_ts": 1796428680,
+      "published_date": "2026-12-05",
+      "also_reported": [
+        {
+          "source": "The War Zone",
+          "url": "https://www.twz.com/air/f-16-pilot-rescued-by-drone-boat-after-jet-crashes-in-strait-of-hormuz",
+          "origin_tag": "国际"
+        }
+      ]
+    },
+    {
+      "id": "1f47ec8a57aa",
+      "category": "military",
+      "source": "Breaking Defense",
+      "source_tier": "权威防务与军工",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://breakingdefense.com/2026/12/trump-uses-reagan-forum-speech-to-defend-foreign-policy-record/",
+      "published_cst": "12-05 09:27",
+      "region_zh": "美国 / 中东政策",
+      "lat": 34.26,
+      "lon": -118.82,
+      "title_en": "Trump uses Reagan forum speech to defend foreign policy record",
+      "summary_en": "“We can finish them off anytime we want, but we’re waiting for them. We’re trying to be nice,” Trump said about Iran.",
+      "featured": true,
+      "title_zh": "特朗普在里根防务论坛为外交记录辩护，对伊朗释放强硬威慑信号",
+      "tldr": "特朗普在防务论坛谈及对伊立场，称美方“随时可采取决定性行动”但仍在等待对方回应。",
+      "fact_detail": "据 Breaking Defense 报道，特朗普在里根国防论坛发表演讲，为自身外交与安全政策辩护。谈及伊朗局势时，他表示美方“随时可以彻底解决他们，但目前仍在等待并试图保持克制”，强硬表态引发防务界高度关注。",
+      "context_impact": "里根国防论坛是美国军工界、国会与五角大楼年度核心风向标。在波斯湾近期摩擦升温的背景下，高调释放极限威慑既是外交施压，也意在向盟友与国内展示强硬姿态。",
+      "outlook_prediction": "需观察伊朗外交与军事层面的实际回应。若双方在幕后渠道维持沟通，强硬表态可能停留在谈判施压层面；若一线摩擦继续叠加，海湾安全局势恐进一步绷紧。",
+      "terms": [
+        {
+          "term": "地缘风险溢价",
+          "category": "商品定价",
+          "summary": "因冲突升级担忧而额外计入原油、黄金和航运费的价格部分。",
+          "analogy": "雷雨天打车自动多出的天气调度费。",
+          "impact": "高层强硬表态往往会迅速推高原油短线波动。"
+        }
+      ],
+      "published_ts": 1796434020,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "28872c9b7ea4",
+      "category": "military",
+      "source": "USNI News",
+      "source_tier": "美国海军学会新闻",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://news.usni.org/2026/12/04/nearly-a-third-of-ships-sailing-through-tehran-tollbooth-arent-linked-to-iran",
+      "published_cst": "12-05 05:53",
+      "region_zh": "霍尔木兹海峡",
+      "lat": 26.3,
+      "lon": 56.5,
+      "title_en": "Nearly A Third Of Ships Sailing Through ‘Tehran Tollbooth’ Aren’t Linked to Iran",
+      "summary_en": "Approximately a third of the ships using the Iran-specified route through the Strait of Hormuz are not Iranian-linked vessels, Lloyd’s List Intelligence experts said Thursday during a weekly webinar. The approximately 30 percent of ships using the Iran-specified route shows that companies and ships are willing to accept Tehran’s system, now under the direction of the Persian Gulf Strait Authority, which often requires ships to provide information and sometimes payment, Lloyd’s List Intelligence Maritime Intelligenc",
+      "featured": true,
+      "title_zh": "航运监测显示：通行伊朗指定航线的船只中近三成与伊朗并无关联",
+      "tldr": "劳氏海事情报指出，霍尔木兹海峡“德黑兰通行航道”约 30% 商船并非伊朗关联船只。",
+      "fact_detail": "据美国海军学会新闻（USNI News）援引劳氏海事情报（Lloyd's List Intelligence）专家分析，近期经由伊朗指定路线穿越霍尔木兹海峡的商船中，大约三分之一并非伊朗关联船只，说明不少第三方国际商船正顺应伊方路线安排以确保通行安全。",
+      "context_impact": "这一数据反映出商业航运公司在面对高昂战争险保费和扣船风险时，正采取更务实的避险通行策略，客观上强化了伊朗对该水道航运秩序的实际影响力。",
+      "outlook_prediction": "若西方护航机制无法提供足够覆盖，更多第三方货轮和油轮可能继续遵循伊方划定航道，进而引发美伊在海峡航行自由问题上的新一轮外交与海上摩擦。",
+      "terms": [
+        {
+          "term": "AIS信号",
+          "category": "海事监测",
+          "summary": "商船定时广播的自动识别定位信号，包含船名、航向与速度。",
+          "analogy": "远洋货轮的公开实时共享位置。",
+          "impact": "海事情报机构主要通过追踪 AIS 轨迹识别高危海峡的船只流向。"
+        }
+      ],
+      "published_ts": 1796421180,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "2f72806adaf7",
+      "category": "military",
+      "source": "Defense One",
+      "source_tier": "美国国安与防务",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.defenseone.com/business/2026/12/diu-picks-three-companies-project-hydra-connect-space-force-ground-systems/417584/",
+      "published_cst": "12-05 06:36",
+      "region_zh": "美国 / 太空军",
+      "lat": 38.8,
+      "lon": -77.1,
+      "title_en": "DIU picks three companies for ‘Project Hydra,’ to connect Space Force ground systems",
+      "summary_en": "Anduril, Raft, and Snowflake will develop software prototypes to link the Space Force’s fragmented ground architecture.",
+      "featured": false,
+      "title_zh": "五角大楼创新部门选定三家科技公司，打通美军太空军地面系统",
+      "tldr": "Anduril、Raft 与 Snowflake 入选“九头蛇计划”，将用现代软件整合碎片化太空地面架构。",
+      "fact_detail": "据 Defense One 报道，美国国防创新部门（DIU）宣布选定 Anduril、Raft 和 Snowflake 三家企业参与“九头蛇计划”（Project Hydra），开发软件原型以打通美国太空军目前彼此割裂的地面控制与数据架构。",
+      "context_impact": "传统军工承建的卫星地面系统往往各自独立、难以互通。引入国防科技初创公司与商用数据云企业，意味着五角大楼正加速把硅谷数据架构引入太空指挥链路。",
+      "outlook_prediction": "随着低轨卫星数量激增，软件定义地面站将成为美欧防务采购重点，预计传统军工巨头将面临来自软件与国防科技初创公司的更激烈订单竞争。",
+      "terms": [
+        {
+          "term": "国防科技初创",
+          "category": "军工新势力",
+          "summary": "以 Anduril 等为代表，用硅谷软件、AI 和低成本硬件切入防务市场的新创企业。",
+          "analogy": "军工领域的新造车势力，靠快速软件迭代挑战传统老牌巨头。",
+          "impact": "正越来越多地拿下五角大楼核心软件与无人装备合同。"
+        },
+        {
+          "term": "低轨卫星",
+          "category": "空间科技",
+          "summary": "运行在低空的通信与侦察卫星群，延迟低但需大规模组网。",
+          "analogy": "挂在低空的成千上万个太空信号基站。",
+          "impact": "卫星暴增倒逼地面控制系统必须升级为云化统一架构。"
+        }
+      ],
+      "published_ts": 1796423760,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "6e09d6ca5e63",
+      "category": "military",
+      "source": "Military Times",
+      "source_tier": "美国防务动态",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.militarytimes.com/news/2026/12/05/nidal-hasan-executed-by-firing-squad-at-fort-hood/",
+      "published_cst": "12-06 03:29",
+      "region_zh": "美国 / 得克萨斯",
+      "lat": 31.13,
+      "lon": -97.77,
+      "title_en": "Nidal Hasan executed by firing squad at Fort Hood",
+      "summary_en": "Nidal Hasan, a former U.S. Army major who opened fire on soldiers at Fort Hood in 2009, killing 13 and wounding at least 30 more, has been executed by firing squad.",
+      "featured": false,
+      "title_zh": "美军在胡德堡以枪决处决 2009 年枪击案主犯尼达尔·哈桑",
+      "tldr": "前美军少校尼达尔·哈桑在得州胡德堡被执行枪决，结束长达十余年的军事司法程序。",
+      "fact_detail": "据 Military Times 报道，2009 年在得州胡德堡军事基地开枪致 13 人死亡、30 余人受伤的前美军少校尼达尔·哈桑（Nidal Hasan）已被美军执行枪决。这是美国军方数十年来首次实际执行军法死刑。",
+      "context_impact": "该案曾促使五角大楼全面升级本土基地内部反恐筛查与安保规程，行刑也再度引发美国国内对军法死刑和枪决方式的争论。",
+      "outlook_prediction": "事件预计将在美国法律界引发针对其余军法死囚上诉程序的复核讨论，但不影响海外常规军事部署。",
+      "terms": [],
+      "published_ts": 1796498940,
+      "published_date": "2026-12-06",
+      "also_reported": [
+        {
+          "source": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+          "origin_tag": "国际"
+        },
+        {
+          "source": "France 24",
+          "url": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
+          "origin_tag": "国际"
+        }
+      ]
+    },
+    {
+      "id": "ae0d0e6c2bd3",
+      "category": "military",
+      "source": "Defense News",
+      "source_tier": "权威防务媒体",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.defensenews.com/land/2026/12/04/us-army-to-prioritize-plug-and-play-features-in-spending-on-new-weapons/",
+      "published_cst": "12-05 03:10",
+      "region_zh": "美国 / 陆军装备",
+      "lat": 38.9,
+      "lon": -77.0,
+      "title_en": "US Army to prioritize plug-and-play features in spending on new weapons",
+      "summary_en": "The U.S. Army acquisition trend follows lessons from the war in Ukraine, where sensors, electronic warfare, precision fires and low-cost drones are putting all forces at risk all the time.",
+      "featured": false,
+      "title_zh": "美陆军新武器采购转向“即插即用”模块化架构，全面吸取俄乌教训",
+      "tldr": "面对无人机与电子战快速迭代，美陆军要求新装备预留标准升级接口，缩短换代周期。",
+      "fact_detail": "据 Defense News 报道，美国陆军正把“即插即用”（模块化开放架构）列为新一轮武器采购核心要求。这一转变直接源于俄乌冲突经验——密集传感器、电子战、精确火力与低成本无人机让战场技术每隔数月就在迭代。",
+      "context_impact": "过去耗时十年研发一款封闭式重装备的模式已难适应现代战场的软件与无人机更新速度。开放接口意味着电子对抗模块、传感器和弹药可像装插件一样随时替换。",
+      "outlook_prediction": "未来几年西方陆军预算将明显向模块化电子战吊舱、反无人机套件及开放数据链倾斜，软硬件解耦能力将成为军工竞标硬门槛。",
+      "terms": [
+        {
+          "term": "模块化装备",
+          "category": "军工趋势",
+          "summary": "采用统一接口、可随时更换雷达、软件与反无人机套件的武器设计。",
+          "analogy": "像电脑主机按需换显卡，不用每次整机报废重造。",
+          "impact": "大幅缩短武器跟上战场新技术演进的时间。"
+        },
+        {
+          "term": "电子战",
+          "category": "信息战",
+          "summary": "干扰、压制敌方雷达、通信和导航信号的电磁对抗手段。",
+          "analogy": "在无形电磁空间里蒙住对手眼睛、切断其对讲机。",
+          "impact": "是现代战场反制低成本无人机和精确制导的核心手段。"
+        }
+      ],
+      "published_ts": 1796411400,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "f6e2178bf2a0",
+      "category": "military",
+      "source": "Breaking Defense",
+      "source_tier": "权威防务与军工",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://breakingdefense.com/2026/12/machina-plans-new-ai-powered-robotics-factory-in-huntsville-with-two-more-to-follow/",
+      "published_cst": "12-05 04:37",
+      "region_zh": "美国 / 阿拉巴马",
+      "lat": 34.73,
+      "lon": -86.58,
+      "title_en": "Machina plans new AI-powered robotics factory in Huntsville, with two more to follow",
+      "summary_en": "CEO Ed Mehr told Breaking Defense that the forthcoming Alabama facility will initially focus on producing components for the JASSM cruise missile, and that other defense platforms could follow.",
+      "featured": false,
+      "title_zh": "Machina 拟建 AI 机器人军工厂，率先量产 JASSM 隐身巡航导弹部件",
+      "tldr": "新创制造企业将在美建三座 AI 机器人柔性工厂，缓解远程巡航导弹产能瓶颈。",
+      "fact_detail": "据 Breaking Defense 报道，先进制造企业 Machina 计划在阿拉巴马州亨茨维尔建设一座由 AI 驱动的机器人化工厂，并规划后续再建两座。公司 CEO 透露，首座工厂将优先为 JASSM 远程空射巡航导弹生产关键金属结构件。",
+      "context_impact": "远程防区外精确弹药产能不足一直是美军及盟友的最大短板之一。用 AI 机器人柔性成形替代传统耗时数月开模的工艺，有望明显压缩军工供应链交付周期。",
+      "outlook_prediction": "若首条产线通过军方质量认证，AI 驱动的无人柔性制造预计将在导弹弹体、无人机机身和航空结构件领域快速铺开。",
+      "terms": [
+        {
+          "term": "巡航导弹",
+          "category": "精确武器",
+          "summary": "靠发动机持续推力低空贴地飞行、精确打击远程高价值目标的导弹。",
+          "analogy": "会自主绕障、超低空突防的无人小飞机导弹。",
+          "impact": "JASSM 是美军远程防区外打击体系的核心弹药。"
+        },
+        {
+          "term": "供应链瓶颈",
+          "category": "产业经济",
+          "summary": "关键部件或工艺产能卡壳，拖慢整机与弹药交付节奏。",
+          "analogy": "整条产线卡在某颗紧缺零件上发不出货。",
+          "impact": "当前大国军工竞争很大程度上是在拼弹药量产与补库速度。"
+        }
+      ],
+      "published_ts": 1796416620,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "5852cb650d57",
+      "category": "military",
+      "source": "USNI News",
+      "source_tier": "美国海军学会新闻",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://news.usni.org/2026/12/04/usni-news-western-pacific-pulse-dec-4-2026",
+      "published_cst": "12-05 03:31",
+      "region_zh": "南海 / 西太平洋",
+      "lat": 16.5,
+      "lon": 115.8,
+      "title_en": "USNI News Western Pacific Pulse: Dec. 4, 2026",
+      "summary_en": "The following is a summary of major ship movements and exercises in the Western Pacific over the last week. In the South China Sea Aircraft carrier USS George Washington (CVN-73) and embarked Carrier Air Wing (CVW-5) were operating in the South China Sea as of Thursday. George Washington (CVN-73) and destroyer escorts USS John Finn (DDG-113), USS Milius (DDG-69) and USS Higgins (DDG-76) sailed through the Singapore Strait on Sunday to enter the South China Sea, USNI News reported. All four ships are homeported in J",
+      "featured": false,
+      "title_zh": "美军“乔治·华盛顿”号航母编队在南海活动",
+      "tldr": "USNI 周报汇总西太主要舰艇与演训部署，核动力航母 CVN-73 搭载舰载机联队现身南海。",
+      "fact_detail": "据美国海军学会新闻（USNI News）12 月 4 日发布的西太平洋海事周报，过去一周西太平洋多支海军力量保持高密度部署，其中美军核动力航母“乔治·华盛顿”号（CVN-73）及第 5 舰载机联队正在南海海域执行巡航与训练任务。",
+      "context_impact": "前沿部署在日本横须贺的航母编队进入南海，延续了美军在第一岛链内外的常态化存在，也直接反映西太平洋海空力量互动的高频化。",
+      "outlook_prediction": "接下来可继续关注该航母编队的后续航向（是否穿越关键海峡或与地区盟友举行联演）以及周边海空兵力的相应跟监与演训安排。",
+      "terms": [
+        {
+          "term": "航母战斗群",
+          "category": "海军力量",
+          "summary": "以航母为核心、配备驱逐舰和核潜艇的海上综合作战编队。",
+          "analogy": "一座自带机场与防空网的移动海上基地。",
+          "impact": "航母编队部署位置是观察西太与中东态势最直观的指标。"
+        },
+        {
+          "term": "第一岛链",
+          "category": "地缘军事",
+          "summary": "西太平洋从日本列岛经台湾岛延伸至菲律宾群岛的弧形岛屿带。",
+          "analogy": "西太平洋前沿的一排天然海上门户。",
+          "impact": "是亚太海空巡航与战略威慑反复交锋的关键地理区域。"
+        }
+      ],
+      "published_ts": 1796412660,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "5db7a2408e82",
+      "category": "military",
+      "source": "The War Zone",
+      "source_tier": "深度装备与战情",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.twz.com/news-features/bunker-talk-lets-talk-about-all-the-things-we-did-and-didnt-cover-this-week-218",
+      "published_cst": "12-05 06:40",
+      "region_zh": "全球防务观察",
+      "lat": 38.5,
+      "lon": -78.0,
+      "title_en": "Bunker Talk: Let’s Talk About All The Things We Did And Didn’t Cover This Week",
+      "summary_en": "The AI came for us... That's how it all began... The post Bunker Talk: Let’s Talk About All The Things We Did And Didn’t Cover This Week appeared first on TWZ .",
+      "featured": false,
+      "title_zh": "AI 浪潮冲击防务与情报议题，本周全球军事热点复盘",
+      "tldr": "The War Zone 编辑部复盘本周军情脉络，聚焦 AI 介入安全议题与热点战区动向。",
+      "fact_detail": "军事分析媒体 The War Zone 发布本周编辑部复盘专栏，梳理过去一周全球防务与航空航天领域的重点事件及幕后线索，并探讨人工智能加速渗透情报分析与安全议题所带来的新变化。",
+      "context_impact": "专业防务媒体与情报分析界本身正经历剧烈范式切换——开源卫星图、传感器数据与 AI 辅助研判极大缩短了战情研判周期，但同时放大了虚假信息甄别难度。",
+      "outlook_prediction": "2027 年前后，围绕战场 AI 决策辅助与开源情报自动化校验的投入预计将继续成为欧美防务预算增速最快的细分方向之一。",
+      "terms": [
+        {
+          "term": "开源情报",
+          "category": "情报分析",
+          "summary": "利用公开卫星图、航迹、船舶信号与现场视频交叉核验还原事实。",
+          "analogy": "靠公开线索像侦探一样拼出战场实况。",
+          "impact": "已成为现代军事观察与辟谣的核心方法。"
+        }
+      ],
+      "published_ts": 1796424000,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "c608dc767862",
+      "category": "politics",
+      "source": "中新网要闻",
+      "source_tier": "中国新闻网",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-05/10743553.shtml",
+      "published_cst": "12-05 23:41",
+      "region_zh": "也门 / 红海",
+      "lat": 15.37,
+      "lon": 44.19,
+      "title_en": "沙特主导联军宣布对胡塞武装展开“坚决的军事行动”",
+      "summary_en": "沙特阿拉伯主导的多国联军发言人图尔基·马利基5日在社交媒体上说，联军已开始对也门胡塞武装“采取坚决的军事反击行动”。",
+      "featured": true,
+      "title_zh": "沙特主导多国联军宣布对也门胡塞武装展开“坚决军事反击行动”",
+      "tldr": "沙特联军发言人宣布启动对胡塞武装的军事反击，红海与阿拉伯半岛局势再度趋紧。",
+      "fact_detail": "据中国新闻网报道，沙特阿拉伯主导的多国联军发言人图尔基·马利基 5 日宣布，联军已开始对也门胡塞武装“采取坚决的军事反击行动”。此前也门及周边红海航道安全风险持续累积。",
+      "context_impact": "沙特此前长期致力于推动也门停火以专注国内“2030 愿景”经济转型。此次再度宣布采取军事反击，意味着中东局势外溢已直接冲击海湾产油国安全边界。",
+      "outlook_prediction": "接下来重点观察胡塞武装是否对红海商船或海湾能源设施发动报复性无人机/导弹袭击，以及国际原油和曼德海峡航运保费的即时反应。",
+      "terms": [
+        {
+          "term": "曼德海峡",
+          "category": "战略咽喉",
+          "summary": "连接红海与亚丁湾的狭窄航运咽喉，由也门扼守东岸。",
+          "analogy": "欧亚海运大动脉的南大门。",
+          "impact": "也门战火升级往往第一时间导致集装箱船绕行好望角、推高海运费。"
+        }
+      ],
+      "published_ts": 1796485260,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "06d5a143d132",
+      "category": "politics",
+      "source": "中央社 CNA 政治",
+      "source_tier": "台湾中央通讯社",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aipl/202612050208.aspx",
+      "published_cst": "12-05 20:05",
+      "region_zh": "台湾 / 岛内政局",
+      "lat": 25.03,
+      "lon": 121.56,
+      "title_en": "傳盧秀燕北中設辦公室 藍委籲黨內太陽及早表態勿失先機",
+      "summary_en": "（中央社記者王承中台北5日電）外傳台中市長盧秀燕在台北、台中兩地都設有總統競選辦公室，國民黨立委王鴻薇今天表示，希望黨內大老及太陽應更及早明確向黨團及大眾做清楚的表示，曖昧不明只是徒增大家焦慮，若國民黨還是拖拖拉拉，恐會失掉先機。",
+      "featured": true,
+      "title_zh": "传台中市长卢秀燕筹设台北与台中办公室，国民党立委吁党内重量级人物尽早表态",
+      "tldr": "针对卢秀燕备战动向传闻，蓝营立委公开呼吁党内热门人选尽早明确布局以免失掉先机。",
+      "fact_detail": "据台湾中央社（CNA）报道，外界传出台中市长卢秀燕已在台北、台中两地设立竞选办公室。国民党立委王鸿薇 5 日回应称，希望党内重量级人物与“太阳”们尽早向党团和公众作出明确表态，避免暧昧不明引发内部焦虑、错失选举先机。",
+      "context_impact": "随着台湾新一轮大选前哨战提前升温，蓝营内部如何整合县市长与立法院党团资源、确立领军人物，是左右未来岛内政治格局与两岸议题基调的关键变量。",
+      "outlook_prediction": "后续可关注卢秀燕及国民党中央对党内初选节奏、两岸政策定调及地方辅选整合的正式表态。",
+      "terms": [],
+      "published_ts": 1796472300,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "21b1e949d324",
+      "category": "politics",
+      "source": "中央社 CNA 国际",
+      "source_tier": "台湾中央通讯社",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aopl/202612060004.aspx",
+      "published_cst": "12-06 02:22",
+      "region_zh": "美国 / 全球贸易",
+      "lat": 34.26,
+      "lon": -118.82,
+      "title_en": "川普再揮關稅大棒 警告未赴美設廠企業恐面臨300%關稅",
+      "summary_en": "（中央社加州錫米谷5日綜合外電報導）美國總統川普昨天在雷根總統圖書館（Ronald Reagan Presidential Library）發表演說時重申，除非在美國設廠，否則他將課徵最高達300%的關稅。",
+      "featured": true,
+      "title_zh": "特朗普再挥关税大棒：警告未赴美设厂企业恐面临最高 300% 关税",
+      "tldr": "特朗普在里根图书馆演讲重申强硬关税威胁，施压跨国半导体与制造业加速赴美建厂。",
+      "fact_detail": "据台湾中央社综合外电报道，美国总统特朗普在加州里根总统图书馆发表演说时再次重申，如果跨国企业不赴美国本土设厂，将面临最高可达 300% 的惩罚性关税。",
+      "context_impact": "300% 的极限关税威胁对高度依赖对美出口的台湾半导体、伺服器代工及亚洲消费电子供应链构成直接压力，也加剧市场对美国进口商品通胀反弹的担忧。",
+      "outlook_prediction": "需区分演讲施压与实际行政令落地条款，重点关注白宫对芯片、汽车与医药行业的豁免清单以及台积电、鸿海等大厂对美投资节奏调整。",
+      "terms": [
+        {
+          "term": "关税壁垒",
+          "category": "国际贸易",
+          "summary": "通过大幅提高进口关税保护本土制造或迫使外企赴本土设厂的政策工具。",
+          "analogy": "给进口商品设下天价“进门费”，逼企业干脆搬进来建厂。",
+          "impact": "直接重塑亚洲出口型科技与制造业的全球产能分布。"
+        },
+        {
+          "term": "制造业回流",
+          "category": "产业趋势",
+          "summary": "通过补贴叠加高关税迫使海外工厂搬回本土设厂的政策导向。",
+          "analogy": "软硬兼施把搬出去的产业链重新拉回自家院子。",
+          "impact": "会推高短期建厂成本并拉长供应链调整周期。"
+        }
+      ],
+      "published_ts": 1796494920,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "ba4b2d531756",
+      "category": "politics",
+      "source": "BBC 中文",
+      "source_tier": "BBC 国际中文部",
+      "origin_tag": "华语国际",
+      "lang": "zh",
+      "url": "https://www.bbc.com/zhongwen/articles/cmy86yzz68jyo/trad?at_medium=RSS&at_campaign=rss",
+      "published_cst": "12-05 08:14",
+      "region_zh": "中国 / 非洲合作",
+      "lat": 39.9,
+      "lon": 116.4,
+      "title_en": "調查：越來越多非洲年輕人欲赴中國留學就業",
+      "summary_en": "作為加強與非洲關係的一環，北京投入大量資源，推動教育交流和職業培訓，並為非洲學生提供獎學金。然而，中國處理對非洲關係的方式也受到批評。",
+      "featured": false,
+      "title_zh": "调查显示越来越多非洲年轻人希望赴中国留学与就业，中非人才交流升温",
+      "tldr": "BBC 中文关注中非教育与职业培训合作升温，同时呈现各方对合作模式的多元讨论。",
+      "fact_detail": "据 BBC 中文报道，最新调查显示越来越多非洲青年将中国视为留学深造与就业发展的热门目的地。北京近年持续加大对非奖学金、高校交流和职业技能培训投入，但国际舆论围绕中非经贸与人才合作的影响仍存在不同声音。",
+      "context_impact": "随着欧美部分国家收紧留学生签证，中国高校在工程、数字基建与商科领域的奖学金及产业衔接优势，正成为连接全球南方青年人才的新纽带。",
+      "outlook_prediction": "中非合作正从早期基建工程向新能源、电商、数字支付和本地化职业教育延伸，双边人才流动预计将继续扩大。",
+      "terms": [
+        {
+          "term": "全球南方",
+          "category": "地缘概念",
+          "summary": "泛指亚洲、非洲、拉美等广大发展中国家与新兴经济体。",
+          "analogy": "国际舞台上最看重发展、教育和实惠合作的广大发展中阵营。",
+          "impact": "青年人才流向正悄然影响未来二十年各国的软实力与经贸黏性。"
+        }
+      ],
+      "published_ts": 1796429640,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "ecf73fbae48f",
+      "category": "politics",
+      "source": "德国之声中文",
+      "source_tier": "DW 中文国际",
+      "origin_tag": "华语国际",
+      "lang": "zh",
+      "url": "https://www.dw.com/zh/黄仁勋闭门问询笔录公布-特朗普一边力挺一边松口/a-80150211?maca=chi-rss-chi-all-1127-xml-mrss",
+      "published_cst": "12-05 23:26",
+      "region_zh": "美国 / 中美科技博弈",
+      "lat": 38.89,
+      "lon": -77.01,
+      "title_en": "黄仁勋闭门问询笔录公布 特朗普一边力挺一边松口",
+      "summary_en": "黄仁勋在国会遭两党严厉质询后，特朗普继续为他辩护，称没看到任何犯罪行为，但也说他的去留“主要取决于参议员”。新公布的闭门问询笔录显示，黄仁勋5月随特朗普访华后在北京与黄乐见面；他的安全许可已在辞职后被吊销。商务部长卢特尼克也将面临质询。",
+      "featured": false,
+      "title_zh": "黄仁勋闭门问询笔录细节公开：特朗普一边力挺一边称去留“看参议员”",
+      "tldr": "德国之声梳理笔录要点：黄仁勋安全许可被吊销，商务部长卢特尼克也将面临国会质询。",
+      "fact_detail": "据德国之声中文网报道，英伟达 CEO 黄仁勋遭美国国会两党严厉质询后，特朗普虽继续公开为其辩护称“没看到犯罪行为”，但同时松口表示相关人事与审查走向“主要取决于参议员”。新公布的闭门笔录还披露了黄仁勋访华期间的会面细节，并指出其安全许可已被吊销，美国商务部长卢特尼克接下来也将面临国会质询。",
+      "context_impact": "事件已从单一芯片公司内控风波外溢至华盛顿行政部门与国会之间的科技国安角力，直接牵动全球半导体产业链的政策预期。",
+      "outlook_prediction": "重点关注美国商务部听证会的后续表态，以及国会是否借机推动新一轮更严厉的对华高端算力芯片与渠道流向监管法案。",
+      "terms": [
+        {
+          "term": "国会闭门听证会",
+          "category": "美国监管",
+          "summary": "美国国会针对涉密或国安敏感议题召开的非公开质询会议。",
+          "analogy": "关起门来做的深度官方盘问。",
+          "impact": "笔录解密往往成为引发市场与外交震荡的关键节点。"
+        }
+      ],
+      "published_ts": 1796484360,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "b197f23d1e43",
+      "category": "politics",
+      "source": "Al Jazeera",
+      "source_tier": "半岛电视台国际",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.aljazeera.com/news/2026/12/5/serbias-next-govt-to-stop-arms-exports-to-israel-says-student-movement?traffic_source=rss",
+      "published_cst": "12-06 03:56",
+      "region_zh": "塞尔维亚 / 巴尔干",
+      "lat": 44.79,
+      "lon": 20.45,
+      "title_en": "Serbia’s next gov’t to stop arms exports to Israel, says student movement",
+      "summary_en": "Student List members tell Palestinian ambassador they will advocate a policy classifying Israel’s Gaza war as genocide.",
+      "featured": false,
+      "title_zh": "塞尔维亚学生政治力量表态：若组建下届政府将停止向以色列出口武器",
+      "tldr": "塞尔维亚青年参政团体向巴勒斯坦大使承诺，主张停止对以军售并调整中东立场。",
+      "fact_detail": "据半岛电视台报道，塞尔维亚影响力不断扩大的学生政治运动代表会见巴勒斯坦驻塞大使时表态，如果未来由其主导或参与组建下届政府，将停止塞尔维亚向以色列出口武器，并推动调整该国对加沙冲突的官方定性。",
+      "context_impact": "塞尔维亚是欧洲重要的传统军工弹药出口国。该表态折射出巴尔干地区国内抗议浪潮与中东地缘议题的交织，也为当地政局增添外交变数。",
+      "outlook_prediction": "关注塞尔维亚国内政治重组与大选民调动向，以及欧盟与以色列对贝尔格莱德外交转向的反应。",
+      "terms": [],
+      "published_ts": 1796500560,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "d3eeb5217395",
+      "category": "politics",
+      "source": "中新网要闻",
+      "source_tier": "中国新闻网",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-05/10743544.shtml",
+      "published_cst": "12-05 23:17",
+      "region_zh": "美国 / 白宫人事",
+      "lat": 38.9,
+      "lon": -77.04,
+      "title_en": "特朗普宣布迈克尔·华尔兹出任白宫新闻秘书",
+      "summary_en": "中新社华盛顿12月5日电 美国总统特朗普4日晚宣布，任命迈克尔·华尔兹(Michael Waltz)为白宫新闻秘书。华尔兹目前担任美国常驻联合国代表，他将于明年1月1日履新。",
+      "featured": false,
+      "title_zh": "特朗普宣布任命迈克尔·华尔兹出任白宫新闻秘书，明年元旦履新",
+      "tldr": "现任美国常驻联合国代表华尔兹将转任白宫首席发言人，强化白宫对外强硬沟通风格。",
+      "fact_detail": "据中新网华盛顿电，美国总统特朗普宣布任命现任美国常驻联合国代表迈克尔·华尔兹（Michael Waltz）出任白宫新闻秘书，并将于明年 1 月 1 日正式履新。",
+      "context_impact": "华尔兹拥有深厚国安与外交背景，由驻联合国代表直接转任白宫新闻秘书，显示白宫希望将核心外交与国安叙事更紧密地整合进日常新闻发布体系。",
+      "outlook_prediction": "接下来可关注美国常驻联合国代表的继任人选，以及明年 1 月后白宫新闻简报会在涉外热点上的措辞变化。",
+      "terms": [],
+      "published_ts": 1796483820,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "b7e216af11ed",
+      "category": "finance",
+      "source": "中新网财经",
+      "source_tier": "中国新闻网财经",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-05/10743529.shtml",
+      "published_cst": "12-05 22:24",
+      "region_zh": "中国大陆 / 河南郑州",
+      "lat": 34.75,
+      "lon": 113.62,
+      "title_en": "中外嘉宾河南郑州共探航空业绿色转型路径",
+      "summary_en": "中新社郑州12月5日电 (记者 韩章云 阚力)作为2026年郑州—卢森堡“空中丝绸之路”国际合作论坛重要活动的“空中丝路”绿色与可持续发展平行论坛5日在河南郑州举办，与会的中外嘉宾围绕绿色航空、低碳物流、可持续航油、航空碳中和开展研讨，共探航空业绿色转型路径。",
+      "featured": true,
+      "title_zh": "郑州—卢森堡“空中丝绸之路”论坛聚焦绿色航空与可持续航油合作",
+      "tldr": "中外嘉宾在郑州共商低碳航空物流与可持续航空燃料（SAF），推动中欧货运绿色升级。",
+      "fact_detail": "据中新网财经报道，2026 年郑州—卢森堡“空中丝绸之路”国际合作论坛绿色与可持续发展平行论坛 5 日在河南郑州举行。中外与会代表重点围绕绿色航空、低碳跨境物流、可持续航空燃料（SAF）及航空碳中和路径展开合作研讨。",
+      "context_impact": "随着欧盟碳关税与国际民航减碳硬性指标逐步收紧，中欧航空货运枢纽提前布局可持续航油与低碳物流标准，对稳定跨境电商和精密制造空运成本意义重大。",
+      "outlook_prediction": "国内可持续航油（SAF）产能建设与中欧航空枢纽绿色航线试点预计将在 2027 年迎来更多商业落地订单。",
+      "terms": [
+        {
+          "term": "碳中和",
+          "category": "能源转型",
+          "summary": "通过节能减排与清洁燃料使人为碳排放与吸收达到净零。",
+          "analogy": "给行业碳账本做收支平衡。",
+          "impact": "国际航空业正面临越来越严格的碳排放合规门槛。"
+        }
+      ],
+      "published_ts": 1796480640,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "3f8c4df41148",
+      "category": "finance",
+      "source": "中央社 CNA 财经",
+      "source_tier": "台湾中央社财经",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aopl/202612050226.aspx",
+      "published_cst": "12-05 23:44",
+      "region_zh": "台湾 / 香港半导体供应链",
+      "lat": 22.3,
+      "lon": 114.18,
+      "title_en": "CBS：輝達核心夥伴偉仕佳杰有中國政府持股、與解放軍有關連",
+      "summary_en": "（中央社香港5日綜合外電報導）美國媒體報導，輝達（Nvidia）稱其在東南亞「核心策略夥伴」的香港公司偉仕佳杰不僅有中國政府持股，並與中國軍方有關聯，還與4家遭美國列入黑名單的中國企業合作。",
+      "featured": true,
+      "title_zh": "美媒点名英伟达东南亚分销伙伴伟仕佳杰，牵出亚洲芯片渠道合规审查风波",
+      "tldr": "中央社转述 CBS 报道：美方紧盯英伟达亚太核心分销商股权背景与实体清单合作细节。",
+      "fact_detail": "据台湾中央社财经援引美媒 CBS 报道，英伟达在东南亚的重要策略合作伙伴、香港分销商伟仕佳杰（VSTECS）被美媒指出存在相关国资持股背景，并与被列入美国出口黑名单的部分企业存在往来，引发美国政界对亚洲算力芯片分销渠道的进一步审查。",
+      "context_impact": "台湾是全球 AI 伺服器与芯片封装代工重镇，而香港与东南亚则是重要分销枢纽。美方把审查视线从芯片设计商延伸到下游代理商，意味整条亚太 AI 硬件渠道的合规门槛将全面拉高。",
+      "outlook_prediction": "需警惕美国商务部工业与安全局（BIS）是否对东南亚及香港分销商出台更严格的终端客户核查（KYC）新规。",
+      "terms": [
+        {
+          "term": "实体清单",
+          "category": "贸易管制",
+          "summary": "美国商务部出口管制黑名单，限制受列企业获取含美技术的芯片与设备。",
+          "analogy": "科技供应链里的限购黑名单。",
+          "impact": "分销商一旦触碰实体清单红线，将面临严厉二级处罚风险。"
+        }
+      ],
+      "published_ts": 1796485440,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "ddc37e80a74e",
+      "category": "finance",
+      "source": "CNBC Top",
+      "source_tier": "CNBC 全球财经",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+      "published_cst": "12-05 23:23",
+      "region_zh": "全球加密市场",
+      "lat": 40.71,
+      "lon": -74.0,
+      "title_en": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+      "summary_en": "Bitcoin appears to be facing an existential crisis from the threat of artificial intelligence cracking its encryption and it's not letting up over the weekend.",
+      "featured": true,
+      "title_zh": "AI 破解加密担忧发酵，比特币跌破 4.1 万美元、一个月内近乎腰斩",
+      "tldr": "市场担忧前沿 AI 加速威胁加密算法安全，抛压蔓延至周末，比特币单月暴跌近半。",
+      "fact_detail": "据 CNBC 报道，受市场担忧人工智能技术可能加速威胁现有密码学安全体系的情绪冲击，比特币价格周末持续承压并跌破 41,000 美元关口，较一个月前高点已近乎腰斩。",
+      "context_impact": "加密资产高度依赖底层密码学信任与高风险偏好流动性。叠加本周美股科技板块剧烈回调，杠杆多头连续强平进一步放大了跌势。",
+      "outlook_prediction": "短期需密切关注主流密码学社区与核心开发者的技术澄清，以及比特币现货 ETF 资金净流向——若恐慌情绪被证伪，超跌反弹往往同样剧烈；若机构持续赎回，下方支撑仍将经受考验。",
+      "terms": [
+        {
+          "term": "风险偏好",
+          "category": "市场情绪",
+          "summary": "资金愿意追逐高波动股票/加密资产，还是转向黄金现金避险的情绪状态。",
+          "analogy": "全市场胆子大还是胆子小的实时温度计。",
+          "impact": "情绪转向避险时，高弹性加密资产往往跌幅居前。"
+        },
+        {
+          "term": "量子计算",
+          "category": "前沿科学",
+          "summary": "利用量子特性并行运算的新型计算范式，长期被视为传统加密算法的潜在挑战。",
+          "analogy": "能同时走所有迷宫岔路的超级算力，因此引发加密界提前焦虑。",
+          "impact": "抗量子与密码学安全升级正成为金融与加密领域高频议题。"
+        }
+      ],
+      "published_ts": 1796484180,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "6530474e7a32",
+      "category": "finance",
+      "source": "CNBC Economy",
+      "source_tier": "CNBC 宏观经济",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "published_cst": "12-05 21:00",
+      "region_zh": "美国 / 就业市场",
+      "lat": 40.75,
+      "lon": -73.98,
+      "title_en": "AI is changing the labor market — even if it’s not killing jobs",
+      "summary_en": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
+      "featured": false,
+      "title_zh": "AI 尚未引发大规模裁员，但正深刻改写招聘与工作方式",
+      "tldr": "最新就业数据显示美国暂未现 AI 失业潮，但初级岗位门槛、求职方式和工时结构已变。",
+      "fact_detail": "据 CNBC Economy 分析，尽管市场长期担忧人工智能会迅速消灭大量工作岗位，但美国最新宏观就业数据尚未显示出由 AI 直接引发的大规模失业潮；不过招聘筛选标准、求职竞争方式和员工日常时间分配正发生显著结构性变化。",
+      "context_impact": "企业现阶段更多采取“冻结初级扩招 + 用 AI 提升存量员工效率”的渐进策略，这意味着短期失业率未必飙升，但应届生和标准化白领岗位的入行难度明显提高。",
+      "outlook_prediction": "未来几个季度的美国非农就业与薪酬增速数据，将是判断 AI 红利能否转化为全社会生产率提升（进而缓解通胀）的核心观察窗口。",
+      "terms": [
+        {
+          "term": "非农数据",
+          "category": "宏观指标",
+          "summary": "美国每月公布的新增非农业就业人数，是衡量美国经济冷暖的头号指标。",
+          "analogy": "美国劳动力市场的月度权威体检报告。",
+          "impact": "直接左右美联储对降息节奏和软着陆的判断。"
+        }
+      ],
+      "published_ts": 1796475600,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "9e4d6bc53af1",
+      "category": "finance",
+      "source": "BBC Business",
+      "source_tier": "BBC 商业财经",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+      "published_cst": "12-05 05:14",
+      "region_zh": "美国 / 华尔街",
+      "lat": 40.71,
+      "lon": -74.01,
+      "title_en": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+      "summary_en": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+      "featured": false,
+      "title_zh": "AI 板块担忧集中爆发，英伟达股价重挫拖累美股大盘走低",
+      "tldr": "治理风波叠加估值焦虑，英伟达领跌核心 AI 概念股并带弱标普与纳斯达克指数。",
+      "fact_detail": "据 BBC Business 报道，受多项围绕人工智能产业前景、公司治理与合规风险的负面因素叠加影响，投资者集中抛售核心 AI 芯片与科技股，英伟达股价大幅下挫，拖累美股主要股指整体走低。",
+      "context_impact": "由于英伟达及少数超大市值科技股在标普 500 与纳斯达克中权重极高，单只核心龙头的剧烈波动极易引发被动指数基金连锁抛压，波及全球风险资产情绪。",
+      "outlook_prediction": "短期需关注美股科技板块能否在关键技术支撑位企稳，以及资金是否明显轮动向公用事业、医疗和黄金等防御性板块。",
+      "terms": [
+        {
+          "term": "标普500",
+          "category": "全球股指",
+          "summary": "覆盖美国 500 家最大上市公司的股票指数，是全球股市核心风向标。",
+          "analogy": "美股国家队全明星大盘。",
+          "impact": "头部科技权重极高，AI 龙头波动直接牵动大盘方向。"
+        },
+        {
+          "term": "估值泡沫",
+          "category": "资本市场",
+          "summary": "资产价格因乐观预期被推高至显著透支盈利能力的高位。",
+          "analogy": "故事讲得太满时，稍有风吹草动就会触发剧烈回调。",
+          "impact": "市场正重新校准 AI 基础设施投入与盈利兑现的节奏。"
+        }
+      ],
+      "published_ts": 1796418840,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "48c55fa2153b",
+      "category": "finance",
+      "source": "Financial Times",
+      "source_tier": "英国金融时报",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1",
+      "published_cst": "12-06 03:33",
+      "region_zh": "美国 / AI 与密码安全",
+      "lat": 37.77,
+      "lon": -122.42,
+      "title_en": "OpenAI and Anthropic accelerate plans to overhaul encryption systems",
+      "summary_en": "Switch to post-quantum cryptography by ‘first half of 2027’ comes after creators of ChatGPT and Claude warned of weaknesses in existing systems",
+      "featured": false,
+      "title_zh": "OpenAI 与 Anthropic 加速加密系统大换血，拟于 2027 上半年切换抗量子密码",
+      "tldr": "两大头部 AI 实验室示警现有加密脆弱性，提前启动“后量子密码学”全线升级。",
+      "fact_detail": "据英国《金融时报》报道，ChatGPT 开发商 OpenAI 与 Claude 开发商 Anthropic 正加速推进底层加密体系升级，计划在 2027 年上半年之前全面迁移至“后量子密码学”（Post-Quantum Cryptography）。此前两家机构均警告现有加密机制面临前沿计算与 AI 辅助分析的潜在弱点。",
+      "context_impact": "这一动向与本周比特币暴跌、以及科技界对密码学安全边界的焦虑高度呼应——连顶级 AI 公司自己都在抢跑升级抗量子防线，将倒逼银行、云厂商和区块链协议加快跟进。",
+      "outlook_prediction": "2027 年预计成为全球科技巨头与金融机构批量部署抗量子加密协议的元年，网络安全与加密硬件升级板块将迎来确定性需求。",
+      "terms": [
+        {
+          "term": "量子计算",
+          "category": "前沿科学",
+          "summary": "利用量子叠加与纠缠实现超强并行计算的技术，被视为传统公钥加密体系的长期挑战。",
+          "analogy": "能瞬间试完传统密码所有组合的超级开锁器。",
+          "impact": "迫使互联网和金融底层提前向“后量子密码”迁移。"
+        }
+      ],
+      "published_ts": 1796499180,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "5f55977969d0",
+      "category": "finance",
+      "source": "中新网财经",
+      "source_tier": "中国新闻网财经",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-05/10743526.shtml",
+      "published_cst": "12-05 22:21",
+      "region_zh": "中国大陆 / 云南腾冲",
+      "lat": 25.02,
+      "lon": 98.49,
+      "title_en": "中外科学家云南腾冲论道通用人工智能",
+      "summary_en": "中新社云南腾冲12月5日电 (记者 韩帅南)2026年腾冲科学家论坛5日在云南腾冲开幕。论坛举办期间，人工智能(AI)发展成为中外科学家关注的议题。",
+      "featured": false,
+      "title_zh": "2026 腾冲科学家论坛开幕，中外顶尖学者共议通用人工智能演进方向",
+      "tldr": "海内外科学家齐聚云南腾冲，围绕通用人工智能（AGI）、科研范式变革与安全治理展开对话。",
+      "fact_detail": "据中新网财经报道，2026 年腾冲科学家论坛 5 日在云南腾冲开幕，通用人工智能（AGI）的技术突破路径、科研赋能与伦理治理成为中外科学家共同聚焦的核心议题。",
+      "context_impact": "在国际科技竞争加剧的背景下，以科学家论坛为载体的跨国学术交流机制，为中美欧科研界围绕基础科学和 AI 安全保留了重要对话窗口。",
+      "outlook_prediction": "关注论坛后续发布的人工智能赋能生物医药、新材料等垂直领域联合科研合作项目。",
+      "terms": [],
+      "published_ts": 1796480460,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "b0ca832b85ca",
+      "category": "gaming",
+      "source": "触乐",
+      "source_tier": "国内权威游戏报道",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "http://www.chuapp.com/article/291817.html",
+      "published_cst": "12-05 19:05",
+      "region_zh": "中国大陆 / 游戏行业",
+      "lat": 39.9,
+      "lon": 116.4,
+      "title_en": "11月版号下发，网易《雾海之下》过审，2026年度中国电竞产业年会召开，Valve宣布取消2月Steam新品节",
+      "summary_en": "■ 11月游戏版号下发，网易《雾海之下》过审，B站三七灵犀各有收获 11月30日，国家新闻出版署公布2026年10月国产网络游戏审批信息，同步更新进口网络游戏审批信息及审批变更信息。本月共212款游戏过审，其中国产网络游戏205款，进口网络游戏7款，另有14款游戏进行了版号信息变更。 和10月相比，11月版号供给依然保持高位常态化节奏，环比小幅走高。从品类结构来看，移动端相关产品依然占据绝对主体。11月国产版号里，移动类127款、移动-休闲益智类56款，另有移动+客户端双端、移动+网页双端产品，同时保留少量纯客户端、游戏机专属品类。 截至11月，2026年全年累计版号来到1978款，其中国产1913款、进口65款。 名单内有多款市场关注度较高的产品。国产方面，网易雷火俯视角撤离玩法新作《雾海之下》、B站战棋《三国火凤燎原》受到较多关注；三七互娱、灵犀互娱等厂商也有休闲、模拟类新品获批。进口名单中，牧雅辰《纪念碑谷3》、上海数龙《彩虹岛：经典》等产品入选，兼具长线IP价值与差异化玩法。整体来看，版号供给稳定、品类结构持续丰富，既保留手游基本盘，也持续给双端、主机、休闲创新产品留出空间。 《雾海之下》由网易雷火织屋工作室研发，是",
+      "featured": true,
+      "title_zh": "国内 11 月 212 款游戏版号下发、网易《雾海之下》过审；Valve 罕见取消 2 月 Steam 新品节",
+      "tldr": "触乐周报：国产与进口版号维持高位常态化供给，同时 Steam 调整明年春季档期引独立开发者关注。",
+      "fact_detail": "据触乐报道，国家新闻出版署公布最新一批审批信息，单月共有 212 款游戏获批版号（含国产 205 款、进口 7 款），网易《雾海之下》以及 B 站、三七互娱、灵犀互娱等厂商均有新品过审。同期 2026 年度中国电竞产业年会召开，海外方面 Valve 宣布取消 2027 年 2 月 Steam 新品节。",
+      "context_impact": "国内单月超 200 款版号的高位常态化发放，为大厂新游定档和中小团队融资吃下定心丸；而 Steam 新品节档期变动则会直接打乱大量出海独立游戏明年的宣发试玩节奏。",
+      "outlook_prediction": "随着版号供给充裕，明年国内游戏市场竞争将更聚焦“高品质多端互通”与“长线留存”，同时出海团队需重新规划 Steam 促销与试玩曝光窗口。",
+      "terms": [
+        {
+          "term": "3A游戏",
+          "category": "游戏行业",
+          "summary": "高预算、高工业化水准的大型旗舰游戏作品。",
+          "analogy": "游戏圈的大制作院线大片。",
+          "impact": "版号稳定发放与跨端技术成熟正推动更多国产高规格作品立项。"
+        }
+      ],
+      "published_ts": 1796468700,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "b56de530744d",
+      "category": "gaming",
+      "source": "机核 GCORES",
+      "source_tier": "国内游戏与次文化",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.gcores.com/radios/222861",
+      "published_cst": "12-05 23:00",
+      "region_zh": "中国大陆 / 全球游戏周报",
+      "lat": 39.92,
+      "lon": 116.41,
+      "title_en": "大结果，核周报 12.5",
+      "summary_en": "本期时间轴制作：西楼 本期要闻：库洛新作《不完全燃烧》正式公布；《烽火十四》全新实机演示公开；EA公布《漫威钢铁侠》首个正式预告；《GTA6》原声专辑登顶 Billboard ；Valve 首次取消2027年2月Steam 新品节；微软接近把 Arkane Lyon 卖给「非育碧」的神秘买家；《战锤40K：战争黎明4》与《雷曼：传奇再叙》首批媒体评分出炉等。",
+      "featured": true,
+      "title_zh": "库洛新作《不完全燃烧》公布、EA《漫威钢铁侠》首曝、微软拟售 Arkane Lyon",
+      "tldr": "本周游戏圈大新闻扎堆：库洛与国产新作放实机、GTA 6 原声登顶榜单、微软传将剥离老牌工作室。",
+      "fact_detail": "据机核 GCORES 本期周报汇总，本周国内外游戏圈重磅频出：库洛游戏正式公布新作《不完全燃烧》，国产新作《烽火十四》放出实机演示；海外方面 EA 公开《漫威钢铁侠》首支正式预告，《GTA 6》原声专辑登顶 Billboard 榜单，另传微软接近将《耻辱》开发商 Arkane Lyon 出售给神秘买家。",
+      "context_impact": "一方面国产二游与单机动作新势力持续拿出一线工业水准新作；另一方面欧美传统主机巨头微软正通过出售部分工作室收缩战线、优化游戏部门利润率。",
+      "outlook_prediction": "关注微软工作室出售传闻的正式落地买家，以及明年多款国产跨平台新作的首次封闭测试玩家口碑。",
+      "terms": [],
+      "published_ts": 1796482800,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "82a75045c0e8",
+      "category": "gaming",
+      "source": "巴哈姆特 GNN",
+      "source_tier": "台湾权威游戏动漫",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=316253",
+      "published_cst": "12-06 02:38",
+      "region_zh": "台湾 / G-Eight 游戏展",
+      "lat": 25.04,
+      "lon": 121.53,
+      "title_en": "見好就收還是豪賭追擊？Roguelike 自走棋新作《全軍出雞》電玩瘋實機試玩影片公開",
+      "summary_en": "Devolver Digital 此次在 G-Eight 2026 遊戲展會場開放 Roguelike 自走棋新作《全軍出雞》試玩，巴哈姆特電玩瘋釋出現場實機試玩影片，展示如何從零開始招募動物，一路擴編大軍面對敵人來襲。 在《全軍出雞》中，玩家要集結各種動物、植物，....",
+      "featured": true,
+      "title_zh": "台湾 G-Eight 2026 游戏展现场直击：Roguelike 自走棋新作《全军出鸡》实机公开",
+      "tldr": "巴哈姆特电玩疯释出台北 G-Eight 独立游戏展试玩实机，展现高人气肉鸽自走棋玩法。",
+      "fact_detail": "据台湾巴哈姆特 GNN 报道，知名独立发行商 Devolver Digital 在台北 G-Eight 2026 游戏展现场开放 Roguelike 自走棋新作《全军出鸡》试玩，巴哈姆特电玩疯同步公开实机试玩影片，呈现玩家从零招募动物与植物军团、在见好就收与豪赌追击间抉择的爽快循环。",
+      "context_impact": "台北 G-Eight 近年已成长为华语圈极具活力的独立游戏展会，吸引越来越多欧美顶级独立发行商（如 Devolver）亲自赴台参展并重视繁简中文玩家反馈。",
+      "outlook_prediction": "轻量化、强策略的“肉鸽 + 自走棋”细分品类在 Steam 与移动端仍具极强爆款潜质，可留意该作后续 Demo 上线时间。",
+      "terms": [],
+      "published_ts": 1796495880,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "4821820116f2",
+      "category": "gaming",
+      "source": "4Gamers TW",
+      "source_tier": "台湾游戏与电竞",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.4gamers.com.tw/news/detail/83749/youtube-excludes-fully-ai-generated-music-from-subscription-payouts-adds-ai-voice-likeness-detection",
+      "published_cst": "12-06 00:45",
+      "region_zh": "台湾 / 科技与内容生态",
+      "lat": 25.03,
+      "lon": 121.56,
+      "title_en": "YouTube排除純AI音樂訂閱分潤！開抓AI仿冒人聲 本尊可要求下架歌曲",
+      "summary_en": "YouTube 於 12 月 4 日宣布推出三項措施保障音樂創作者面對生成式 AI 衝擊，包括新增 AI 歌聲仿冒偵測功能、將完全由 AI 生成的音樂排除在訂閱收益分配之外，以及調整 YouTube 和 YouTube Music 的推薦機制，減少低品質 AI 音樂的曝光。",
+      "featured": false,
+      "title_zh": "YouTube 正式出手整治 AI 音乐：纯 AI 歌曲排除订阅分润，严打仿冒人声",
+      "tldr": "4Gamers 报道：YouTube 推三项新规，不仅砍掉纯 AI 音乐分润，还上线原唱声纹维权下架工具。",
+      "fact_detail": "据台湾游戏科技媒体 4Gamers 报道，YouTube 宣布推出三项保护音乐创作者的新政策：上线 AI 歌声仿冒侦测功能允许原唱要求下架侵权歌曲、将完全由 AI 生成的音乐排除在订阅收益分成之外，并调整推荐算法压低低品质 AI 音乐曝光。",
+      "context_impact": "这是全球最大视频与音频平台首次从“真金白银的分润规则”直接切断纯 AI 批量洗稿音乐的变现路径，对游戏二创、独立音乐人及内容创作者生态影响深远。",
+      "outlook_prediction": "Spotify、Apple Music 及国内音视频平台预计将密切跟进类似“人类创作认证与分润分级”规则。",
+      "terms": [
+        {
+          "term": "版权诉讼",
+          "category": "科技与文娱",
+          "summary": "创作者围绕声音、音乐与作品被 AI 未经授权模仿或训练发起的维权行动。",
+          "analogy": "明确界定“用 AI 模仿你的声音赚钱”到底算不算侵权。",
+          "impact": "平台主动切割纯 AI 分润，正成为行业新合规基准。"
+        }
+      ],
+      "published_ts": 1796489100,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "023663a2655b",
+      "category": "gaming",
+      "source": "IGN",
+      "source_tier": "全球游戏资讯",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.ign.com/articles/fortnite-infinite-kicks-off-new-era-with-major-gameplay-changes-in-launch-trailer",
+      "published_cst": "12-06 00:45",
+      "region_zh": "全球游戏行业",
+      "lat": 35.78,
+      "lon": -78.78,
+      "title_en": "Fortnite Infinite Kicks Off New Era With Major Gameplay Changes in Launch Trailer",
+      "summary_en": "Epic Games has revealed Fortnite Infinite, a new era for its massively popular multiplayer game that will bring some of the biggest gameplay changes it's seen in years later today.",
+      "featured": false,
+      "title_zh": "《堡垒之夜》开启“Infinite”新纪元，发布预告披露多年来最大玩法革新",
+      "tldr": "Epic Games 公布 Fortnite Infinite 预告片，将引入多年来最大规模核心机制调整。",
+      "fact_detail": "据 IGN 报道，Epic Games 正式公布《堡垒之夜：无限》（Fortnite Infinite）上线预告，宣布这款全球现象级多人在线游戏将步入全新纪元，并在今日推出多年来幅度最大的核心玩法变革。",
+      "context_impact": "在长线运营游戏普遍面临玩家审美疲劳与竞争分流的当下，《堡垒之夜》持续通过大版本重塑、虚幻引擎工具生态和跨界 IP 联动维持超高日活。",
+      "outlook_prediction": "新版本上线后首周同时在线峰值与创作者地图生态反馈，将直接检验这次激进机制改动能否吸引老玩家回流。",
+      "terms": [
+        {
+          "term": "游戏引擎",
+          "category": "游戏科技",
+          "summary": "如虚幻引擎（Unreal）等统一负责游戏画面光影与物理模拟的底层框架。",
+          "analogy": "盖游乐场用的全套施工地基和灯光系统。",
+          "impact": "Epic 借《堡垒之夜》持续展示并反哺自家虚幻引擎生态。"
+        }
+      ],
+      "published_ts": 1796489100,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "2dbb4d099aeb",
+      "category": "gaming",
+      "source": "PC Gamer",
+      "source_tier": "全球 PC 游戏媒体",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forevers-profession-overhaul-needs-a-lot-more-care-before-it-exists-as-promised/",
+      "published_cst": "12-06 02:00",
+      "region_zh": "国际 / PC 端游",
+      "lat": 51.5,
+      "lon": -0.12,
+      "title_en": "WoW: Forever's profession overhaul needs a lot more care before it exists as-promised",
+      "summary_en": "Terminally Online (Image credit: Future) This is Terminally Online : PC Gamer's very own MMO column. Every other week, I'll be sharing my thoughts on the genre, interviewing fellow MMO-heads like me, taking a deep-dive into mechanics we've all taken for granted, and, occasionally, bringing in guest writers to talk about their MMO of choice. Now I've had time to sit at the top of my—genuinely blissful—journey from 1-60 in WoW: Forever (and I am, besides, about 24 levels deep into an alt), it's starting to become evi",
+      "featured": false,
+      "title_zh": "《魔兽世界》专业制造系统改版仍距承诺有明显差距",
+      "tldr": "外媒 MMO 专栏直言《魔兽世界》新版本专业系统虽然方向对，但经济平衡与体验仍需打磨。",
+      "fact_detail": "据 PC Gamer MMO 专栏评述，尽管暴雪试图在《魔兽世界》最新形态中对专业制造系统进行大刀阔斧的重构，但从目前玩家社区反馈与游戏内经济循环来看，这套系统距离官方当初承诺的深度与便捷度仍有不少打磨空间。",
+      "context_impact": "对于运营二十余年的长青 MMORPG 而言，生活技能与拍卖行经济系统的微小改动往往牵一发而动全身，直接决定休闲玩家与核心公会玩家的留存。",
+      "outlook_prediction": "预计暴雪将在后续小版本补丁中继续微调专业订单门槛与材料产出效率，以缓和玩家社区争议。",
+      "terms": [],
+      "published_ts": 1796493600,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "bc76d8a1043c",
+      "category": "gaming",
+      "source": "Eurogamer",
+      "source_tier": "欧洲深度游戏评论",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview",
+      "published_cst": "12-05 19:40",
+      "region_zh": "新西兰 / 独立游戏",
+      "lat": -36.85,
+      "lon": 174.76,
+      "title_en": "From Umurangi Generation to Penguin Colony: the small indigenous developer tackling the world's biggest issues",
+      "summary_en": "\"Next time with our games, when the title or logo shows, we're just gonna have someone say the word,\" laughs Naphtali Faulkner, founder of Origame Digital, the studio behind Umurangi Generation and most recently, the critically acclaimed Penguin Colony. \"It's got a little bit of a common notation to origami – that was kind of one of the reasons we chose that,\" Faulkner says, \"but the idea with the studio name was original games from the original people.\" Read more",
+      "featured": false,
+      "title_zh": "从《摄影世代》到新作《企鹅殖民地》，小团队如何用游戏回应现实议题",
+      "tldr": "独立工作室 Origame Digital 创始人受访，讲述以独特文化视角创作生态与社会题材游戏的经历。",
+      "fact_detail": "据 Eurogamer 深度专访，曾凭借赛博摄影佳作《Umurangi Generation》广受好评的新西兰小型独立工作室 Origame Digital 分享了新作《Penguin Colony》的研发幕后，展示小团队如何坚持鲜明作者风格并借游戏探讨气候与全球议题。",
+      "context_impact": "在大厂 3A 项目因预算失控频频裁员的背景下，具备鲜明视觉风格与强烈表达欲的小型独立工作室正赢得越来越多核心玩家与评奖机构青睐。",
+      "outlook_prediction": "独立游戏赛道两极分化加剧：平庸换皮作品越来越难出头，而有强烈辨识度与主播直播效果的精品独立作将持续破圈。",
+      "terms": [],
+      "published_ts": 1796470800,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "53b8f559441a",
+      "category": "gaming",
+      "source": "Gematsu",
+      "source_tier": "日系与主机游戏快讯",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.gematsu.com/2026/12/rhythm-platformer-dating-simulation-game-velvet-borrowed-light-announced-for-pc",
+      "published_cst": "12-06 03:30",
+      "region_zh": "国际 / PC 独立新作",
+      "lat": 35.68,
+      "lon": 139.69,
+      "title_en": "Rhythm platformer dating simulation game Velvet: Borrowed Light announced for PC",
+      "summary_en": "The Good Stuff has announced Velvet: Borrowed Light, a Guitar Hero meets “action-packed movement platformer …",
+      "featured": false,
+      "title_zh": "节奏平台跳跃 + 恋爱模拟混搭新作《Velvet: Borrowed Light》正式公布登陆 PC",
+      "tldr": "Gematsu 快讯：一款把《吉他英雄》音乐节奏、高速动作跳跃与恋爱剧情结合的创意新作官宣。",
+      "fact_detail": "据主机与日系游戏资讯站 Gematsu 报道，开发商 The Good Stuff 正式公布登陆 PC 平台的跨类型新作《Velvet: Borrowed Light》，主打将音乐节奏玩法、高速动作平台跳跃与恋爱模拟叙事融为一炉。",
+      "context_impact": "近年 Steam 玩家对单一传统类型渐感疲惫，“跨品类奇趣混搭”（如音游 + 肉鸽、动作 + 恋爱）正成为中小型团队在拥挤市场中突围的常见打法。",
+      "outlook_prediction": "此类跨界新作的成败高度取决于手感调校与音乐品质，建议关注其后续 Steam 商店页与试玩版评价。",
+      "terms": [],
+      "published_ts": 1796499000,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "eefbd9a3164d",
+      "category": "entertainment",
+      "source": "IT之家",
+      "source_tier": "国内科技数码快讯",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ithome.com/1/037/558.htm",
+      "published_cst": "12-05 23:38",
+      "region_zh": "中国大陆 / 前沿量子科技",
+      "lat": 31.82,
+      "lon": 117.23,
+      "title_en": "我国科学家取得量子纠错突破：首次在超导体系成套演示表面码逻辑运算，107 比特“祖冲之 3.2 号”取得新进展",
+      "summary_en": "IT之家 12 月 5 日消息，中国科学技术大学潘建伟、朱晓波、彭承志、陈福升等科学家，联合清华大学陈建鑫课题组等，首次在超导体系上成套演示了表面码逻辑运算。 这一成果标志着超导量子纠错从“受保护的逻辑存储”迈向“主动的容错逻辑运算”，为通用容错量子计算奠定了关键技术基础。相关成果于 12 月 4 日发表于《科学》（Science）。 ▲ 基于“Patch”的表面码逻辑操作架构：数据 Patch 存储逻辑比特，辅助 Patch 承担路由与联合测量，魔术态工厂提供非 Clifford 资源；绿色实线框为本工作演示的容错原语层与克利福德门集 据中国科学技术大学介绍，容错通用量子计算机需要先通过量子纠错，将多个物理量子比特编码为一个逻辑量子比特，从而降低量子信息存储和处理过程中的错误率。 表面码是目前较成熟的量子纠错方案之一，但能够稳定存储量子信息，并不意味着能够在维持纠错保护的同时执行计算。如何在编码状态下完成逻辑门操作，是实现容错量子计算需要解决的关键问题。 此前，2022 年，合肥国家实验室基于“祖冲之 2 号”超导量子处理器实现了码距为 3 的表面码逻辑量子比特；2023 年，谷歌实现码距为 5 的表面码纠错；2025 年",
+      "featured": true,
+      "title_zh": "中国科学家取得超导量子纠错重大突破：“祖冲之 3.2 号”首次成套演示表面码逻辑运算",
+      "tldr": "中科大联合清华团队成果登上《科学》杂志，标志着超导量子计算迈向主动容错逻辑运算。",
+      "fact_detail": "据 IT 之家报道，中国科学技术大学潘建伟、朱晓波、彭承志等科学家联合清华大学团队，基于 107 比特“祖冲之 3.2 号”超导量子处理器，首次在超导体系上成套演示了表面码逻辑运算，相关成果于 12 月 4 日正式发表在顶级期刊《科学》（Science）。",
+      "context_impact": "量子比特极易受环境噪声干扰出错，因此“纠错并能稳定做逻辑运算”是通往实用化通用量子计算机的最大门槛。此次突破证明中国在超导量子计算第一梯队持续与谷歌等顶尖团队正面竞速。",
+      "outlook_prediction": "结合同期欧美 AI 巨头加速迁移抗量子加密的动向，未来 3~5 年“实用级量子纠错”与“抗量子网络安全”将成为全球科技竞赛的双主线。",
+      "terms": [
+        {
+          "term": "量子计算",
+          "category": "前沿科学",
+          "summary": "利用量子叠加与纠缠进行超高并行度运算的前沿计算体系。",
+          "analogy": "能同时探索迷宫所有路径的未来超级引擎，而“表面码纠错”就是防止它算错的防抖系统。",
+          "impact": "容错逻辑运算突破意味着量子计算离真实工程应用又近了一大步。"
+        }
+      ],
+      "published_ts": 1796485080,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "ab5b6c5d729f",
+      "category": "entertainment",
+      "source": "爱范儿",
+      "source_tier": "国内前沿科技生活",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ifanr.com/1698898?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_cst": "12-05 23:42",
+      "region_zh": "中国大陆 / 鸿蒙生态",
+      "lat": 22.54,
+      "lon": 114.06,
+      "title_en": "鸿蒙星光盛典把排面留给伙伴",
+      "summary_en": "好底座托举好应用，好伙伴成就好生态，当每一份微光汇成星河，万千共建者正“在一起，向未来”，奔赴更广阔的鸿蒙新世界！ #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "featured": true,
+      "title_zh": "鸿蒙星光盛典聚焦开发者与生态伙伴，展示国产操作系统共建成果",
+      "tldr": "爱范儿报道鸿蒙生态年度盛典：底座成熟之后，头部与应用开发者成为舞台真正主角。",
+      "fact_detail": "据爱范儿报道，华为近期举办“鸿蒙星光盛典”，将核心聚光灯留给了共同参与适配与创新的生态伙伴与开发者，集中展示鸿蒙系统在跨终端协同与原生应用体验上的最新进展。",
+      "context_impact": "操作系统的真正护城河从来不是内核代码本身，而是千万级应用开发者和硬件厂商愿不愿意持续投入维护。把生态伙伴推到台前，标志着鸿蒙重心已从“技术突围”转向“商业繁荣”。",
+      "outlook_prediction": "接下来检验鸿蒙生态成色的核心指标将是中长尾高频应用的功能更新同步速度，以及 PC、车机与手机跨端协同的日常流畅度。",
+      "terms": [],
+      "published_ts": 1796485320,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "37194417b1d2",
+      "category": "entertainment",
+      "source": "少数派",
+      "source_tier": "数字效率与科技",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://sspai.com/prime/story/inside-release-notes-261205",
+      "published_cst": "12-05 17:01",
+      "region_zh": "中国大陆 / 移动安全与科技",
+      "lat": 22.54,
+      "lon": 114.05,
+      "title_en": "具透 Plus：向后量子密码学的提前迁移；Android 生态推进侧载应用身份验证",
+      "summary_en": "[......] 查看全文 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
+      "featured": true,
+      "title_zh": "全球提前向后量子密码迁移，安卓生态同步收紧侧载应用身份验证",
+      "tldr": "两大底层安全趋势并行：通信加密防未来量子破解，安卓系统则进一步规范第三方侧载安装。",
+      "fact_detail": "据少数派《具透 Plus》深度专栏梳理，近期科技底层出现两项关键安全演进：一是大型科技与加密基础设施正提前启动向后量子密码学迁移；二是 Android 生态正在推进更严格的侧载应用开发者身份验证机制。",
+      "context_impact": "对普通手机用户而言，安卓强化侧载身份验证一方面能减少恶意山寨软件窃取隐私，另一方面也让原本自由度极高的第三方安装包分发体系更向苹果 iOS 的强审核模式靠拢。",
+      "outlook_prediction": "随着欧美反垄断推动 iOS 开放侧载、同时谷歌在安卓端收紧侧载验签，两大移动生态的安全治理模式正在悄然走向趋同。",
+      "terms": [],
+      "published_ts": 1796461260,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "407fc6066cc2",
+      "category": "entertainment",
+      "source": "The Verge",
+      "source_tier": "前沿科技与流行文化",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.theverge.com/tech/1050315/telepathic-instruments-charl-laubscher-interview",
+      "published_cst": "12-05 02:00",
+      "region_zh": "澳大利亚 / 科技设计",
+      "lat": -37.81,
+      "lon": 144.96,
+      "title_en": "Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies on Google",
+      "summary_en": "Charl Laubscher doesn't have the name recognition of Tame Impala's Kevin Parker. But without him, the viral sensation that is the Orchid synth would not exist. Fourteen years ago, Laubscher founded the design firm Love and Money, which eventually led him to become a cofounder of Telepathic Instruments, where he acts as CEO. Since launching […]",
+      "featured": false,
+      "title_zh": "网红合成器 Orchid 联合创始人谈数字依赖：反思对谷歌生态的过度绑定",
+      "tldr": "独立硬件与设计工作室创始人受访，分享爆款电子乐器背后对大型科技平台依赖的焦虑。",
+      "fact_detail": "据 The Verge 人物访谈，凭借爆款音乐合成器 Orchid 走红的 Telepathic Instruments 联合创始人查尔·劳布舍尔（Charl Laubscher）坦言，尽管自己一直试图保持独立创作美学，却对工作与生活高度依赖谷歌生态感到“不太舒服”。",
+      "context_impact": "越来越多独立设计师和硬件创业者开始反思“全家桶式”科技巨头生态对日常工具链的深度锁定，催生出一批主打克制、实体触感与去平台化的小众硬件与工具。",
+      "outlook_prediction": "面向创作者的独立小众硬件（如实体合成器、极简创作设备）在审美疲劳的互联网时代预计仍将保持高溢价与忠实社群。",
+      "published_ts": 1796407200,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "4f0aae84bb86",
+      "category": "entertainment",
+      "source": "Ars Technica",
+      "source_tier": "深度科技与科学",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
+      "published_cst": "12-05 20:00",
+      "region_zh": "美国 / 社交媒体研究",
+      "lat": 37.77,
+      "lon": -122.42,
+      "title_en": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
+      "summary_en": "Researchers say one in four recommended videos violated TikTok's own safety policies.",
+      "featured": false,
+      "title_zh": "研究揭示算法陷阱：青少年外貌焦虑如何被短视频推荐滚雪球放大",
+      "tldr": "研究人员测试发现，面向青少年的推荐流中高达四分之一视频涉嫌违反平台自身安全准则。",
+      "fact_detail": "据 Ars Technica 报道，一项针对 TikTok 推荐机制的研究显示，一旦青少年账号表现出对外貌或身材焦虑的兴趣信号，算法会迅速把用户拉入不断强化的极端内容“兔子洞”，研究人员称其中约四分之一推荐视频甚至违反了平台自身制定的安全政策。",
+      "context_impact": "欧美各国针对未成年人使用社交媒体的立法监管正在全面升级，包括年龄强制核验、算法关闭开关以及对推荐机制透明度的刚性追责。",
+      "outlook_prediction": "2027 年预计将有更多欧美州及国家跟进青少年社媒限令，所有依赖停留时长的短视频平台都将面临更高的合规改造成本。",
+      "terms": [
+        {
+          "term": "人工智能监管",
+          "category": "科技政策",
+          "summary": "政府针对推荐算法、隐私保护与未成年人安全制定的合规红线。",
+          "analogy": "给高速狂奔的算法引擎装上限速牌和安全带。",
+          "impact": "未成年人算法保护正成为欧美科技立法共识度最高的议题。"
+        }
+      ],
+      "published_ts": 1796472000,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "6dd8fcb275c3",
+      "category": "entertainment",
+      "source": "Variety",
+      "source_tier": "好莱坞权威文娱",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://variety.com/2026/film/awards/golden-globes-nominations-final-predictions-odyssey-pattinson-1236966623/",
+      "published_cst": "12-06 04:01",
+      "region_zh": "美国 / 好莱坞颁奖季",
+      "lat": 34.09,
+      "lon": -118.33,
+      "title_en": "Final Golden Globes Nominations Predictions: ‘The Odyssey’ Chases History as Robert Pattinson Eyes a Rare Film Hat Trick",
+      "summary_en": "Netflix and Homer are predicted to rule the Globes. Christopher Nolan’s “The Odyssey” is heading into Monday’s nominations morning as the film to beat. The Universal Pictures epic is projected to land 10 nominations: motion picture (drama), director, screenplay, score, cinematic and box office achievement, lead actor for Matt Damon and a pair of nominees […]",
+      "featured": false,
+      "title_zh": "诺兰史诗大片《奥德赛》领跑冲史，帕丁森有望罕见三提",
+      "tldr": "Variety 预测周一金球奖提名名单：诺兰新作《奥德赛》成最大热门，流媒体与传统大厂正面对决。",
+      "fact_detail": "据 Variety 报道，随着金球奖提名名单即将揭晓，克里斯托弗·诺兰执导的环球影业史诗大片《奥德赛》（The Odyssey）被业内普遍预测将成为本届最大领跑者，罗伯特·帕丁森也有望冲击罕见的单届多项提名“帽子戏法”。",
+      "context_impact": "金球奖素来是奥斯卡颁奖季最重要的风向标。诺兰在《奥本海默》横扫奖项后继续凭借大银幕实拍史诗领跑，再次印证顶级院线大作在流媒体时代的不可替代号召力。",
+      "outlook_prediction": "周一提名揭晓后，入围影片的全球重映排片和流媒体点播热度通常会在两周内迎来显著跃升。",
+      "terms": [
+        {
+          "term": "奥斯卡",
+          "category": "国际影视",
+          "summary": "全球最具商业与艺术影响力的电影学院奖，金球奖是其核心前哨站。",
+          "analogy": "金球奖就像奥斯卡正式大考前的最后一次全市模拟考。",
+          "impact": "领跑作品通常会成为接下来两个月全球影迷讨论中心。"
+        }
+      ],
+      "published_ts": 1796500860,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "8f97f11b66e3",
+      "category": "entertainment",
+      "source": "BBC Sport",
+      "source_tier": "BBC 国际体育",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.bbc.co.uk/sport/formula1/articles/c6vg2jdj55q4o?at_medium=RSS&at_campaign=rss",
+      "published_cst": "12-06 02:09",
+      "region_zh": "阿布扎比 / F1 赛车",
+      "lat": 24.47,
+      "lon": 54.6,
+      "title_en": "Hamilton 'ecstatic' for Hadjar after stellar Abu Dhabi pole",
+      "summary_en": "Lewis Hamilton says he is \"ecstatic\" to see Isack Hadjar take his first pole position in F1 at the season-closing Abu Dhabi Grand Prix.",
+      "featured": false,
+      "title_zh": "F1 收官战阿布扎比排位赛爆出惊喜：哈贾尔夺生涯首个杆位，汉密尔顿盛赞",
+      "tldr": "年轻车手伊萨克·哈贾尔在阿布扎比收官战斩获 F1 生涯首杆，七冠王汉密尔顿直呼欣喜。",
+      "fact_detail": "据 BBC Sport 报道，在 F1 赛季收官站阿布扎比大奖赛排位赛中，年轻车手伊萨克·哈贾尔（Isack Hadjar）跑出惊艳单圈夺得个人 F1 职业生涯首个杆位。七届世界冠军刘易斯·汉密尔顿赛后表示，看到这位新生代车手拿到首杆感到“欣喜若狂”。",
+      "context_impact": "随着新一代年轻车手迅速成长并在顶级排位赛正面击败老牌名将，F1 围场的新老交替节奏正明显加快，也让赛季收官正赛充满悬念。",
+      "outlook_prediction": "正赛起步防线与轮胎策略将考验哈贾尔首次头排发车的抗压能力，若能把杆位转化为领奖台甚至分站冠军，其下赛季围场身价将大幅攀升。",
+      "published_ts": 1796494140,
+      "published_date": "2026-12-06"
+    },
+    {
+      "id": "942aeb991911",
+      "category": "entertainment",
+      "source": "NASA IOTD",
+      "source_tier": "NASA 每日天文",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.nasa.gov/image-detail/afs-8-101-1331/",
+      "published_cst": "12-05 01:21",
+      "region_zh": "美国 / NASA 探月",
+      "lat": 28.57,
+      "lon": -80.65,
+      "title_en": "Artemis III Crew Inspects Orion",
+      "summary_en": "The Artemis III crew smile through a window panel of their Orion spacecraft during a visit to NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026.",
+      "featured": false,
+      "title_zh": "阿尔忒弥斯 3 号登月乘组实地检视“猎户座”飞船",
+      "tldr": "阿尔忒弥斯 3 号宇航员走访肯尼迪航天中心，隔着舷窗近距离检视载人登月飞船。",
+      "fact_detail": "据 NASA 每日天文一图（IOTD）发布，阿尔忒弥斯 3 号（Artemis III）载人登月任务乘组在佛罗里达州肯尼迪航天中心实地检视了“猎户座”（Orion）载人飞船，宇航员透过飞船舷窗露出笑容的画面成为今日官方精选影像。",
+      "context_impact": "“阿尔忒弥斯 3 号”肩负人类时隔半个多世纪重返月球表面的标志性目标，乘组进入实船测试与检视阶段标志着载人硬件整合正稳步推进。",
+      "outlook_prediction": "后续能否按期发射仍取决于重型火箭、生命保障系统以及商业月球着陆器测试进展，但全球新一轮探月热潮已明显升温。",
+      "terms": [
+        {
+          "term": "NASA每日天文一图",
+          "category": "科普与天文",
+          "summary": "NASA 每天精选一张宇宙或航天实拍影像并附科普解读。",
+          "analogy": "每天免费送达地球人的太空明信片。",
+          "impact": "严肃新闻之余换个视角看看人类航天进展。"
+        }
+      ],
+      "published_ts": 1796404860,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "1704a88a1ac7",
+      "category": "entertainment",
+      "source": "IT之家",
+      "source_tier": "国内科技数码快讯",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ithome.com/1/037/557.htm",
+      "published_cst": "12-05 23:29",
+      "region_zh": "中国大陆 / 消费电子",
+      "lat": 22.54,
+      "lon": 114.06,
+      "title_en": "华为何刚：鸿蒙终端设备数突破一亿是全新起点，将持续加码鸿蒙投入",
+      "summary_en": "IT之家 12 月 5 日消息，华为董事、终端 BG CEO 何刚今日发文称，鸿蒙终端设备数突破一亿是全新起点， 华为将持续加码鸿蒙投入 。 IT之家注意到，今年 11 月 24 日，华为鸿蒙 HarmonyOS 终端设备数官宣破亿。针对“鸿蒙终端设备数量突破 1 亿台，对鸿蒙生态发展意味着什么？这个里程碑为何有意义？”这一问题，华为官方在官网中也给出了解答： 这标志着鸿蒙生态跨越规模临界点，已融入日常生活，深入千行百业，进入发展新阶段。这是由众多合作伙伴、开发者协同攻坚和集体冲锋的结果，他们将中国互联网的应用创新、用户服务和商业实践带入了鸿蒙，奠定了生态可持续发展的基础。 ▲ IT之家开箱：华为鸿蒙一亿感恩有礼实体纪念章 华为鸿蒙一亿感恩有礼实体纪念章领取活动于今天 10:00 开启报名，用户可以在“我的华为”App 首页入口处跳转。用户在报名成功后，可以在 12 月 31 日 20:00 前，前往报名门店，在活动页完成签到， 即可获得实体纪念章兑换券 ，根据店员指引领取纪念章。",
+      "featured": false,
+      "title_zh": "华为终端 BG CEO 何刚：鸿蒙终端设备数突破一亿台，将持续加码底层投入",
+      "tldr": "IT 之家消息：鸿蒙终端数正式跨越 1 亿台大关，迈过主流操作系统生态正循环关键门槛。",
+      "fact_detail": "据 IT 之家报道，华为董事、终端 BG CEO 何刚 5 日发文表示，鸿蒙 HarmonyOS 终端设备数量突破 1 亿台只是一个全新起点，华为将继续加大在系统架构、AI 能力与开发者工具链上的投入。",
+      "context_impact": "在操作系统发展史上，1 亿台活跃终端通常被视为跨过“生态生死线”的关键里程碑——达到这一体量后，中小开发团队适配原生应用的投入产出比才真正具备商业吸引力。",
+      "outlook_prediction": "突破一亿台后，市场下一阶段将重点观察纯血鸿蒙在高阶旗舰机、平板与折叠屏出货量中的渗透率，以及海外市场的跟进节奏。",
+      "terms": [],
+      "published_ts": 1796484540,
+      "published_date": "2026-12-05"
+    },
+    {
+      "id": "737112130b3e",
+      "category": "entertainment",
+      "source": "爱范儿",
+      "source_tier": "国内前沿科技生活",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ifanr.com/1698821?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_cst": "12-05 12:00",
+      "region_zh": "中国大陆 / AI Agent 产品",
+      "lat": 23.13,
+      "lon": 113.26,
+      "title_en": "每天不到一块给 AI 钱单独开个工位，终于不用和它抢鼠标了",
+      "summary_en": "给每个人都配一台「云端真电脑」，国内最像Muse的居然是中国电信的Agent #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "featured": false,
+      "title_zh": "每天不到一块钱给 AI 配台“云电脑”：国内运营商系 Agent 探索云端托管新玩法",
+      "tldr": "爱范儿实测中国电信系云端 AI 电脑形态：让智能体在独立云端工位干活，不与用户抢本地鼠标。",
+      "fact_detail": "据爱范儿报道，针对当前本地电脑运行 AI Agent 容易“跟人抢鼠标、占屏幕”的痛点，国内运营商系产品推出按日计费极低的云端虚拟电脑托管方案，让 AI 在独立云端环境自主执行浏览器操作与办公任务。",
+      "context_impact": "这代表了国内 AI Agent 产品化的务实创新方向——把算力、云桌面与智能体打包成低门槛月租服务，大幅降低普通人体验自动化 AI 办公的技术门槛。",
+      "outlook_prediction": "随着云电脑成本持续下降，“云端独立沙盒 + 自主执行 AI Agent”预计将成为 2027 年各大云厂商与运营商争夺个人订阅用户的新卖点。",
+      "terms": [
+        {
+          "term": "AI Agent",
+          "category": "人工智能",
+          "summary": "能够自主规划并操作浏览器、软件完成复杂多步骤任务的人工智能体。",
+          "analogy": "能独立坐在工位上替你干活的云端数字实习生。",
+          "impact": "云端独立工位解决了 AI 接管用户本地电脑的干扰与安全顾虑。"
+        }
+      ],
+      "published_ts": 1796443200,
+      "published_date": "2026-12-05"
+    }
+  ],
+  "active_window_hours": 48,
+  "archive_retention_days": 14,
+  "archive_count": 5
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1015" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="全球简报" />
+  <title>WORLD PULSE · 全球情报速览</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Editorial Top Bar -->
+    <header class="top-bar">
+      <div class="brand-left">
+        <div class="brand-title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>WORLD PULSE</span>
+        </div>
+        <div class="brand-sub" id="header-meta">同步权威信源中…</div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-open-globe" title="全球态势与空间站" aria-label="全球态势地图">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+        </button>
+        <button class="pill-icon-btn" id="btn-open-glossary" title="离线专业词库" aria-label="专业词库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="glossary-count-badge">词库</span>
+        </button>
+        <button class="icon-btn" id="btn-toggle-theme" title="切换暗夜 / 暖纸日间" aria-label="切换主题">
+          <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-open-settings" title="设置" aria-label="设置">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Signature Silk-Wave Hero Digest (shows 2 key threads above fold, expands on tap) -->
+    <section class="hero-digest exec-card" id="exec-summary-section">
+      <canvas id="ambient-wave-canvas" aria-hidden="true"></canvas>
+      <div class="hero-digest-inner">
+        <div class="hero-top-row">
+          <span class="hero-kicker" id="exec-date">今日核心脉络</span>
+          <span class="hero-stat-pill" id="hero-source-pill">40 信源</span>
+        </div>
+        <h1 class="hero-headline" id="exec-headline">正在载入全球要闻速览…</h1>
+        <div class="hero-threads readable-area" id="exec-threads-primary"></div>
+        <div class="hero-more-wrap hidden" id="exec-more-wrap">
+          <div class="hero-threads readable-area" id="exec-threads-extra"></div>
+          <div class="hero-wp-block" id="exec-wp-block">
+            <div class="hero-wp-label">未来 1~3 天观察焦点</div>
+            <ul class="hero-watchpoints readable-area" id="exec-watchpoints"></ul>
+          </div>
+        </div>
+        <p class="hero-overview readable-area hidden" id="exec-overview"></p>
+        <div class="hero-footer-row">
+          <button class="hero-expand-btn" id="btn-toggle-hero-more" aria-expanded="false">
+            <span id="hero-more-label">展开其余脉络与观察焦点</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <span class="hero-hint" id="hero-unread-hint"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slim Market Ticker -->
+    <section class="market-section" aria-label="全球主要市场">
+      <div class="market-strip" id="market-strip"></div>
+    </section>
+
+    <!-- Ultra-Slim Single-Row Sticky Nav + On-Demand Filter Drawer -->
+    <div class="sticky-nav-wrap" id="sticky-nav">
+      <div class="sticky-nav-bar">
+        <nav class="category-tabs" id="category-tabs" role="tablist">
+          <button class="cat-tab active" data-cat="featured">推荐</button>
+          <button class="cat-tab" data-cat="military">军事</button>
+          <button class="cat-tab" data-cat="politics">政治</button>
+          <button class="cat-tab" data-cat="finance">金融</button>
+          <button class="cat-tab" data-cat="gaming">游戏</button>
+          <button class="cat-tab" data-cat="entertainment">科娱</button>
+          <button class="cat-tab" data-cat="all">全部</button>
+          <button class="cat-tab" data-cat="history">历史</button>
+          <button class="cat-tab" data-cat="saved">收藏</button>
+        </nav>
+
+        <div class="nav-tools">
+          <button class="nav-tool-btn" id="btn-toggle-tools" title="搜索与地区筛选" aria-label="搜索与筛选" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <span class="nav-tool-dot hidden" id="nav-tool-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Search + Origin Filter Drawer -->
+      <div class="filter-drawer hidden" id="filter-drawer">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" placeholder="搜索关键词、游戏、国家或媒体…" autocomplete="off" />
+            <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="清空搜索">✕</button>
+          </div>
+          <span class="feed-count-meta" id="feed-count-meta"></span>
+        </div>
+
+        <div class="origin-filter-row" id="origin-filter-row" role="group" aria-label="来源地区筛选">
+          <button class="origin-pill active" data-origin="all">全区域</button>
+          <button class="origin-pill" data-origin="国内">国内</button>
+          <button class="origin-pill" data-origin="台湾">台湾</button>
+          <button class="origin-pill" data-origin="华语国际">华语国际</button>
+          <button class="origin-pill" data-origin="国际">海外外媒</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filter Indicator Strip (visible only when drawer closed & filter/search active) -->
+    <div class="active-filter-bar hidden" id="active-filter-bar">
+      <span id="active-filter-text"></span>
+      <button class="active-filter-reset" id="btn-reset-filters">清除筛选</button>
+    </div>
+
+    <!-- History Archive Filter Banner (shown only on History tab) -->
+    <section class="history-banner hidden" id="history-banner">
+      <div class="history-banner-top">
+        <span class="history-banner-title">历史归档</span>
+        <span class="history-banner-rule" id="history-rule-text">收录 2 天前至 14 天内简报 · 超期自动清理</span>
+      </div>
+      <div class="history-date-pills" id="history-date-pills"></div>
+    </section>
+
+    <!-- Quick-Scan Compact Feed -->
+    <main class="news-feed" id="news-feed"></main>
+
+    <!-- Load More Footer -->
+    <div class="feed-pagination hidden" id="feed-pagination">
+      <button class="load-more-btn" id="btn-load-more">展开更多</button>
+    </div>
+
+    <footer class="app-footer">
+      <div>所有条目均来自公开权威一手信源并附原始链接，局势推演仅作客观参考。</div>
+    </footer>
+  </div>
+
+  <!-- Floating Back to Top -->
+  <button class="back-to-top hidden" id="btn-back-to-top" aria-label="回到顶部">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- iOS-Friendly Floating Selection Dock -->
+  <div class="selection-dock hidden" id="selection-dock">
+    <div class="selection-dock-text" id="selection-text-preview">已选中词条</div>
+    <div class="selection-dock-actions">
+      <button class="dock-btn-primary" id="btn-explain-selection">生动讲解</button>
+      <button class="dock-btn-close" id="btn-dismiss-selection" aria-label="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- Editorial Deep Reading Sheet (Supports Swipe-Down Dismiss) -->
+  <div class="sheet-backdrop hidden" id="reader-backdrop">
+    <div class="sheet-panel reader-sheet" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div class="sheet-drag-zone">
+        <div class="sheet-grabber"></div>
+        <div class="reader-topbar">
+          <button class="sheet-back-btn" id="btn-close-reader" aria-label="返回简报">← 返回</button>
+          <div class="reader-meta-pill" id="reader-meta-pill"></div>
+          <button class="reader-save-icon-btn" id="btn-reader-save" title="收藏" aria-label="收藏文章">☆</button>
+        </div>
+      </div>
+      <div class="reader-scroll readable-area" id="reader-body"></div>
+      <div class="reader-footer-bar">
+        <button class="reader-nav-btn" id="btn-reader-prev">← 上一篇</button>
+        <a class="reader-source-btn" id="btn-reader-source" href="#" target="_blank" rel="noopener noreferrer">权威原文 ↗</a>
+        <button class="reader-nav-btn" id="btn-reader-next">下一篇 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- On-Demand Global Telemetry & Globe Sheet -->
+  <div class="sheet-backdrop hidden" id="globe-backdrop">
+    <div class="sheet-panel globe-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-drag-zone">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <button class="sheet-back-btn" id="btn-close-globe" aria-label="返回">← 返回</button>
+          <div class="sheet-header-titles">
+            <h3 class="sheet-title">全球实时态势</h3>
+          </div>
+          <span class="sheet-header-spacer"></span>
+        </div>
+      </div>
+      <div class="globe-sheet-body">
+        <div class="iss-strip" id="iss-card">
+          <div class="iss-left">
+            <span class="iss-label">ISS 国际空间站</span>
+            <span class="iss-telemetry" id="iss-telemetry">遥测连接中…</span>
+          </div>
+          <button class="iss-locate-btn" id="btn-locate-iss">定位</button>
+        </div>
+        <div class="globe-stage-box">
+          <canvas id="globe-canvas"></canvas>
+          <div class="globe-pin-popup hidden" id="globe-pin-popup"></div>
+        </div>
+        <div class="layer-pills" id="layer-pills">
+          <button class="layer-pill active" data-layer="news"><span class="dot dot-news"></span>情报点 <span id="cnt-news">0</span></button>
+          <button class="layer-pill active" data-layer="wildfires"><span class="dot dot-fire"></span>自然野火 <span id="cnt-fires">0</span></button>
+          <button class="layer-pill active" data-layer="storms"><span class="dot dot-storm"></span>风暴 <span id="cnt-storms">0</span></button>
+          <button class="layer-pill active" data-layer="earthquakes"><span class="dot dot-quake"></span>地震 <span id="cnt-quakes">0</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in 245+ Glossary Browser Sheet -->
+  <div class="sheet-backdrop hidden" id="glossary-backdrop">
+    <div class="sheet-panel glossary-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-drag-zone">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <button class="sheet-back-btn" id="btn-close-glossary" aria-label="返回简报">← 返回</button>
+          <div class="sheet-header-titles">
+            <h3 class="sheet-title">专业词典</h3>
+            <span class="sheet-tag" id="glossary-sheet-tag">离线词库</span>
+          </div>
+          <span class="sheet-header-spacer"></span>
+        </div>
+      </div>
+      <div class="glossary-search-wrap">
+        <input type="search" id="glossary-search-input" placeholder="输入词条或领域，如：点阵图、A2/AD、HBM…" autocomplete="off" />
+      </div>
+      <div class="glossary-list" id="glossary-list"></div>
+      <div class="sheet-footer-back">
+        <button class="sheet-footer-back-btn" id="btn-close-glossary-bottom">返回简报列表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Term Vivid Explainer Sheet -->
+  <div class="sheet-backdrop hidden" id="explainer-backdrop">
+    <div class="sheet-panel explainer-sheet" role="dialog" aria-modal="true" aria-labelledby="explainer-term">
+      <div class="sheet-drag-zone">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <button class="sheet-back-btn" id="btn-close-explainer" aria-label="返回">← 返回</button>
+          <div class="sheet-header-titles">
+            <h3 class="sheet-title" id="explainer-term">词条</h3>
+            <span class="sheet-tag" id="explainer-category">词条解读</span>
+          </div>
+          <span class="sheet-header-spacer"></span>
+        </div>
+      </div>
+      <div class="sheet-body" id="explainer-content"></div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div class="sheet-backdrop hidden" id="settings-backdrop">
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-drag-zone">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <button class="sheet-back-btn" id="btn-close-settings" aria-label="返回">← 返回</button>
+          <div class="sheet-header-titles">
+            <h3 class="sheet-title">划词与阅读设置</h3>
+          </div>
+          <span class="sheet-header-spacer"></span>
+        </div>
+      </div>
+      <div class="sheet-body settings-body">
+        <p class="settings-intro">
+          已内置 <strong>245+</strong> 个军事、政治、金融与科技大白话词条（0 延迟离线秒查）。如需长按查询词库外的生僻词，可绑定任意免费接口（仅存本机）。
+        </p>
+        <label class="form-label">生僻词实时解析</label>
+        <select id="cfg-provider" class="form-control">
+          <option value="none">仅使用内置 245+ 词库（默认 0 配置）</option>
+          <option value="worker">Cloudflare Worker 代理（最安全免费）</option>
+          <option value="gemini">Google Gemini API（免费额度高）</option>
+          <option value="siliconflow">硅基流动 SiliconFlow（国内直连）</option>
+          <option value="openai">自定义 OpenAI 兼容接口</option>
+        </select>
+        <div id="group-worker-url" class="form-group hidden">
+          <label class="form-label">Cloudflare Worker 地址</label>
+          <input id="cfg-worker-url" class="form-control" type="url" placeholder="https://your-worker.workers.dev" />
+        </div>
+        <div id="group-api-base" class="form-group hidden">
+          <label class="form-label">接口 Base URL</label>
+          <input id="cfg-api-base" class="form-control" type="url" placeholder="https://api.siliconflow.cn/v1" />
+        </div>
+        <div id="group-api-model" class="form-group hidden">
+          <label class="form-label">模型名称</label>
+          <input id="cfg-api-model" class="form-control" type="text" placeholder="gemini-2.5-flash" />
+        </div>
+        <div id="group-api-key" class="form-group hidden">
+          <label class="form-label">API Key（仅存本机）</label>
+          <input id="cfg-api-key" class="form-control" type="password" placeholder="粘贴你的免费 Key" />
+        </div>
+        <div class="settings-actions">
+          <button class="btn-primary" id="btn-save-settings">保存配置</button>
+          <button class="btn-ghost" id="btn-clear-cache">清空缓存</button>
+        </div>
+        <div class="settings-msg" id="settings-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/wave.js"></script>
+  <script src="./assets/globe.js"></script>
+  <script src="./assets/explainer.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

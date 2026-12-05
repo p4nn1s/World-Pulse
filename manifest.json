@@ -1,0 +1,18 @@
+{
+  "name": "WORLD PULSE · 全球态势简报",
+  "short_name": "全球简报",
+  "description": "每日全球军事、政治、金融与娱乐权威深度中文简报 + 实时地球态势监控",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

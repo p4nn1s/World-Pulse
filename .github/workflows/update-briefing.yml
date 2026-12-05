@@ -1,0 +1,45 @@
+name: Update Global Intelligence Briefing
+
+on:
+  schedule:
+    # 每天北京时间 07:30, 12:30, 18:30, 23:30 自动刷新权威全球中文深度简报（完全免费）
+    - cron: '30 23,4,10,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch authoritative news & generate Chinese deep briefing
+        env:
+          # 以下免费 API Key 在仓库 Settings -> Secrets and variables -> Actions 中任选填一个即可
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python scripts/fetch_and_analyze.py
+
+      - name: Commit and push updated briefing
+        run: |
+          git config user.name "world-pulse-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/briefing.json data/archive.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update global briefing $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

@@ -1,0 +1,1065 @@
+/**
+ * WORLD PULSE v3 · Human-Centric Editorial Controller
+ * - Compact above-the-fold Hero Digest (2 threads default, expands smoothly)
+ * - Ultra-slim 1-row sticky nav + collapsible search/origin filter drawer
+ * - Read state dimming (localStorage), human relative timestamps, and Bookmarks
+ * - Clustered multi-source display (同题多源)
+ * - Native iOS pull-down-to-dismiss gesture on all bottom sheets
+ */
+(async function initWorldPulse() {
+  const CAT_LABELS = {
+    military: '军事',
+    politics: '政治',
+    finance: '金融',
+    gaming: '游戏',
+    entertainment: '科娱',
+  };
+
+  const PAGE_SIZE = 10;
+  const READ_KEY = 'wp_read_ids_v1';
+  const SAVED_KEY = 'wp_saved_ids_v1';
+
+  const loadIdSet = (key) => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+    } catch {
+      return new Set();
+    }
+  };
+  const saveIdSet = (key, set, maxSize = 400) => {
+    const arr = Array.from(set).slice(-maxSize);
+    localStorage.setItem(key, JSON.stringify(arr));
+  };
+
+  const state = {
+    briefing: null,
+    archive: { retention_days: 14, articles: [] },
+    readIds: loadIdSet(READ_KEY),
+    savedIds: loadIdSet(SAVED_KEY),
+    activeCat: 'featured',
+    activeOrigin: 'all',
+    activeHistoryDate: 'all',
+    searchQuery: '',
+    toolsOpen: false,
+    visibleLimit: PAGE_SIZE,
+    filteredArticles: [],
+    readerIndex: -1,
+    globe: null,
+    globeInitialized: false,
+    issTimer: null,
+    wave: null,
+  };
+
+  // 1. Theme init
+  const savedTheme = localStorage.getItem('wp_theme_v2') || 'dark';
+  applyTheme(savedTheme);
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('wp_theme_v2', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.content = theme === 'light' ? '#f5f3ef' : '#0f1014';
+    document.getElementById('theme-icon-moon')?.classList.toggle('hidden', theme === 'light');
+    document.getElementById('theme-icon-sun')?.classList.toggle('hidden', theme !== 'light');
+    if (state.wave) state.wave.render();
+  }
+
+  document.getElementById('btn-toggle-theme')?.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // 2. Signature flowing silk-wave canvas on Hero Digest
+  state.wave = new AmbientWave(document.getElementById('ambient-wave-canvas'));
+
+  // 3. Init offline glossary & term explainer
+  const explainer = new TermExplainer();
+  const glossaryCount = await explainer.init();
+  const glBadge = document.getElementById('glossary-count-badge');
+  if (glBadge && glossaryCount) glBadge.textContent = `词库 ${glossaryCount}`;
+  const glSheetTag = document.getElementById('glossary-sheet-tag');
+  if (glSheetTag && glossaryCount) glSheetTag.textContent = `离线内置 ${glossaryCount} 词条`;
+
+  // 4. Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // 5. Load briefing + 14-day history archive in parallel
+  try {
+    const ts = Date.now();
+    const [briefRes, archRes] = await Promise.all([
+      fetch(`./data/briefing.json?t=${ts}`),
+      fetch(`./data/archive.json?t=${ts}`).catch(() => null),
+    ]);
+    if (!briefRes.ok) throw new Error(`HTTP ${briefRes.status}`);
+    state.briefing = await briefRes.json();
+    if (archRes && archRes.ok) {
+      state.archive = await archRes.json();
+    }
+  } catch (err) {
+    document.getElementById('news-feed').innerHTML =
+      `<div class="empty-state">暂时无法加载简报数据（${escapeHtml(err.message)}），请检查网络或本地服务。</div>`;
+    return;
+  }
+
+  const articles = state.briefing.articles || [];
+  const archiveArticles = state.archive.articles || [];
+  explainer.registerArticleTerms([...articles, ...archiveArticles]);
+
+  renderHeader(state.briefing);
+  renderExecSummary(state.briefing);
+  renderMarkets(state.briefing);
+  renderHistoryDatePills();
+  updateTabCounts();
+  updateUnreadHint();
+  renderFeed();
+
+  // 6. Bind interactions + native swipe-down dismiss
+  bindTabsAndFilters();
+  bindReaderSheet();
+  bindGlobeSheet();
+  bindGlossarySheet();
+  bindSettingsSheet();
+  bindSwipeDismissSheets();
+  bindScrollHelpers();
+
+  // ------------------------------------------------------------------------
+  // Utilities (Relative Time, Saved, Read)
+  // ------------------------------------------------------------------------
+
+  function escapeHtml(s) {
+    return explainer.escapeHtml(s);
+  }
+
+  function formatRelativeTime(a) {
+    const ts = Number(a.published_ts);
+    if (!ts || Number.isNaN(ts)) return a.published_cst || '';
+    const diffSec = Math.floor(Date.now() / 1000) - ts;
+    if (diffSec < 0) return a.published_cst || '刚刚';
+    if (diffSec < 180) return '刚刚';
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分钟前`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} 小时前`;
+    if (diffSec < 172800) {
+      const hm = (a.published_cst || '').slice(6, 11);
+      return hm ? `昨天 ${hm}` : '昨天';
+    }
+    const d = a.published_date || '';
+    if (d.length === 10) return `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
+    return a.published_cst || '';
+  }
+
+  function markAsRead(articleId) {
+    if (!articleId || state.readIds.has(articleId)) return;
+    state.readIds.add(articleId);
+    saveIdSet(READ_KEY, state.readIds);
+    document.querySelectorAll(`.intel-card[data-article-id="${CSS.escape(articleId)}"]`).forEach((el) => {
+      el.classList.add('is-read');
+    });
+    updateUnreadHint();
+  }
+
+  function toggleSaved(articleId) {
+    if (!articleId) return false;
+    const nowSaved = !state.savedIds.has(articleId);
+    if (nowSaved) state.savedIds.add(articleId);
+    else state.savedIds.delete(articleId);
+    saveIdSet(SAVED_KEY, state.savedIds);
+    updateTabCounts();
+    if (state.activeCat === 'saved') renderFeed();
+    else {
+      document.querySelectorAll(`.card-save-btn[data-save-id="${CSS.escape(articleId)}"]`).forEach((btn) => {
+        btn.classList.toggle('saved', nowSaved);
+        btn.textContent = nowSaved ? '★' : '☆';
+      });
+    }
+    return nowSaved;
+  }
+
+  function updateUnreadHint() {
+    const el = document.getElementById('hero-unread-hint');
+    if (!el) return;
+    const total = (state.briefing?.articles || []).length;
+    const unread = (state.briefing?.articles || []).filter((a) => !state.readIds.has(a.id)).length;
+    el.textContent = unread === total ? `今日 ${total} 条待读` : `未读 ${unread} / ${total}`;
+  }
+
+  // ------------------------------------------------------------------------
+  // Renderers
+  // ------------------------------------------------------------------------
+
+  function renderHeader(b) {
+    const srcCnt = b.source_count || 40;
+    const meta = document.getElementById('header-meta');
+    if (meta) meta.textContent = `${b.updated_at_cst || '实时'} · ${srcCnt} 家信源`;
+    const pill = document.getElementById('hero-source-pill');
+    if (pill) pill.textContent = `${srcCnt} 信源 · ${(b.articles || []).length} 条`;
+  }
+
+  function renderThreadItem(th) {
+    const aid = th.article_id ? ` data-jump-id="${escapeHtml(th.article_id)}"` : '';
+    const cls = th.article_id ? 'hero-thread-item clickable' : 'hero-thread-item';
+    const arrow = th.article_id ? '<span class="thread-arrow" aria-hidden="true">›</span>' : '';
+    return `
+      <div class="${cls}"${aid}>
+        <span class="thread-tag">${escapeHtml(th.tag || '要闻')}</span>
+        <div class="thread-text">${explainer.highlightText(th.text || '', th.article_id || null, 2)}</div>
+        ${arrow}
+      </div>
+    `;
+  }
+
+  function renderExecSummary(b) {
+    const exec = b.executive_summary || {};
+    const dateEl = document.getElementById('exec-date');
+    if (dateEl) dateEl.textContent = `今日核心脉络 · ${b.date_cst || ''}`;
+    document.getElementById('exec-headline').textContent = exec.headline || '全球态势每日速览';
+
+    const primaryEl = document.getElementById('exec-threads-primary');
+    const extraEl = document.getElementById('exec-threads-extra');
+    const moreWrap = document.getElementById('exec-more-wrap');
+    const overviewEl = document.getElementById('exec-overview');
+    const wpBlock = document.getElementById('exec-wp-block');
+    const wpList = document.getElementById('exec-watchpoints');
+    const toggleBtn = document.getElementById('btn-toggle-hero-more');
+    const toggleLabel = document.getElementById('hero-more-label');
+
+    const threads = Array.isArray(exec.threads) ? exec.threads : [];
+    const watchpoints = Array.isArray(exec.watchpoints) ? exec.watchpoints : [];
+
+    if (threads.length > 0) {
+      overviewEl.classList.add('hidden');
+      const headThreads = threads.slice(0, 2);
+      const tailThreads = threads.slice(2);
+      primaryEl.innerHTML = headThreads.map(renderThreadItem).join('');
+      extraEl.innerHTML = tailThreads.map(renderThreadItem).join('');
+
+      const onThreadClick = (e) => {
+        if (e.target.closest('.term-chip')) return;
+        const row = e.target.closest('.hero-thread-item[data-jump-id]');
+        if (row && row.dataset.jumpId) openReaderById(row.dataset.jumpId);
+      };
+      primaryEl.addEventListener('click', onThreadClick);
+      extraEl.addEventListener('click', onThreadClick);
+
+      if (watchpoints.length > 0) {
+        wpBlock.classList.remove('hidden');
+        wpList.innerHTML = watchpoints.map((w) => `<li>${explainer.highlightText(w, null, 2)}</li>`).join('');
+      } else {
+        wpBlock.classList.add('hidden');
+      }
+
+      const hasMore = tailThreads.length > 0 || watchpoints.length > 0;
+      if (!hasMore) {
+        toggleBtn.classList.add('hidden');
+      } else {
+        const collapsedText = tailThreads.length
+          ? `展开其余 ${tailThreads.length} 条脉络与观察焦点`
+          : `展开未来 1~3 天观察焦点 (${watchpoints.length})`;
+        toggleLabel.textContent = collapsedText;
+        toggleBtn.addEventListener('click', () => {
+          const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!expanded));
+          moreWrap.classList.toggle('hidden', expanded);
+          toggleLabel.textContent = expanded ? collapsedText : '收起脉络详情';
+          setTimeout(() => state.wave?.resize(), 30);
+        });
+      }
+    } else {
+      primaryEl.classList.add('hidden');
+      overviewEl.classList.remove('hidden');
+      overviewEl.innerHTML = explainer.highlightText(exec.overview || '', null, 2);
+      toggleBtn.classList.add('hidden');
+    }
+    setTimeout(() => state.wave?.resize(), 50);
+  }
+
+  function renderMarkets(b) {
+    const strip = document.getElementById('market-strip');
+    const quotes = b.markets || [];
+    if (!quotes.length) {
+      strip.parentElement.classList.add('hidden');
+      return;
+    }
+    strip.innerHTML = quotes
+      .map((m) => {
+        const up = Number(m.change_pct) >= 0;
+        const sign = up ? '+' : '';
+        return `
+          <div class="market-chip">
+            <span class="m-name">${escapeHtml(m.name)}</span>
+            <span class="m-price">${escapeHtml(m.price)}</span>
+            <span class="m-chg ${up ? 'up' : 'down'}">${sign}${Number(m.change_pct).toFixed(2)}%</span>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderHistoryDatePills() {
+    const ruleEl = document.getElementById('history-rule-text');
+    const days = state.archive.retention_days || 14;
+    if (ruleEl) ruleEl.textContent = `收录 2 天前至 ${days} 天内简报 · 超期自动清理`;
+
+    const wrap = document.getElementById('history-date-pills');
+    if (!wrap) return;
+    const list = state.archive.articles || [];
+    const dateCounts = new Map();
+    for (const a of list) {
+      const d = a.published_date || (a.published_cst ? a.published_cst.slice(0, 5) : '过往');
+      dateCounts.set(d, (dateCounts.get(d) || 0) + 1);
+    }
+    const dates = Array.from(dateCounts.keys()).sort((a, b) => (a < b ? 1 : -1));
+    const pills = [
+      `<button class="history-date-pill ${state.activeHistoryDate === 'all' ? 'active' : ''}" data-date="all">全部日期 ${list.length}</button>`,
+      ...dates.map((dt) => {
+        const label = dt.length === 10 ? `${Number(dt.slice(5, 7))}月${Number(dt.slice(8, 10))}日` : dt;
+        return `<button class="history-date-pill ${state.activeHistoryDate === dt ? 'active' : ''}" data-date="${escapeHtml(dt)}">${escapeHtml(label)} ${dateCounts.get(dt)}</button>`;
+      }),
+    ];
+    wrap.innerHTML = pills.join('');
+    wrap.querySelectorAll('.history-date-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeHistoryDate = btn.dataset.date;
+        state.visibleLimit = PAGE_SIZE;
+        renderHistoryDatePills();
+        renderFeed();
+      });
+    });
+  }
+
+  function getAllUniqueArticles() {
+    const map = new Map();
+    for (const a of [...(state.briefing?.articles || []), ...(state.archive?.articles || [])]) {
+      if (a.id && !map.has(a.id)) map.set(a.id, a);
+    }
+    return Array.from(map.values());
+  }
+
+  function updateTabCounts() {
+    const list = state.briefing?.articles || [];
+    const archList = state.archive?.articles || [];
+    const allMap = getAllUniqueArticles();
+    const savedCount = allMap.filter((a) => state.savedIds.has(a.id)).length;
+    const counts = {
+      featured: list.filter((a) => a.featured).length || Math.min(15, list.length),
+      military: list.filter((a) => a.category === 'military').length,
+      politics: list.filter((a) => a.category === 'politics').length,
+      finance: list.filter((a) => a.category === 'finance').length,
+      gaming: list.filter((a) => a.category === 'gaming').length,
+      entertainment: list.filter((a) => a.category === 'entertainment').length,
+      all: list.length,
+      history: archList.length,
+      saved: savedCount,
+    };
+    const names = {
+      featured: '推荐',
+      military: '军事',
+      politics: '政治',
+      finance: '金融',
+      gaming: '游戏',
+      entertainment: '科娱',
+      all: '全部',
+      history: '历史',
+      saved: '收藏',
+    };
+    document.querySelectorAll('#category-tabs .cat-tab').forEach((btn) => {
+      const cat = btn.dataset.cat;
+      const cnt = counts[cat] ?? 0;
+      btn.textContent = cat === 'saved' && cnt === 0 ? '收藏' : `${names[cat]} ${cnt}`;
+    });
+  }
+
+  function getFilteredArticles() {
+    const isHistory = state.activeCat === 'history';
+    const isSaved = state.activeCat === 'saved';
+    const list = isSaved
+      ? getAllUniqueArticles().filter((a) => state.savedIds.has(a.id))
+      : isHistory
+      ? state.archive.articles || []
+      : state.briefing.articles || [];
+    const q = state.searchQuery.trim().toLowerCase();
+
+    return list.filter((a) => {
+      if (state.activeOrigin !== 'all') {
+        if ((a.origin_tag || '国际') !== state.activeOrigin) return false;
+      }
+      if (isHistory) {
+        if (state.activeHistoryDate !== 'all') {
+          const d = a.published_date || (a.published_cst ? a.published_cst.slice(0, 5) : '过往');
+          if (d !== state.activeHistoryDate) return false;
+        }
+      } else if (!isSaved && state.activeCat === 'featured') {
+        if (!a.featured && !q && state.activeOrigin === 'all') return false;
+      } else if (!isSaved && state.activeCat !== 'all' && a.category !== state.activeCat) {
+        return false;
+      }
+      if (!q) return true;
+      const hay = `${a.title_zh || ''} ${a.title_en || ''} ${a.tldr || ''} ${a.fact_detail || ''} ${a.region_zh || ''} ${a.source || ''} ${a.origin_tag || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderCardHtml(a, idx) {
+    const catLabel = CAT_LABELS[a.category] || '综合';
+    const title = a.title_zh || a.title_en;
+    const tldr = a.tldr || (a.fact_detail || a.summary_en || '').slice(0, 72);
+    const isRead = state.readIds.has(a.id);
+    const isSaved = state.savedIds.has(a.id);
+    const origTag = a.origin_tag || '';
+    const origCls = origTag === '国内' ? 'origin-badge-cn' : origTag === '台湾' ? 'origin-badge-tw' : '';
+    const origBadge = origTag && origTag !== '国际'
+      ? `<span class="origin-badge ${origCls}">${escapeHtml(origTag)}</span>`
+      : '';
+    const also = Array.isArray(a.also_reported) ? a.also_reported : [];
+    const alsoHtml = also.length
+      ? `<span class="also-reported-pill">同题 · ${escapeHtml(also.map((x) => x.source).slice(0, 2).join(' / '))}${also.length > 2 ? ` +${also.length - 2}` : ''}</span>`
+      : isRead
+      ? `<span class="read-badge">已读</span>`
+      : '';
+
+    return `
+      <article class="intel-card ${isRead ? 'is-read' : ''}" data-article-id="${escapeHtml(a.id)}" data-idx="${idx}">
+        <div class="card-meta-row">
+          <div class="card-cat-group">
+            <span class="cat-dot cat-dot-${escapeHtml(a.category)}"></span>
+            <span class="card-cat-label">${catLabel}</span>
+            ${origBadge}
+            <span class="card-region">· ${escapeHtml(a.region_zh || '全球')}</span>
+          </div>
+          <span class="card-source-time">${escapeHtml(a.source)} · ${escapeHtml(formatRelativeTime(a))}</span>
+        </div>
+        <h2 class="card-title">${escapeHtml(title)}</h2>
+        <p class="card-tldr">${escapeHtml(tldr)}</p>
+        <div class="card-bottom-row">
+          <div class="card-left-meta">${alsoHtml}</div>
+          <div class="card-right-links">
+            <button class="card-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${escapeHtml(a.id)}" title="${isSaved ? '取消收藏' : '收藏稍后读'}" aria-label="收藏">${isSaved ? '★' : '☆'}</button>
+            <a class="card-src-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">原文 ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function syncActiveFilterStrip() {
+    const hasFilter = state.activeOrigin !== 'all' || state.searchQuery.trim() !== '';
+    document.getElementById('nav-tool-dot')?.classList.toggle('hidden', !hasFilter);
+    const bar = document.getElementById('active-filter-bar');
+    const txt = document.getElementById('active-filter-text');
+    if (!bar || !txt) return;
+    if (hasFilter && !state.toolsOpen) {
+      const parts = [];
+      if (state.activeOrigin !== 'all') parts.push(`区域：${state.activeOrigin}`);
+      if (state.searchQuery.trim()) parts.push(`关键词：「${state.searchQuery.trim()}」`);
+      txt.textContent = parts.join(' · ');
+      bar.classList.remove('hidden');
+    } else {
+      bar.classList.add('hidden');
+    }
+  }
+
+  function renderFeed() {
+    const feed = document.getElementById('news-feed');
+    const pagination = document.getElementById('feed-pagination');
+    const loadMoreBtn = document.getElementById('btn-load-more');
+    const countMeta = document.getElementById('feed-count-meta');
+    const historyBanner = document.getElementById('history-banner');
+    const isHistory = state.activeCat === 'history';
+    const isSaved = state.activeCat === 'saved';
+
+    historyBanner?.classList.toggle('hidden', !isHistory);
+    syncActiveFilterStrip();
+
+    const filtered = getFilteredArticles();
+    state.filteredArticles = filtered;
+
+    if (!filtered.length) {
+      feed.innerHTML = isSaved
+        ? `<div class="empty-state">还没有收藏任何简报。<br/>速刷时轻点卡片右下角的 ☆，即可存进这里稍后细读。</div>`
+        : isHistory
+        ? `<div class="empty-state">暂无匹配的历史归档内容，超过 48 小时的简报会自动沉淀于此（保留 ${state.archive.retention_days || 14} 天）。</div>`
+        : `<div class="empty-state">没有找到匹配的情报，试试清除筛选或切换其他分类。</div>`;
+      pagination.classList.add('hidden');
+      if (countMeta) countMeta.textContent = '0 条';
+      return;
+    }
+
+    const shown = filtered.slice(0, state.visibleLimit);
+    const remaining = filtered.length - shown.length;
+    if (countMeta) countMeta.textContent = `${shown.length}/${filtered.length}`;
+
+    if (isHistory) {
+      let lastDate = null;
+      const parts = [];
+      shown.forEach((a, idx) => {
+        const d = a.published_date || (a.published_cst ? a.published_cst.slice(0, 5) : '过往');
+        if (d !== lastDate) {
+          lastDate = d;
+          const label = d.length === 10 ? `${d.slice(0, 4)}年${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日` : d;
+          parts.push(`<div class="history-date-divider">${escapeHtml(label)}</div>`);
+        }
+        parts.push(renderCardHtml(a, idx));
+      });
+      feed.innerHTML = parts.join('');
+    } else {
+      feed.innerHTML = shown.map((a, idx) => renderCardHtml(a, idx)).join('');
+    }
+
+    if (remaining > 0) {
+      pagination.classList.remove('hidden');
+      loadMoreBtn.textContent = `展开更多（还有 ${remaining} 条）`;
+    } else {
+      pagination.classList.add('hidden');
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // Editorial Slide-Up Reader Sheet
+  // ------------------------------------------------------------------------
+
+  function openReaderByIndex(idx) {
+    const list = state.filteredArticles;
+    if (idx < 0 || idx >= list.length) return;
+    state.readerIndex = idx;
+    const a = list[idx];
+    markAsRead(a.id);
+
+    const backdrop = document.getElementById('reader-backdrop');
+    const body = document.getElementById('reader-body');
+    const metaPill = document.getElementById('reader-meta-pill');
+    const srcBtn = document.getElementById('btn-reader-source');
+    const saveBtn = document.getElementById('btn-reader-save');
+    const prevBtn = document.getElementById('btn-reader-prev');
+    const nextBtn = document.getElementById('btn-reader-next');
+
+    const catLabel = CAT_LABELS[a.category] || '综合';
+    metaPill.innerHTML = `<span class="cat-dot cat-dot-${escapeHtml(a.category)}"></span><span>${catLabel} · ${escapeHtml(a.region_zh || '全球')}</span>`;
+
+    const isSaved = state.savedIds.has(a.id);
+    if (saveBtn) {
+      saveBtn.classList.toggle('saved', isSaved);
+      saveBtn.textContent = isSaved ? '★' : '☆';
+      saveBtn.dataset.articleId = a.id;
+    }
+
+    const termsHtml = (a.terms || []).length
+      ? `
+        <div class="reader-terms-wrap">
+          <div class="reader-sec-label">本篇相关词条（轻点秒懂，也可长按正文任意词）</div>
+          <div class="reader-terms-pills">
+            ${a.terms
+              .map(
+                (t) =>
+                  `<button class="quick-term-btn" data-term="${escapeHtml(t.term)}" data-article-id="${escapeHtml(a.id)}">${escapeHtml(t.term)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const also = Array.isArray(a.also_reported) ? a.also_reported : [];
+    const multiSrcHtml = also.length
+      ? `
+        <div class="reader-multi-sources">
+          <div class="reader-sec-label">同题多源报道（可交叉核对各方视角）</div>
+          <div class="reader-multi-links">
+            <a class="multi-src-chip" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)} ↗</a>
+            ${also
+              .map(
+                (m) =>
+                  `<a class="multi-src-chip" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.source)} ↗</a>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const contextHtml = a.context_impact
+      ? `
+        <div class="reader-section reader-block-muted">
+          <div class="reader-sec-label">背景与影响</div>
+          <p class="reader-prose">${explainer.highlightText(a.context_impact, a.id, 3)}</p>
+        </div>
+      `
+      : '';
+
+    const outlookHtml = a.outlook_prediction
+      ? `
+        <div class="reader-section reader-block-outlook">
+          <div class="reader-sec-label">后续关注与客观推演</div>
+          <p class="reader-prose">${explainer.highlightText(a.outlook_prediction, a.id, 2)}</p>
+        </div>
+      `
+      : '';
+
+    body.dataset.articleId = a.id;
+    body.innerHTML = `
+      <h2 class="reader-article-title" id="reader-title">${escapeHtml(a.title_zh || a.title_en)}</h2>
+      <div class="reader-article-sub">${escapeHtml(a.source)}（${escapeHtml(a.source_tier || '权威信源')}） · ${escapeHtml(formatRelativeTime(a))}（${escapeHtml(a.published_cst || '')}）</div>
+
+      <div class="reader-section">
+        <div class="reader-sec-label">事实经过</div>
+        <p class="reader-prose">${explainer.highlightText(a.fact_detail || a.summary_en || '', a.id, 3)}</p>
+      </div>
+
+      ${contextHtml}
+      ${outlookHtml}
+      ${multiSrcHtml}
+      ${termsHtml}
+
+      ${a.title_en && a.title_en !== a.title_zh ? `<div class="reader-orig-en">原稿标题：${escapeHtml(a.title_en)}</div>` : ''}
+    `;
+    body.scrollTop = 0;
+
+    srcBtn.href = a.url || '#';
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= list.length - 1;
+
+    backdrop.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openReaderById(articleId) {
+    let idx = state.filteredArticles.findIndex((a) => a.id === articleId);
+    if (idx === -1) {
+      state.activeCat = 'all';
+      state.activeOrigin = 'all';
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('#category-tabs .cat-tab').forEach((b) =>
+        b.classList.toggle('active', b.dataset.cat === 'all')
+      );
+      document.querySelectorAll('#origin-filter-row .origin-pill').forEach((p) =>
+        p.classList.toggle('active', p.dataset.origin === 'all')
+      );
+      renderFeed();
+      idx = state.filteredArticles.findIndex((a) => a.id === articleId);
+    }
+    if (idx !== -1) openReaderByIndex(idx);
+  }
+
+  function closeSheet(backdropEl) {
+    if (!backdropEl) return;
+    backdropEl.classList.add('hidden');
+    const anyOpen = document.querySelector('.sheet-backdrop:not(.hidden)');
+    if (!anyOpen) document.body.style.overflow = '';
+  }
+
+  function bindReaderSheet() {
+    document.getElementById('news-feed').addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('.card-save-btn');
+      if (saveBtn) {
+        e.stopPropagation();
+        toggleSaved(saveBtn.dataset.saveId);
+        return;
+      }
+      if (e.target.closest('.term-chip, a')) return;
+      const card = e.target.closest('.intel-card');
+      if (!card) return;
+      openReaderByIndex(Number(card.dataset.idx));
+    });
+
+    const backdrop = document.getElementById('reader-backdrop');
+    document.getElementById('btn-close-reader').addEventListener('click', () => closeSheet(backdrop));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSheet(backdrop);
+    });
+    document.getElementById('btn-reader-save')?.addEventListener('click', (e) => {
+      const aid = e.currentTarget.dataset.articleId;
+      const nowSaved = toggleSaved(aid);
+      e.currentTarget.classList.toggle('saved', nowSaved);
+      e.currentTarget.textContent = nowSaved ? '★' : '☆';
+    });
+    document.getElementById('btn-reader-prev').addEventListener('click', () => {
+      if (state.readerIndex > 0) openReaderByIndex(state.readerIndex - 1);
+    });
+    document.getElementById('btn-reader-next').addEventListener('click', () => {
+      if (state.readerIndex < state.filteredArticles.length - 1) openReaderByIndex(state.readerIndex + 1);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Tabs, On-Demand Filter Drawer, Search, Load More
+  // ------------------------------------------------------------------------
+
+  function bindTabsAndFilters() {
+    const drawer = document.getElementById('filter-drawer');
+    const toggleBtn = document.getElementById('btn-toggle-tools');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+
+    toggleBtn?.addEventListener('click', () => {
+      state.toolsOpen = !state.toolsOpen;
+      drawer.classList.toggle('hidden', !state.toolsOpen);
+      toggleBtn.setAttribute('aria-expanded', String(state.toolsOpen));
+      syncActiveFilterStrip();
+      if (state.toolsOpen) setTimeout(() => searchInput?.focus(), 60);
+    });
+
+    document.querySelectorAll('#category-tabs .cat-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#category-tabs .cat-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeCat = btn.dataset.cat;
+        state.visibleLimit = PAGE_SIZE;
+        renderFeed();
+      });
+    });
+
+    document.querySelectorAll('#origin-filter-row .origin-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#origin-filter-row .origin-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.activeOrigin = pill.dataset.origin;
+        state.visibleLimit = PAGE_SIZE;
+        renderFeed();
+      });
+    });
+
+    searchInput?.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn?.classList.toggle('hidden', !state.searchQuery);
+      state.visibleLimit = PAGE_SIZE;
+      renderFeed();
+    });
+
+    clearSearchBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      state.visibleLimit = PAGE_SIZE;
+      renderFeed();
+    });
+
+    document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
+      state.activeOrigin = 'all';
+      state.searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      clearSearchBtn?.classList.add('hidden');
+      document.querySelectorAll('#origin-filter-row .origin-pill').forEach((p) =>
+        p.classList.toggle('active', p.dataset.origin === 'all')
+      );
+      state.visibleLimit = PAGE_SIZE;
+      renderFeed();
+    });
+
+    document.getElementById('btn-load-more').addEventListener('click', () => {
+      state.visibleLimit += PAGE_SIZE;
+      renderFeed();
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Native iOS Pull-Down-to-Dismiss Gesture on ALL Bottom Sheets
+  // ------------------------------------------------------------------------
+
+  function bindSwipeDismissSheets() {
+    document.querySelectorAll('.sheet-backdrop').forEach((backdrop) => {
+      const panel = backdrop.querySelector('.sheet-panel');
+      const dragZone = backdrop.querySelector('.sheet-drag-zone');
+      if (!panel || !dragZone) return;
+
+      let startY = 0;
+      let startTime = 0;
+      let currentDy = 0;
+      let dragging = false;
+
+      dragZone.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.target.closest('button, a, input')) return;
+          startY = e.touches[0].clientY;
+          startTime = Date.now();
+          currentDy = 0;
+          dragging = true;
+          panel.style.transition = 'none';
+        },
+        { passive: true }
+      );
+
+      dragZone.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!dragging) return;
+          const dy = e.touches[0].clientY - startY;
+          if (dy > 0) {
+            currentDy = dy;
+            panel.style.transform = `translateY(${dy}px)`;
+          }
+        },
+        { passive: true }
+      );
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        const dt = Math.max(1, Date.now() - startTime);
+        const velocity = currentDy / dt;
+        panel.style.transition = 'transform 0.2s ease';
+        if (currentDy > 90 || (currentDy > 36 && velocity > 0.45)) {
+          panel.style.transform = 'translateY(100%)';
+          setTimeout(() => {
+            panel.style.transition = '';
+            panel.style.transform = '';
+            closeSheet(backdrop);
+          }, 180);
+        } else {
+          panel.style.transform = '';
+          setTimeout(() => {
+            panel.style.transition = '';
+          }, 200);
+        }
+      };
+
+      dragZone.addEventListener('touchend', endDrag, { passive: true });
+      dragZone.addEventListener('touchcancel', endDrag, { passive: true });
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // On-Demand Globe & Live Telemetry Sheet
+  // ------------------------------------------------------------------------
+
+  function bindGlobeSheet() {
+    const backdrop = document.getElementById('globe-backdrop');
+    const popup = document.getElementById('globe-pin-popup');
+    let latestIss = null;
+
+    async function ensureGlobe() {
+      if (state.globeInitialized) {
+        state.globe?.resize();
+        return;
+      }
+      state.globeInitialized = true;
+      const canvas = document.getElementById('globe-canvas');
+      if (typeof TacticalGlobe !== 'function' || !canvas) return;
+
+      state.globe = new TacticalGlobe(canvas, {
+        onMarkerTap: (pin) => {
+          if (!pin) {
+            popup.classList.add('hidden');
+            return;
+          }
+          popup.classList.remove('hidden');
+          if (pin.layer === 'news' && pin.articleId) {
+            popup.innerHTML = `
+              <div class="globe-pin-title">${escapeHtml(pin.title)}</div>
+              <button class="globe-pin-btn" id="btn-globe-read-art">打开深度解读</button>
+            `;
+            document.getElementById('btn-globe-read-art')?.addEventListener('click', () => {
+              closeSheet(backdrop);
+              openReaderById(pin.articleId);
+            });
+          } else {
+            popup.innerHTML = `<div class="globe-pin-title">${escapeHtml(pin.title)}</div>`;
+          }
+        },
+      });
+
+      const snap = state.briefing.earth_snapshot || {};
+      const newsPins = (state.briefing.articles || []).map((a) => ({
+        layer: 'news',
+        category: a.category,
+        lat: a.lat,
+        lon: a.lon,
+        title: `${a.region_zh} · ${a.title_zh || a.title_en}`,
+        articleId: a.id,
+      }));
+      const firePins = (snap.wildfires || []).map((w) => ({ layer: 'wildfires', lat: w.lat, lon: w.lon, title: `自然野火 · ${w.title}` }));
+      const stormPins = (snap.storms || []).map((s) => ({ layer: 'storms', lat: s.lat, lon: s.lon, title: `风暴 · ${s.title}` }));
+      const quakePins = (snap.earthquakes || []).map((q) => ({ layer: 'earthquakes', lat: q.lat, lon: q.lon, title: `地震 · ${q.title}` }));
+
+      document.getElementById('cnt-news').textContent = newsPins.length;
+      document.getElementById('cnt-fires').textContent = firePins.length;
+      document.getElementById('cnt-storms').textContent = stormPins.length;
+      document.getElementById('cnt-quakes').textContent = quakePins.length;
+
+      state.globe.setVisibleLayers(new Set(['news', 'wildfires', 'storms', 'earthquakes']));
+      state.globe.setMarkers([...newsPins, ...firePins, ...stormPins, ...quakePins]);
+      fetchISS();
+      state.issTimer = setInterval(fetchISS, 12000);
+    }
+
+    async function fetchISS() {
+      const el = document.getElementById('iss-telemetry');
+      try {
+        const res = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+        if (!res.ok) throw new Error();
+        const d = await res.json();
+        const lat = Number(d.latitude);
+        const lon = Number(d.longitude);
+        latestIss = { lat, lon };
+        el.textContent = `高度 ${Math.round(d.altitude)} km · 速度 ${Math.round(d.velocity).toLocaleString()} km/h · ${lat.toFixed(1)}°, ${lon.toFixed(1)}°`;
+        state.globe?.setISS(lat, lon);
+      } catch {
+        el.textContent = '空间站实时坐标暂不可达（不影响新闻阅读）';
+      }
+    }
+
+    document.getElementById('btn-open-globe').addEventListener('click', () => {
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => ensureGlobe(), 40);
+    });
+    document.getElementById('btn-close-globe').addEventListener('click', () => closeSheet(backdrop));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSheet(backdrop);
+    });
+    document.getElementById('btn-locate-iss')?.addEventListener('click', () => {
+      if (latestIss) state.globe?.flyTo(latestIss.lat, latestIss.lon);
+    });
+
+    document.querySelectorAll('#layer-pills .layer-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('active');
+        const activeLayers = new Set();
+        document.querySelectorAll('#layer-pills .layer-pill.active').forEach((p) => activeLayers.add(p.dataset.layer));
+        state.globe?.setVisibleLayers?.(activeLayers);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Built-in Glossary Sheet
+  // ------------------------------------------------------------------------
+
+  function bindGlossarySheet() {
+    const backdrop = document.getElementById('glossary-backdrop');
+    const listEl = document.getElementById('glossary-list');
+    const input = document.getElementById('glossary-search-input');
+
+    function renderGlossaryList(query = '') {
+      const q = query.trim().toLowerCase();
+      const entries = Object.entries(explainer.glossary || {}).filter(([term, info]) => {
+        if (!q) return true;
+        return (
+          term.toLowerCase().includes(q) ||
+          (info.category || '').toLowerCase().includes(q) ||
+          (info.summary || '').toLowerCase().includes(q)
+        );
+      });
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="empty-state">词库中未找到「${escapeHtml(query)}」</div>`;
+        return;
+      }
+      listEl.innerHTML = entries
+        .slice(0, 80)
+        .map(
+          ([term, info]) => `
+            <div class="glossary-row-item" data-term="${escapeHtml(term)}">
+              <div class="gl-row-top">
+                <span class="gl-row-term">${escapeHtml(term)}</span>
+                <span class="gl-row-cat">${escapeHtml(info.category || '')}</span>
+              </div>
+              <div class="gl-row-sum">${escapeHtml(info.summary || '')}</div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    document.getElementById('btn-open-glossary').addEventListener('click', () => {
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderGlossaryList(input.value);
+    });
+    document.getElementById('btn-close-glossary').addEventListener('click', () => closeSheet(backdrop));
+    document.getElementById('btn-close-glossary-bottom')?.addEventListener('click', () => closeSheet(backdrop));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSheet(backdrop);
+    });
+    input.addEventListener('input', (e) => renderGlossaryList(e.target.value));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const order = ['explainer-backdrop', 'settings-backdrop', 'glossary-backdrop', 'globe-backdrop', 'reader-backdrop'];
+      for (const id of order) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          closeSheet(el);
+          break;
+        }
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Settings Sheet
+  // ------------------------------------------------------------------------
+
+  function bindSettingsSheet() {
+    const backdrop = document.getElementById('settings-backdrop');
+    const selProvider = document.getElementById('cfg-provider');
+    const gWorker = document.getElementById('group-worker-url');
+    const gBase = document.getElementById('group-api-base');
+    const gModel = document.getElementById('group-api-model');
+    const gKey = document.getElementById('group-api-key');
+    const msg = document.getElementById('settings-msg');
+
+    function syncFields() {
+      const p = selProvider.value;
+      gWorker.classList.toggle('hidden', p !== 'worker');
+      gBase.classList.toggle('hidden', p !== 'openai' && p !== 'siliconflow');
+      gModel.classList.toggle('hidden', p === 'none' || p === 'worker');
+      gKey.classList.toggle('hidden', p === 'none' || p === 'worker');
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      const cfg = explainer.getSettings();
+      selProvider.value = cfg.provider || 'none';
+      document.getElementById('cfg-worker-url').value = cfg.workerUrl || '';
+      document.getElementById('cfg-api-base').value = cfg.apiBase || '';
+      document.getElementById('cfg-api-model').value = cfg.model || '';
+      document.getElementById('cfg-api-key').value = cfg.apiKey || '';
+      msg.textContent = '';
+      syncFields();
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+
+    selProvider.addEventListener('change', syncFields);
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      explainer.saveSettings({
+        provider: selProvider.value,
+        workerUrl: document.getElementById('cfg-worker-url').value.trim(),
+        apiBase: document.getElementById('cfg-api-base').value.trim(),
+        model: document.getElementById('cfg-api-model').value.trim(),
+        apiKey: document.getElementById('cfg-api-key').value.trim(),
+      });
+      msg.textContent = '已保存到本机浏览器';
+    });
+
+    document.getElementById('btn-clear-cache').addEventListener('click', () => {
+      explainer.clearCache();
+      msg.textContent = '本地词条缓存已清空';
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => closeSheet(backdrop));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSheet(backdrop);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Sticky Nav Shadow & Back-to-Top
+  // ------------------------------------------------------------------------
+
+  function bindScrollHelpers() {
+    const sticky = document.getElementById('sticky-nav');
+    const btt = document.getElementById('btn-back-to-top');
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY || 0;
+        sticky?.classList.toggle('scrolled', y > 160);
+        btt?.classList.toggle('hidden', y < 380);
+      },
+      { passive: true }
+    );
+    btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+})();
