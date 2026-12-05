@@ -78,8 +78,20 @@
       outlook_prediction: a.outlook_prediction || '',
       terms: Array.isArray(a.terms) ? a.terms : [],
       also_reported: Array.isArray(a.also_reported) ? a.also_reported : [],
+      is_unverified: Boolean(a.is_unverified),
+      signal_type: a.signal_type || (a.is_unverified ? 'rumor' : 'official'),
+      signal_label: a.signal_label || '',
     };
   }
+
+  const SUBTAB_CATS = new Set(['military', 'politics', 'finance', 'gaming', 'entertainment', 'all']);
+
+  const SIGNAL_EXPLAIN_MAP = {
+    prediction: '来自链上预测市场（Polymarket）的实时资金盘口异动，反映交易者对事件概率的押注预期，不代表官方声明或最终事实。',
+    osint: '来自公开开源情报（OSINT）一线频道，通常早于传统通讯社发出，可能存在信息滞后、夸大或误传，请等待权威媒体交叉核实。',
+    rumor: '来自行业爆料人、科技/游戏社区或另类快讯源，属于尚未获官方确认的小道传闻或泄密信息，谨防假瓜或反转。',
+    anomaly: '来自公开网络/地质监测系统的自动告警，属客观技术先兆信号，具体成因与影响尚待官方通报。',
+  };
 
   const state = {
     briefing: null,
@@ -89,6 +101,7 @@
     unbookmarkedMap: loadJsonMap(UNSAVED_HISTORY_KEY),
     pendingFeedRefreshOnReaderClose: false,
     activeCat: 'featured',
+    activeSubTab: 'official',
     activeOrigin: 'all',
     activeHistoryDate: 'all',
     searchQuery: '',
@@ -542,9 +555,63 @@
     });
   }
 
+  function interleaveFeatured(list) {
+    const official = list.filter((a) => !a.is_unverified);
+    const signals = list.filter((a) => a.is_unverified);
+    if (!signals.length) return official;
+    if (!official.length) return signals;
+    const out = [];
+    let oi = 0;
+    let si = 0;
+    // Mix 2 official articles followed by 1 early-signal item for balanced discovery
+    while (oi < official.length || si < signals.length) {
+      if (oi < official.length) out.push(official[oi++]);
+      if (oi < official.length) out.push(official[oi++]);
+      if (si < signals.length) out.push(signals[si++]);
+    }
+    return out;
+  }
+
+  function syncSubTabs() {
+    const wrap = document.getElementById('cat-subtabs');
+    const offBtn = document.getElementById('subtab-official');
+    const rumBtn = document.getElementById('subtab-rumor');
+    const rumLbl = document.getElementById('subtab-rumor-label');
+    const discBar = document.getElementById('rumor-disclaimer-bar');
+    if (!wrap) return;
+
+    const show = SUBTAB_CATS.has(state.activeCat);
+    wrap.classList.toggle('hidden', !show);
+    if (!show) {
+      discBar?.classList.add('hidden');
+      return;
+    }
+
+    const base = (state.briefing?.articles || []).filter((a) => {
+      if (state.activeOrigin !== 'all' && (a.origin_tag || '国际') !== state.activeOrigin) return false;
+      if (state.activeCat !== 'all' && a.category !== state.activeCat) return false;
+      return true;
+    });
+    const offCnt = base.filter((a) => !a.is_unverified).length;
+    const rumCnt = base.filter((a) => a.is_unverified).length;
+
+    if (offBtn) {
+      offBtn.textContent = `权威报道 ${offCnt}`;
+      offBtn.classList.toggle('active', state.activeSubTab === 'official');
+    }
+    if (rumLbl) {
+      rumLbl.textContent = `传闻风声 ${rumCnt}`;
+    }
+    if (rumBtn) {
+      rumBtn.classList.toggle('active', state.activeSubTab === 'rumor');
+    }
+    discBar?.classList.toggle('hidden', state.activeSubTab !== 'rumor');
+  }
+
   function getFilteredArticles() {
     const isHistory = state.activeCat === 'history';
     const isSaved = state.activeCat === 'saved';
+    const hasSubTab = SUBTAB_CATS.has(state.activeCat);
     const list = isSaved
       ? getSavedArticles()
       : isHistory
@@ -552,7 +619,7 @@
       : state.briefing.articles || [];
     const q = state.searchQuery.trim().toLowerCase();
 
-    return list.filter((a) => {
+    const filtered = list.filter((a) => {
       if (state.activeOrigin !== 'all') {
         if ((a.origin_tag || '国际') !== state.activeOrigin) return false;
       }
@@ -566,10 +633,19 @@
       } else if (!isSaved && state.activeCat !== 'all' && a.category !== state.activeCat) {
         return false;
       }
+
+      if (hasSubTab) {
+        const isUnv = Boolean(a.is_unverified);
+        if (state.activeSubTab === 'rumor' && !isUnv) return false;
+        if (state.activeSubTab === 'official' && isUnv) return false;
+      }
+
       if (!q) return true;
-      const hay = `${a.title_zh || ''} ${a.title_en || ''} ${a.tldr || ''} ${a.fact_detail || ''} ${a.region_zh || ''} ${a.source || ''} ${a.origin_tag || ''}`.toLowerCase();
+      const hay = `${a.title_zh || ''} ${a.title_en || ''} ${a.tldr || ''} ${a.fact_detail || ''} ${a.region_zh || ''} ${a.source || ''} ${a.origin_tag || ''} ${a.signal_label || ''}`.toLowerCase();
       return hay.includes(q);
     });
+
+    return state.activeCat === 'featured' ? interleaveFeatured(filtered) : filtered;
   }
 
   function renderCardHtml(a, idx) {
@@ -578,6 +654,7 @@
     const tldr = a.tldr || (a.fact_detail || a.summary_en || '').slice(0, 72);
     const isRead = state.readIds.has(a.id);
     const isSaved = isArticleSaved(a.id);
+    const isUnverified = Boolean(a.is_unverified);
     const origTag = a.origin_tag || '';
     const origCls = origTag === '国内' ? 'origin-badge-cn' : origTag === '台湾' ? 'origin-badge-tw' : '';
     const origBadge = origTag && origTag !== '国际'
@@ -585,20 +662,24 @@
       : '';
     const also = Array.isArray(a.also_reported) ? a.also_reported : [];
     const daysTotal = state.archive?.retention_days || 14;
-    let leftBadgeHtml = '';
+    const leftParts = [];
+    if (isUnverified) {
+      leftParts.push(`<span class="unverified-badge">${escapeHtml(a.signal_label || '传闻 · 未经证实')}</span>`);
+    }
     if (state.activeCat === 'history' && a._unbookmarkedAt) {
       const remDays = Math.max(1, Math.ceil((daysTotal * 86400 * 1000 - (Date.now() - a._unbookmarkedAt)) / (86400 * 1000)));
-      leftBadgeHtml = `<span class="recovery-badge">已取消收藏 · 剩余 ${remDays} 天可找回</span>`;
+      leftParts.push(`<span class="recovery-badge">已取消收藏 · 剩余 ${remDays} 天可找回</span>`);
     } else if (state.activeCat === 'saved') {
-      leftBadgeHtml = `<span class="saved-perm-badge">永久保留</span>`;
+      leftParts.push(`<span class="saved-perm-badge">永久保留</span>`);
     } else if (also.length) {
-      leftBadgeHtml = `<span class="also-reported-pill">同题 · ${escapeHtml(also.map((x) => x.source).slice(0, 2).join(' / '))}${also.length > 2 ? ` +${also.length - 2}` : ''}</span>`;
+      leftParts.push(`<span class="also-reported-pill">同题 · ${escapeHtml(also.map((x) => x.source).slice(0, 2).join(' / '))}${also.length > 2 ? ` +${also.length - 2}` : ''}</span>`);
     } else if (isRead) {
-      leftBadgeHtml = `<span class="read-badge">已读</span>`;
+      leftParts.push(`<span class="read-badge">已读</span>`);
     }
+    const leftBadgeHtml = leftParts.join('');
 
     return `
-      <article class="intel-card ${isRead ? 'is-read' : ''}" data-article-id="${escapeHtml(a.id)}" data-idx="${idx}">
+      <article class="intel-card ${isRead ? 'is-read' : ''} ${isUnverified ? 'is-unverified' : ''}" data-article-id="${escapeHtml(a.id)}" data-idx="${idx}">
         <div class="card-meta-row">
           <div class="card-cat-group">
             <span class="cat-dot cat-dot-${escapeHtml(a.category)}"></span>
@@ -648,6 +729,7 @@
     const isSaved = state.activeCat === 'saved';
 
     historyBanner?.classList.toggle('hidden', !isHistory);
+    syncSubTabs();
     syncActiveFilterStrip();
 
     const filtered = getFilteredArticles();
@@ -658,6 +740,8 @@
         ? `<div class="empty-state">还没有收藏任何简报。<br/>速刷时轻点卡片右下角的 ☆，即可存进这里稍后细读。</div>`
         : isHistory
         ? `<div class="empty-state">暂无匹配的历史归档内容，超过 48 小时的简报会自动沉淀于此（保留 ${state.archive.retention_days || 14} 天）。</div>`
+        : SUBTAB_CATS.has(state.activeCat) && state.activeSubTab === 'rumor'
+        ? `<div class="empty-state">该分类近 48 小时暂无未证实的传闻或前哨异动信号。<br/>可切换到「权威报道」或查看「全部 → 传闻风声」。</div>`
         : `<div class="empty-state">没有找到匹配的情报，试试清除筛选或切换其他分类。</div>`;
       pagination.classList.add('hidden');
       if (countMeta) countMeta.textContent = '0 条';
@@ -774,13 +858,23 @@
       `
       : '';
 
+    const unverifiedBannerHtml = a.is_unverified
+      ? `
+        <div class="reader-unverified-banner">
+          <div class="reader-unverified-title">⚠ ${escapeHtml(a.signal_label || '前哨风声 · 未经证实')}</div>
+          <div class="reader-unverified-desc">${escapeHtml(SIGNAL_EXPLAIN_MAP[a.signal_type] || SIGNAL_EXPLAIN_MAP.rumor)}</div>
+        </div>
+      `
+      : '';
+
     body.dataset.articleId = a.id;
     body.innerHTML = `
       <h2 class="reader-article-title" id="reader-title">${escapeHtml(a.title_zh || a.title_en)}</h2>
-      <div class="reader-article-sub">${escapeHtml(a.source)}（${escapeHtml(a.source_tier || '权威信源')}） · ${escapeHtml(formatRelativeTime(a))}（${escapeHtml(a.published_cst || '')}）</div>
+      <div class="reader-article-sub">${escapeHtml(a.source)}（${escapeHtml(a.source_tier || (a.is_unverified ? '前哨信源' : '权威信源'))}） · ${escapeHtml(formatRelativeTime(a))}（${escapeHtml(a.published_cst || '')}）</div>
+      ${unverifiedBannerHtml}
 
       <div class="reader-section">
-        <div class="reader-sec-label">事实经过</div>
+        <div class="reader-sec-label">${a.is_unverified ? '风声内容（未经证实）' : '事实经过'}</div>
         <p class="reader-prose">${explainer.highlightText(a.fact_detail || a.summary_en || '', a.id, 3)}</p>
       </div>
 
@@ -804,7 +898,9 @@
   function openReaderById(articleId) {
     let idx = state.filteredArticles.findIndex((a) => a.id === articleId);
     if (idx === -1) {
+      const targetArt = (state.briefing?.articles || []).find((a) => a.id === articleId);
       state.activeCat = 'all';
+      state.activeSubTab = targetArt?.is_unverified ? 'rumor' : 'official';
       state.activeOrigin = 'all';
       state.searchQuery = '';
       document.getElementById('search-input').value = '';
@@ -889,6 +985,15 @@
         document.querySelectorAll('#category-tabs .cat-tab').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.activeCat = btn.dataset.cat;
+        state.activeSubTab = 'official';
+        state.visibleLimit = PAGE_SIZE;
+        renderFeed();
+      });
+    });
+
+    document.querySelectorAll('#cat-subtabs .sub-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeSubTab = btn.dataset.subtab;
         state.visibleLimit = PAGE_SIZE;
         renderFeed();
       });

@@ -99,6 +99,15 @@
         </div>
       </div>
 
+      <!-- Per-Category Sub-Tabs: Official Reports vs Unverified Rumors/Signals (hidden on Featured/History/Saved) -->
+      <div class="cat-subtabs hidden" id="cat-subtabs" role="tablist" aria-label="信源类型切换">
+        <button class="sub-tab active" data-subtab="official" id="subtab-official">权威报道</button>
+        <button class="sub-tab sub-tab-signal" data-subtab="rumor" id="subtab-rumor">
+          <span class="signal-dot"></span>
+          <span id="subtab-rumor-label">传闻风声</span>
+        </button>
+      </div>
+
       <!-- Collapsible Search + Origin Filter Drawer -->
       <div class="filter-drawer hidden" id="filter-drawer">
         <div class="toolbar-row">
@@ -135,6 +144,12 @@
       <div class="history-date-pills" id="history-date-pills"></div>
     </section>
 
+    <!-- Unverified Rumor/Signal Disclaimer Strip (shown only when viewing Rumor sub-tab) -->
+    <div class="rumor-disclaimer-bar hidden" id="rumor-disclaimer-bar">
+      <span class="rumor-disclaimer-dot"></span>
+      <span>以下为预测市场盘口、开源情报 (OSINT)、社区爆料与监测先兆，早于正规通讯社发出，<strong>均未经官方核实</strong>，仅供参考甄别。</span>
+    </div>
+
     <!-- Quick-Scan Compact Feed -->
     <main class="news-feed" id="news-feed"></main>
 
@@ -144,7 +159,7 @@
     </div>
 
     <footer class="app-footer">
-      <div>所有条目均来自公开权威一手信源并附原始链接，局势推演仅作客观参考。</div>
+      <div>正规报道来自公开权威一手信源；标有「未经证实 / 待核实」的条目来自预测市场、开源情报及社区爆料，仅供参考甄别。</div>
     </footer>
   </div>
 

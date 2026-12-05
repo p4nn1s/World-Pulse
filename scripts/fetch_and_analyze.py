@@ -91,6 +91,48 @@ FEEDS = {
     ],
 }
 
+SIGNAL_LABELS = {
+    "prediction": "赔率异动 · 未经证实",
+    "osint": "开源情报 · 待核实",
+    "rumor": "小道爆料 · 未经证实",
+    "anomaly": "异常先兆 · 待确认",
+}
+
+# Unverified early-signal / insider / OSINT RSS & Bluesky sources
+# Tuple: (source_name, source_tier, url, lang, origin_tag, signal_type)
+SIGNAL_RSS_FEEDS = {
+    "military": [
+        ("OSINTtechnical", "Bluesky 开源防务情报", "https://bsky.app/profile/osinttechnical.bsky.social/rss", "en", "国际", "osint"),
+        ("Liveuamap", "地缘战情实时追踪", "https://bsky.app/profile/liveuamap.com/rss", "en", "国际", "osint"),
+    ],
+    "politics": [
+        ("BNO News", "突发前哨快讯", "https://bsky.app/profile/bnonews.com/rss", "en", "国际", "osint"),
+    ],
+    "finance": [
+        ("Unusual Whales", "华尔街异动前哨", "https://bsky.app/profile/unusualwhales.bsky.social/rss", "en", "国际", "rumor"),
+        ("ZeroHedge", "另类宏观与市场风声", "https://feeds.feedburner.com/zerohedge/feed", "en", "国际", "rumor"),
+    ],
+    "gaming": [
+        ("Insider Gaming", "游戏与硬件舅舅党爆料", "https://insider-gaming.com/feed/", "en", "国际", "rumor"),
+        ("Jason Schreier", "游戏行业内幕记者", "https://bsky.app/profile/jasonschreier.bsky.social/rss", "en", "国际", "rumor"),
+        ("Tom Warren", "微软与游戏圈内幕", "https://bsky.app/profile/tomwarren.co.uk/rss", "en", "国际", "rumor"),
+        ("VGC 爆料前哨", "游戏产业传闻追踪", "https://www.videogameschronicle.com/feed/", "en", "国际", "rumor"),
+    ],
+    "entertainment": [
+        ("9to5Mac 供应链", "苹果供应链与未发布硬件风声", "https://9to5mac.com/feed/", "en", "国际", "rumor"),
+    ],
+}
+
+# Public Telegram OSINT & breaking rumor channels (scraped via public web mirror t.me/s/)
+# Tuple: (source_name, source_tier, channel_handle, default_category, signal_type)
+TELEGRAM_SIGNAL_CHANNELS = [
+    ("Clash Report", "Telegram 地缘冲突前哨", "clashreport", "military", "osint"),
+    ("OSINTdefender", "Telegram 全球开源防务", "OSINTdefender", "military", "osint"),
+    ("Bellum Acta", "Telegram 战情监控频道", "BellumActaNews", "military", "osint"),
+    ("Disclose.tv", "Telegram 全球突发风声", "disclosetv", "politics", "osint"),
+    ("Watcher.Guru", "Telegram 财经与加密速报", "WatcherGuru", "finance", "osint"),
+]
+
 MARKET_SYMBOLS = [
     ("标普500", "^GSPC", 2),
     ("纳斯达克", "^IXIC", 2),
@@ -129,12 +171,12 @@ GEO_KEYWORDS = [
 ]
 
 
-def http_get(url, timeout=11):
+def http_get(url, timeout=11, accept="application/rss+xml, application/xml, text/xml, */*"):
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/rss+xml, application/xml, text/xml, */*",
+            "Accept": accept,
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -283,6 +325,9 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
                 "lon": lon,
                 "title_en": title,
                 "summary_en": desc[:520],
+                "is_unverified": False,
+                "signal_type": "official",
+                "signal_label": "",
             }
         )
         if len(items) >= limit:
@@ -341,6 +386,543 @@ def fetch_all_news(per_cat=10):
         collected.extend(cat_items)
 
     return collected, len(active_sources), sum(len(v) for v in FEEDS.values())
+
+
+# ---------------------------------------------------------------------------
+# Unverified Early-Signal Fetchers (Polymarket, OSINT TG/Bluesky, Rumors, Anomalies)
+# ---------------------------------------------------------------------------
+
+_PROMO_NOISE = (
+    "save $", "% off", "promo code", "sponsored", "giveaway", "join our",
+    "subscribe to our", "amazon.com", "bestbuy.com", "preorder now", "affiliate",
+)
+
+_MILITARY_HINTS = (
+    "missile", "airstrike", "drone", "idf", "nato", "navy", "troops", "army",
+    "strike", "military", "warship", "artillery", "fighter jet", "f-16", "f-35",
+    "defense", "pentagon", "ceasefire", "hezbollah", "houthi", "ukraine", "gaza",
+)
+
+
+def _infer_signal_category(text, default_cat):
+    low = (text or "").lower()
+    if default_cat == "military":
+        if not any(k in low for k in _MILITARY_HINTS) and any(
+            k in low for k in ("election", "president", "parliament", "tariff", "minister", "senate", "eu ", "le pen", "trump")
+        ):
+            return "politics"
+    return default_cat
+
+
+def _fetch_one_signal_rss(args):
+    cat, source_name, source_tier, url, lang, origin_tag, sig_type = args
+    items = []
+    try:
+        raw = http_get(url, timeout=10)
+        root = ET.fromstring(raw)
+
+        def local_tag(tag):
+            return tag.split("}", 1)[-1] if "}" in tag else tag
+
+        entries = root.findall(".//item")
+        is_atom = False
+        if not entries:
+            entries = [el for el in root.iter() if local_tag(el.tag) == "entry"]
+            is_atom = True
+
+        now_ts = int(time.time())
+        for entry in entries:
+            title = ""
+            link = ""
+            desc = ""
+            pub = ""
+            for child in entry:
+                tag = local_tag(child.tag)
+                if tag == "title" and not title:
+                    title = strip_html(child.text or "")
+                elif tag == "link":
+                    if is_atom:
+                        href = child.attrib.get("href", "")
+                        if href and (child.attrib.get("rel", "alternate") == "alternate" or not link):
+                            link = href.strip()
+                    elif not link and child.text:
+                        link = child.text.strip()
+                elif tag in ("description", "summary", "content") and not desc:
+                    desc = strip_html(child.text or "")
+                elif tag in ("pubDate", "published", "updated") and not pub:
+                    pub = (child.text or "").strip()
+
+            if not link:
+                continue
+            # Bluesky RSS often leaves <title> empty and puts full post text in <description>
+            if (not title or len(title) < 10) and desc:
+                first_sent = re.split(r"(?<=[.!?])\s+|\n", desc.strip(), maxsplit=1)[0]
+                title = (first_sent if len(first_sent) >= 18 else desc)[:110].strip()
+            if not title or len(title) < 18:
+                continue
+            if title.startswith("@") or title.startswith("RT "):
+                continue
+            combo_low = f"{title} {desc}".lower()
+            if any(noise in combo_low for noise in _PROMO_NOISE):
+                continue
+
+            pub_dt = parse_pub_datetime(pub)
+            pub_ts = int(pub_dt.timestamp())
+            if now_ts - pub_ts > ACTIVE_WINDOW_HOURS * 3600:
+                continue
+
+            eff_cat = _infer_signal_category(f"{title} {desc}", cat)
+            region_zh, lat, lon = infer_geo(f"{title} {desc}", eff_cat, origin_tag)
+            aid = hashlib.md5(f"sig:{source_name}:{title[:80]}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": eff_cat,
+                    "source": source_name,
+                    "source_tier": source_tier,
+                    "origin_tag": origin_tag,
+                    "lang": lang,
+                    "url": link,
+                    "published_cst": pub_dt.strftime("%m-%d %H:%M"),
+                    "published_date": pub_dt.strftime("%Y-%m-%d"),
+                    "published_ts": pub_ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title[:140],
+                    "summary_en": (desc or title)[:520],
+                    "is_unverified": True,
+                    "signal_type": sig_type,
+                    "signal_label": SIGNAL_LABELS.get(sig_type, "传闻风声 · 未经证实"),
+                }
+            )
+            if len(items) >= 3:
+                break
+        return (source_name, items, bool(items))
+    except Exception as e:
+        print(f"[WARN] Signal RSS failed ({source_name}): {e}", file=sys.stderr)
+        return (source_name, [], False)
+
+
+def _fetch_one_telegram(args):
+    source_name, source_tier, handle, default_cat, sig_type = args
+    items = []
+    try:
+        html_text = http_get(f"https://t.me/s/{handle}", timeout=10).decode("utf-8", "ignore")
+        blocks = re.findall(
+            r'<div class="tgme_widget_message_wrap[^>]*>.*?(?=<div class="tgme_widget_message_wrap|$)',
+            html_text,
+            re.S,
+        )
+        now_ts = int(time.time())
+        for blk in reversed(blocks):
+            m_post = re.search(r'data-post="([^"]+)"', blk)
+            m_time = re.search(r'<time datetime="([^"]+)"', blk)
+            m_text = re.search(r'<div class="tgme_widget_message_text[^>]*>(.*?)</div>', blk, re.S)
+            if not m_post or not m_text:
+                continue
+            raw_txt = re.sub(r"<br\s*/?>", "\n", m_text.group(1), flags=re.I)
+            clean_txt = strip_html(raw_txt)
+            # Drop channel handle footers like "@ClashReport"
+            clean_txt = re.sub(r"@\w+\s*$", "", clean_txt).strip()
+            if len(clean_txt) < 55:
+                continue
+            low = clean_txt.lower()
+            if any(noise in low for noise in _PROMO_NOISE) or "t.me/" in low:
+                continue
+
+            pub_dt = parse_pub_datetime(m_time.group(1) if m_time else "")
+            pub_ts = int(pub_dt.timestamp())
+            if now_ts - pub_ts > ACTIVE_WINDOW_HOURS * 3600:
+                continue
+
+            first_line = re.split(r"(?<=[.!?])\s+|\n", clean_txt, maxsplit=1)[0]
+            title = (first_line if 20 <= len(first_line) <= 130 else clean_txt[:115]).strip()
+            eff_cat = _infer_signal_category(clean_txt, default_cat)
+            region_zh, lat, lon = infer_geo(clean_txt, eff_cat, "国际")
+            post_id = m_post.group(1)
+            aid = hashlib.md5(f"tg:{post_id}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": eff_cat,
+                    "source": source_name,
+                    "source_tier": source_tier,
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": f"https://t.me/{post_id}",
+                    "published_cst": pub_dt.strftime("%m-%d %H:%M"),
+                    "published_date": pub_dt.strftime("%Y-%m-%d"),
+                    "published_ts": pub_ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title,
+                    "summary_en": clean_txt[:520],
+                    "is_unverified": True,
+                    "signal_type": sig_type,
+                    "signal_label": SIGNAL_LABELS.get(sig_type, "开源情报 · 待核实"),
+                }
+            )
+            if len(items) >= 2:
+                break
+        return (source_name, items, bool(items))
+    except Exception as e:
+        print(f"[WARN] Telegram channel failed ({source_name}): {e}", file=sys.stderr)
+        return (source_name, [], False)
+
+
+def fetch_polymarket_signals(limit=8):
+    """Fetch high-volume non-sports Polymarket prediction markets as early odds signals."""
+    items = []
+    skip_tags = {
+        "sports", "esports", "nba", "nfl", "cfb", "nhl", "mlb", "soccer", "ufc",
+        "tennis", "dota 2", "cs2", "league of legends", "valorant", "hide from new",
+        "recurring", "hit price", "up or down", "ncaab", "college basketball", "golf",
+    }
+    try:
+        url = "https://gamma-api.polymarket.com/events?active=true&closed=false&limit=40&order=volume24hr&ascending=false"
+        events = json.loads(http_get(url, timeout=11, accept="application/json, */*").decode("utf-8", "ignore"))
+        now_cst = datetime.datetime.now(CST)
+        now_ts = int(now_cst.timestamp())
+
+        for ev in events:
+            title = (ev.get("title") or "").strip()
+            slug = ev.get("slug") or ""
+            vol24 = float(ev.get("volume24hr") or 0)
+            if not title or vol24 < 60000:
+                continue
+            tags = [str(t.get("label") or "").lower() for t in (ev.get("tags") or [])]
+            tag_set = set(tags)
+            if tag_set & skip_tags:
+                continue
+            low_title = title.lower()
+            if any(k in low_title for k in (" vs. ", " vs ", "bo3", "bo5", "nba ", "nfl ", "what price will bitcoin hit on ", "what price will ethereum hit on ")):
+                continue
+
+            # Extract top active market odds & 24h move (prefer non-settled odds between 2% and 98%)
+            mkts = [m for m in (ev.get("markets") or []) if m.get("active") and not m.get("closed")]
+            candidates = []
+            for m in mkts[:18]:
+                try:
+                    prices_raw = m.get("outcomePrices")
+                    prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
+                    if not prices:
+                        continue
+                    p_yes = float(prices[0])
+                    chg = float(m.get("oneDayPriceChange") or 0)
+                    label = (m.get("groupItemTitle") or m.get("question") or "Yes").strip()
+                    live_band = 0.02 <= p_yes <= 0.98
+                    candidates.append((live_band, abs(chg), p_yes, chg, label))
+                except Exception:
+                    continue
+
+            if not candidates:
+                continue
+            candidates.sort(key=lambda x: (x[0], round(x[1], 2), x[2]), reverse=True)
+            _, _, best_prob, best_chg, best_label = candidates[0]
+
+            # Map tags/title to World Pulse category
+            if any(k in tag_set or k in low_title for k in ("geopolitics", "war", "iran", "ukraine", "israel", "gaza", "russia", "taiwan", "military", "strike", "ceasefire")):
+                cat = "military"
+            elif any(k in tag_set or k in low_title for k in ("fed", "fomc", "economy", "finance", "crypto", "bitcoin", "stocks", "tariff", "recession", "inflation", "interest rate", "ipo")):
+                cat = "finance"
+            elif any(k in tag_set or k in low_title for k in ("gaming", "gta", "nintendo", "playstation", "xbox")):
+                cat = "gaming"
+            elif any(k in tag_set or k in low_title for k in ("ai", "openai", "tech", "apple", "tesla", "spacex", "oscars", "pop culture", "science")):
+                cat = "entertainment"
+            else:
+                cat = "politics"
+
+            vol_str = f"${vol24 / 1e6:.2f}M" if vol24 >= 1e6 else f"${vol24 / 1e3:.0f}K"
+            prob_pct = round(best_prob * 100, 1)
+            chg_pct = round(best_chg * 100, 1)
+            chg_str = f"{'+' if chg_pct >= 0 else ''}{chg_pct}%" if abs(chg_pct) >= 0.5 else "基本持平"
+            desc_raw = strip_html(ev.get("description") or "")[:240]
+            summary = (
+                f"Polymarket prediction market alert (unverified market odds): '{title}'. "
+                f"24h trading volume: {vol_str}. Highlighted outcome '{best_label}' trades at {prob_pct}% implied probability "
+                f"(24h change: {chg_str}). Background: {desc_raw}"
+            )
+            region_zh, lat, lon = infer_geo(f"{title} {desc_raw}", cat, "国际")
+            aid = hashlib.md5(f"poly:{slug or title}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": cat,
+                    "source": "Polymarket 盘口",
+                    "source_tier": "链上预测市场资金动向",
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": f"https://polymarket.com/event/{slug}" if slug else "https://polymarket.com",
+                    "published_cst": now_cst.strftime("%m-%d %H:%M"),
+                    "published_date": now_cst.strftime("%Y-%m-%d"),
+                    "published_ts": now_ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": f"Polymarket ({prob_pct}%, 24h {chg_str}): {title}",
+                    "summary_en": summary[:520],
+                    "is_unverified": True,
+                    "signal_type": "prediction",
+                    "signal_label": SIGNAL_LABELS["prediction"],
+                }
+            )
+            if len(items) >= limit:
+                break
+    except Exception as e:
+        print(f"[WARN] Polymarket fetch failed: {e}", file=sys.stderr)
+    return items
+
+
+def fetch_anomaly_signals():
+    """Fetch objective technical/geophysical early-warning anomalies (IODA country outages + USGS M5.5+ quakes)."""
+    items = []
+    now_ts = int(time.time())
+
+    # 1. IODA country-level severe internet outage alerts
+    try:
+        url = f"https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?from={now_ts - 86400}&until={now_ts}&limit=40"
+        data = json.loads(http_get(url, timeout=10, accept="application/json, */*").decode("utf-8", "ignore")).get("data") or []
+        seen_country = set()
+        for al in data:
+            ent = al.get("entity") or {}
+            if ent.get("type") != "country":
+                continue
+            level = (al.get("level") or "").lower()
+            if level not in ("critical", "warning"):
+                continue
+            cname = ent.get("name") or ent.get("code") or ""
+            if not cname or cname in seen_country:
+                continue
+            seen_country.add(cname)
+            ts = int(al.get("time") or now_ts)
+            dt = datetime.datetime.fromtimestamp(ts, CST)
+            ds = al.get("datasource") or "BGP/Active Probing"
+            title = f"IODA Network Outage Alert ({level.upper()}): {cname} internet connectivity drop detected"
+            summary = (
+                f"Automated internet disruption anomaly reported by Georgia Tech IODA ({ds}) in {cname}. "
+                f"Severity level: {level}. Sudden nationwide or regional connectivity drops can precede or accompany "
+                f"infrastructure failures, severe weather, protests, or security incidents; official cause not yet confirmed."
+            )
+            region_zh, lat, lon = infer_geo(cname, "politics", "国际")
+            aid = hashlib.md5(f"ioda:{cname}:{dt.strftime('%Y-%m-%d')}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": "politics",
+                    "source": "IODA 断网监测",
+                    "source_tier": "全球互联网中断预警系统",
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": f"https://ioda.inetintel.cc.gatech.edu/country/{ent.get('code', '')}",
+                    "published_cst": dt.strftime("%m-%d %H:%M"),
+                    "published_date": dt.strftime("%Y-%m-%d"),
+                    "published_ts": ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title,
+                    "summary_en": summary[:520],
+                    "is_unverified": True,
+                    "signal_type": "anomaly",
+                    "signal_label": SIGNAL_LABELS["anomaly"],
+                }
+            )
+            if len(items) >= 2:
+                break
+    except Exception as e:
+        print(f"[WARN] IODA anomaly fetch failed: {e}", file=sys.stderr)
+
+    # 2. USGS significant earthquakes within last 48h (M >= 5.5)
+    try:
+        url = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson"
+        feats = json.loads(http_get(url, timeout=10, accept="application/json, */*").decode("utf-8", "ignore")).get("features") or []
+        quake_added = 0
+        for f in feats:
+            props = f.get("properties") or {}
+            coords = (f.get("geometry") or {}).get("coordinates") or []
+            mag = float(props.get("mag") or 0)
+            ts_ms = int(props.get("time") or 0)
+            ts = ts_ms // 1000
+            if mag < 5.5 or (now_ts - ts) > ACTIVE_WINDOW_HOURS * 3600:
+                continue
+            place = props.get("place") or "Unknown region"
+            dt = datetime.datetime.fromtimestamp(ts, CST)
+            tsunami = "Tsunami advisory flagged." if props.get("tsunami") else "No immediate tsunami flag."
+            depth = round(float(coords[2]), 1) if len(coords) >= 3 else 0
+            title = f"USGS Significant Earthquake M{mag:.1f} detected near {place}"
+            summary = (
+                f"Automated geophysical alert from USGS: Magnitude {mag:.1f} earthquake at depth {depth} km near {place}. "
+                f"{tsunami} Preliminary automated seismic parameters subject to revision; local damage assessments pending."
+            )
+            region_zh, lat, lon = infer_geo(place, "entertainment", "国际")
+            if len(coords) >= 2:
+                lon, lat = round(float(coords[0]), 2), round(float(coords[1]), 2)
+            aid = hashlib.md5(f"usgs:{f.get('id') or title}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": "entertainment",
+                    "source": "USGS 地震监测",
+                    "source_tier": "美国地质调查局自动速报",
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": props.get("url") or "https://earthquake.usgs.gov/",
+                    "published_cst": dt.strftime("%m-%d %H:%M"),
+                    "published_date": dt.strftime("%Y-%m-%d"),
+                    "published_ts": ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title,
+                    "summary_en": summary[:520],
+                    "is_unverified": True,
+                    "signal_type": "anomaly",
+                    "signal_label": SIGNAL_LABELS["anomaly"],
+                }
+            )
+            quake_added += 1
+            if quake_added >= 2:
+                break
+    except Exception as e:
+        print(f"[WARN] USGS anomaly fetch failed: {e}", file=sys.stderr)
+
+    return items
+
+
+def fetch_hackernews_signals(limit=3):
+    """Fetch high-score stories directly from official Hacker News Firebase API (never 502s)."""
+    items = []
+    try:
+        ids = json.loads(
+            http_get("https://hacker-news.firebaseio.com/v0/topstories.json", timeout=10, accept="application/json, */*").decode("utf-8", "ignore")
+        )[:18]
+
+        def _get_item(hid):
+            try:
+                return json.loads(
+                    http_get(f"https://hacker-news.firebaseio.com/v0/item/{hid}.json", timeout=8, accept="application/json, */*").decode("utf-8", "ignore")
+                )
+            except Exception:
+                return None
+
+        now_ts = int(time.time())
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            stories = [s for s in ex.map(_get_item, ids) if s and s.get("type") == "story"]
+
+        stories.sort(key=lambda s: int(s.get("score") or 0), reverse=True)
+        for st in stories:
+            score = int(st.get("score") or 0)
+            title = (st.get("title") or "").strip()
+            ts = int(st.get("time") or now_ts)
+            if score < 180 or not title or (now_ts - ts) > ACTIVE_WINDOW_HOURS * 3600:
+                continue
+            hn_url = f"https://news.ycombinator.com/item?id={st.get('id')}"
+            ext_url = st.get("url") or hn_url
+            comments = int(st.get("descendants") or 0)
+            dt = datetime.datetime.fromtimestamp(ts, CST)
+            region_zh, lat, lon = infer_geo(title, "entertainment", "国际")
+            aid = hashlib.md5(f"hn:{st.get('id')}".encode("utf-8")).hexdigest()[:12]
+            items.append(
+                {
+                    "id": aid,
+                    "category": "entertainment",
+                    "source": "Hacker News 热议",
+                    "source_tier": "硅谷一线工程师爆料与讨论",
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": ext_url,
+                    "published_cst": dt.strftime("%m-%d %H:%M"),
+                    "published_date": dt.strftime("%Y-%m-%d"),
+                    "published_ts": ts,
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title[:140],
+                    "summary_en": f"Trending on Hacker News ({score} points, {comments} comments): {title}. Discussion thread: {hn_url}",
+                    "is_unverified": True,
+                    "signal_type": "rumor",
+                    "signal_label": SIGNAL_LABELS["rumor"],
+                }
+            )
+            if len(items) >= limit:
+                break
+    except Exception as e:
+        print(f"[WARN] Hacker News API fetch failed: {e}", file=sys.stderr)
+    return items
+
+
+def fetch_all_signals(per_cat=4):
+    """Concurrently collect unverified early signals across all 4 classes, balanced per category."""
+    rss_tasks = []
+    for cat, feed_list in SIGNAL_RSS_FEEDS.items():
+        for row in feed_list:
+            rss_tasks.append((cat, *row))
+
+    raw_items = []
+    active_signal_sources = set()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        fut_poly = ex.submit(fetch_polymarket_signals, 8)
+        fut_anom = ex.submit(fetch_anomaly_signals)
+        fut_hn = ex.submit(fetch_hackernews_signals, 3)
+        fut_rss = [ex.submit(_fetch_one_signal_rss, t) for t in rss_tasks]
+        fut_tg = [ex.submit(_fetch_one_telegram, t) for t in TELEGRAM_SIGNAL_CHANNELS]
+
+        for it in fut_poly.result():
+            active_signal_sources.add(it["source"])
+            raw_items.append(it)
+        for it in fut_anom.result():
+            active_signal_sources.add(it["source"])
+            raw_items.append(it)
+        for it in fut_hn.result():
+            active_signal_sources.add(it["source"])
+            raw_items.append(it)
+        for f in fut_rss:
+            src, parsed, ok = f.result()
+            if ok:
+                active_signal_sources.add(src)
+                raw_items.extend(parsed)
+        for f in fut_tg:
+            src, parsed, ok = f.result()
+            if ok:
+                active_signal_sources.add(src)
+                raw_items.extend(parsed)
+
+    # Group by category, preserve source diversity (round-robin by source), newest first
+    by_cat_src = {c: {} for c in FEEDS}
+    for it in sorted(raw_items, key=lambda x: x.get("published_ts", 0), reverse=True):
+        c = it.get("category")
+        if c not in by_cat_src:
+            continue
+        by_cat_src[c].setdefault(it["source"], []).append(it)
+
+    selected = []
+    seen_keys = set()
+    for c in FEEDS:
+        src_buckets = list(by_cat_src[c].values())
+        cat_out = []
+        idx = 0
+        while len(cat_out) < per_cat and src_buckets:
+            progressed = False
+            for b in src_buckets:
+                if idx < len(b):
+                    progressed = True
+                    it = b[idx]
+                    k = re.sub(r"\W+", "", (it.get("title_en") or "").lower())[:36]
+                    if k not in seen_keys:
+                        seen_keys.add(k)
+                        cat_out.append(it)
+                        if len(cat_out) >= per_cat:
+                            break
+            if not progressed:
+                break
+            idx += 1
+        selected.extend(cat_out)
+
+    total_sig_sources = sum(len(v) for v in SIGNAL_RSS_FEEDS.values()) + len(TELEGRAM_SIGNAL_CHANNELS) + 3
+    return selected, len(active_signal_sources), total_sig_sources
 
 
 def fetch_markets():
@@ -508,6 +1090,8 @@ def _build_article_prompt(chunk):
             "source": a["source"],
             "origin": a.get("origin_tag", "国际"),
             "region_hint": a["region_zh"],
+            "unverified": bool(a.get("is_unverified")),
+            "signal_label": a.get("signal_label", ""),
             "title": a["title_en"],
             "summary": a["summary_en"],
         }
@@ -523,6 +1107,7 @@ def _build_article_prompt(chunk):
 5. terms 提取 1~3 个读者可能陌生的专业词（含军事/政治/金融/科技/游戏术语），用生活化比喻讲透。
 6. title_zh 不要以媒体名或栏目名开头（如“快讯：”“XX观察：”“XX专访：”），来源会单独显示；控制在 30 字以内。
 7. 所有中文引语请使用中文引号「」或“”，避免在 JSON 字符串中出现未转义英文双引号。
+8. 【重要 · 未证实前哨规则】凡输入中 "unverified": true 的条目，均属于早于权威通讯社的预测市场盘口、开源情报(OSINT)、社区爆料或监测异常信号：严禁写成官方已证实事实！标题与正文必须使用“盘口显示 / 据开源情报称 / 传闻称 / 监测告警显示”等审慎措辞，明确点出信源，并在 context_impact 或 outlook_prediction 中提示“目前未经官方或权威媒体核实，需谨慎甄别”。
 
 输入新闻：
 {json.dumps(slim_input, ensure_ascii=False)}
@@ -612,9 +1197,10 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
             a["terms"] = []
 
     try:
+        official_only = [a for a in articles if not a.get("is_unverified")]
         brief_list = [
             f"[{a['id']}][{a['category']}/{a.get('origin_tag','')}] {a['title_zh']}：{a['tldr']}"
-            for a in articles[:25]
+            for a in official_only[:25]
         ]
         exec_prompt = f"""基于今日国内外（含台湾）与全球军事、政治、金融、游戏及科技要闻，编写高密度的「今日核心脉络」。
 
@@ -716,8 +1302,9 @@ def cluster_duplicate_stories(articles):
 
     clusters = []
     for a in articles:
+        a_unv = bool(a.get("is_unverified"))
         for cl in clusters:
-            if any(is_same_story(a, m) for m in cl):
+            if bool(cl[0].get("is_unverified")) == a_unv and any(is_same_story(a, m) for m in cl):
                 cl.append(a)
                 break
         else:
@@ -740,12 +1327,18 @@ def cluster_duplicate_stories(articles):
     return merged
 
 
-def assign_featured(articles, per_cat=3):
-    counts = {}
+def assign_featured(articles, per_cat_official=3, per_cat_signal=2):
+    """Select top official stories + top early signals per category for the Featured feed."""
+    off_counts = {}
+    sig_counts = {}
     for a in articles:
         c = a.get("category")
-        counts[c] = counts.get(c, 0) + 1
-        a["featured"] = counts[c] <= per_cat
+        if a.get("is_unverified"):
+            sig_counts[c] = sig_counts.get(c, 0) + 1
+            a["featured"] = sig_counts[c] <= per_cat_signal
+        else:
+            off_counts[c] = off_counts.get(c, 0) + 1
+            a["featured"] = off_counts[c] <= per_cat_official
 
 
 def load_existing_cache():
@@ -857,6 +1450,10 @@ def main():
     articles, active_sources, total_sources = fetch_all_news(per_cat=10)
     print(f"[INFO] Fetched {len(articles)} live authoritative articles from {active_sources}/{total_sources} feeds")
 
+    signal_articles, active_sig_sources, total_sig_sources = fetch_all_signals(per_cat=4)
+    print(f"[INFO] Fetched {len(signal_articles)} unverified early signals from {active_sig_sources}/{total_sig_sources} sources")
+    articles.extend(signal_articles)
+
     markets = fetch_markets()
     print(f"[INFO] Fetched {len(markets)} market quotes")
 
@@ -901,15 +1498,16 @@ def main():
         articles, prev_briefing_articles, prev_archive_articles, now_cst
     )
     archive_articles = cluster_duplicate_stories(archive_articles)
+    active_signal_count = sum(1 for a in active_articles if a.get("is_unverified"))
     print(
-        f"[INFO] Split window: active(<=48h)={len(active_articles)}, "
+        f"[INFO] Split window: active(<=48h)={len(active_articles)} (signals={active_signal_count}), "
         f"archive(2d-{ARCHIVE_RETENTION_DAYS}d)={len(archive_articles)}"
     )
 
     if not exec_summary:
         exec_summary = {
             "headline": f"全球、两岸与游戏速览 · {now_cst.strftime('%m月%d日')}",
-            "overview": f"本轮共聚合 {active_sources} 家国内外、台湾与国际权威信源，精选 {len(active_articles)} 条近 48 小时军事、政治、金融、游戏与科技动态。",
+            "overview": f"本轮共聚合 {active_sources} 家国内外、台湾与国际权威信源，另收录 {active_signal_count} 条未证实前哨风声（赔率异动、OSINT 开源情报及社区爆料）。",
             "watchpoints": [
                 "军事与地缘：盯紧中东海峡态势、西太演训与主要大国高层外交表态。",
                 "两岸与市场：跟踪国内科技与政策动向、台海经贸与芯片供应链及美股波动。",
@@ -923,6 +1521,8 @@ def main():
         "market_updated_cst": f"{now_cst.strftime('%m-%d %H:%M')} 快照",
         "source_count": active_sources,
         "total_configured_sources": total_sources,
+        "signal_source_count": active_sig_sources,
+        "signal_count": active_signal_count,
         "active_window_hours": ACTIVE_WINDOW_HOURS,
         "archive_retention_days": ARCHIVE_RETENTION_DAYS,
         "archive_count": len(archive_articles),

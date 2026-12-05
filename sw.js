@@ -1,4 +1,4 @@
-const CACHE_NAME = 'world-pulse-v9';
+const CACHE_NAME = 'world-pulse-v10';
 const CORE_ASSETS = [
   './',
   './index.html',

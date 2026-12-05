@@ -28,6 +28,11 @@
   --term-color: #d6b684;
   --term-soft: rgba(214, 182, 132, 0.12);
 
+  /* Unverified early-signal / rumor accent (warm amber-copper, distinct from official feed) */
+  --signal-amber: #d89b56;
+  --signal-soft: rgba(216, 155, 86, 0.13);
+  --signal-border: rgba(216, 155, 86, 0.36);
+
   --cat-military: #cf7d72;
   --cat-politics: #8fa0d4;
   --cat-finance: #c4a96e;
@@ -66,6 +71,10 @@
 
   --term-color: #8c642e;
   --term-soft: rgba(140, 100, 46, 0.1);
+
+  --signal-amber: #a86416;
+  --signal-soft: rgba(168, 100, 22, 0.095);
+  --signal-border: rgba(168, 100, 22, 0.32);
 
   --cat-military: #b0564b;
   --cat-politics: #4c629c;
@@ -546,6 +555,80 @@ html.is-standalone .sticky-nav-wrap {
   background: var(--hero-accent);
 }
 
+/* Per-Category Sub-Tabs: Official vs Unverified Rumors/Signals */
+.cat-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+}
+.sub-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+}
+.sub-tab.active {
+  background: var(--bg-pill-active);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+[data-theme="light"] .sub-tab.active {
+  color: #faf8f4;
+}
+.sub-tab-signal.active {
+  background: var(--signal-soft);
+  color: var(--signal-amber);
+  border-color: var(--signal-border);
+}
+[data-theme="light"] .sub-tab-signal.active {
+  color: var(--signal-amber);
+}
+.signal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-amber);
+  flex-shrink: 0;
+}
+
+.rumor-disclaimer-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--signal-soft);
+  border: 1px dashed var(--signal-border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.rumor-disclaimer-bar strong {
+  color: var(--signal-amber);
+  font-weight: 600;
+}
+.rumor-disclaimer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-amber);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
 /* On-Demand Collapsible Search & Origin Filter Drawer */
 .filter-drawer {
   margin-top: 8px;
@@ -733,6 +816,12 @@ html.is-standalone .sticky-nav-wrap {
 .intel-card:active {
   transform: scale(0.994);
 }
+.intel-card.is-unverified {
+  border-left: 2.5px dashed var(--signal-border);
+}
+.intel-card.is-unverified:hover {
+  border-left-color: var(--signal-amber);
+}
 
 /* Read state — immediately recognizable to human eyes */
 .intel-card.is-read .card-title {
@@ -865,6 +954,20 @@ html.is-standalone .sticky-nav-wrap {
   border: 1px solid var(--border-hairline);
   padding: 1px 7px;
   border-radius: 999px;
+}
+
+.unverified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--signal-amber);
+  background: var(--signal-soft);
+  border: 1px dashed var(--signal-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
 .card-right-links {
@@ -1198,7 +1301,25 @@ html.is-standalone .sticky-nav-wrap {
 .reader-article-sub {
   font-size: 12px;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+.reader-unverified-banner {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--signal-soft);
+  border: 1px dashed var(--signal-border);
+}
+.reader-unverified-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--signal-amber);
+  margin-bottom: 3px;
+}
+.reader-unverified-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 .reader-section { margin-bottom: 16px; }
 .reader-sec-label {
