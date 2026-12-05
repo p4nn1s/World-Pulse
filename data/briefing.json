@@ -383,18 +383,26 @@
       "published_cst": "12-06 05:18",
       "published_date": "2026-12-06",
       "published_ts": 1796505491,
-      "region_zh": "美国",
-      "lat": 37.96,
-      "lon": -76.37,
+      "region_zh": "美国 / 五角大楼",
+      "lat": 38.87,
+      "lon": -77.05,
       "title_en": "Laser focused: Caudle urges Pentagon-wide directed energy strategy",
       "summary_en": "Caudle has long advocated for integrating laser weapons on ships more quickly.",
       "featured": true,
-      "title_zh": "Laser focused: Caudle urges Pentagon-wide directed energy strategy",
-      "tldr": "Caudle has long advocated for integrating laser weapons on ships more quickly.",
-      "fact_detail": "Caudle has long advocated for integrating laser weapons on ships more quickly.",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
+      "title_zh": "美海军高层呼吁五角大楼统一推进定向能激光武器战略",
+      "tldr": "美海军将领考德尔力主加快舰载激光武器上舰，以低成本拦截无人机与导弹威胁。",
+      "fact_detail": "据 Breaking Defense 报道，美军高层考德尔（Caudle）公开呼吁五角大楼制定覆盖全军的定向能激光武器战略。他长期主张加快将舰载高能激光武器整合至水面舰艇，以应对日益频繁的低成本无人机与巡航导弹威胁。",
+      "context_impact": "红海护航实战暴露出用数百万美元防空导弹拦截数万美元无人机的巨大成本倒挂。若高能激光武器能稳定量产上舰，单次拦截成本可降至几美元级别。",
+      "outlook_prediction": "未来两年美军舰船电力扩容、散热与高湿海况光束衰减攻关仍是核心瓶颈，相关防务激光器供应商订单值得持续观察。",
+      "terms": [
+        {
+          "term": "无人机蜂群",
+          "category": "现代战法",
+          "summary": "成批廉价无人机协同饱和突防消耗敌方防空导弹的战术。",
+          "analogy": "用一群便宜蚊子耗光昂贵的拦截导弹，逼得海军急需低成本激光电蚊拍。",
+          "impact": "正是推动美军加速部署舰载激光武器的最直接实战动因。"
+        }
+      ]
     },
     {
       "id": "28872c9b7ea4",
@@ -439,18 +447,26 @@
       "published_cst": "12-06 05:35",
       "published_date": "2026-12-06",
       "published_ts": 1796506533,
-      "region_zh": "中国大陆",
-      "lat": 35.8,
-      "lon": 102.94,
+      "region_zh": "中国大陆 / 上海造船",
+      "lat": 31.23,
+      "lon": 121.47,
       "title_en": "Mystery Chinese Trimaran Is A Stealthy Drone Arsenal Ship Built Around Containerized Weapons",
       "summary_en": "The bizarre naval vessel that was spotted in a shipyard in Shanghai is all about stuffing as many containerized weapons and sensors onboard as possible. The post Mystery Chinese Trimaran Is A Stealthy Drone Arsenal Ship Built Around Containerized Weapons appeared first on TWZ .",
       "featured": false,
-      "title_zh": "Mystery Chinese Trimaran Is A Stealthy Drone Arsenal Ship Built Around Containerized Weapons",
-      "tldr": "The bizarre naval vessel that was spotted in a shipyard in Shanghai is all about stuf",
-      "fact_detail": "The bizarre naval vessel that was spotted in a shipyard in Shanghai is all about stuffing as many containerized weapons and sensors onboard as possible. The post Mystery Chinese Trimaran Is A Stealthy Drone Arsenal Ship Built Around Containerized Weapons appeared first on TWZ .",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
+      "title_zh": "上海船厂现身隐身三体无人武库舰，主打集装箱化模块化武器载荷",
+      "tldr": "外媒关注上海船厂出现的新型隐身三体无人舰，机身围绕集装箱式武器与传感器模块打造。",
+      "fact_detail": "据军事分析媒体 The War Zone 报道，上海一处造船厂现身一艘外形独特的大型隐身三体船。分析指出，该舰核心设计思路是作为无人或精简编制的“武库舰”，尽可能密集搭载集装箱化垂直发射武器、无人机与各类模块化传感器。",
+      "context_impact": "三体船型具备高航速、宽甲板与良好耐波性，搭配集装箱化模块化武器后，既可按任务灵活更换反舰、防空或电子战载荷，也大幅降低造价与建造成本。",
+      "outlook_prediction": "接下来可关注该舰海试进展及甲板集装箱发射系统的公开影像，它代表了东西方海军竞逐“大型无人武库舰”的新趋势。",
+      "terms": [
+        {
+          "term": "模块化装备",
+          "category": "军工趋势",
+          "summary": "采用标准集装箱或开放接口，按任务随时换装武器与传感器的装备理念。",
+          "analogy": "像插积木或换集装箱一样给军舰快速切换作战功能。",
+          "impact": "能显著压缩战舰建造周期并提升多任务灵活度。"
+        }
+      ]
     },
     {
       "id": "2f72806adaf7",
@@ -523,6 +539,11 @@
           "source": "France 24",
           "url": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
           "origin_tag": "国际"
+        },
+        {
+          "source": "中央社 CNA 国际",
+          "url": "https://www.cna.com.tw/news/aopl/202612060005.aspx",
+          "origin_tag": "台湾"
         }
       ]
     },
@@ -576,18 +597,33 @@
       "published_cst": "12-06 04:41",
       "published_date": "2026-12-06",
       "published_ts": 1796503304,
-      "region_zh": "全球安全热点",
-      "lat": 34.0,
-      "lon": 42.0,
+      "region_zh": "美国 / 国防预算",
+      "lat": 38.89,
+      "lon": -77.01,
       "title_en": "OMB chief still wants $1.5T for defense, but Dems signal that’s ‘not realistic’",
       "summary_en": "“We have the ability to get something done on a bipartisan basis, and if that breaks down, we still have options to close it out before the end of the year,” Russ Vought said.",
       "featured": false,
-      "title_zh": "OMB chief still wants $1.5T for defense, but Dems signal that’s ‘not realistic’",
-      "tldr": "“We have the ability to get something done on a bipartisan basis, and if that breaks ",
-      "fact_detail": "“We have the ability to get something done on a bipartisan basis, and if that breaks down, we still have options to close it out before the end of the year,” Russ Vought said.",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
+      "title_zh": "白宫预算主管力推 1.5 万亿美元天价国防预算，民主党直指不切实际",
+      "tldr": "美国白宫 OMB 主任坚持推动 1.5 万亿美元军费目标，但国会两党分歧令拨款博弈加剧。",
+      "fact_detail": "据 Breaking Defense 报道，美国白宫行政管理和预算局（OMB）主任拉斯·沃特（Russ Vought）表示仍力争推动高达 1.5 万亿美元的国防开支规模，并称年底前有多种程序方案可促成落地；不过国会民主党方面明确释放信号，认为这一数字“不切实际”。",
+      "context_impact": "1.5 万亿美元远超美国历年常规防务预算水平，叠加美国居高不下的财政赤字与国债利息压力，必然在国会引发剧烈的财政与军费拉锯战。",
+      "outlook_prediction": "年末拨款谈判节点临近，需留意两党是否被迫以临时拨款案拖延，以及军工板块对预算缩水幅度的预期修正。",
+      "terms": [
+        {
+          "term": "国防预算",
+          "category": "军事财政",
+          "summary": "国家年度批准用于军队维持、装备研发与武器采购的财政支出总额。",
+          "analogy": "国家的年度安保与装备升级总账单。",
+          "impact": "直接牵动全球军工订单与美国财政赤字扩张速度。"
+        },
+        {
+          "term": "财政赤字",
+          "category": "宏观财政",
+          "summary": "政府支出超过税收的资金缺口，需靠增发国债弥补。",
+          "analogy": "一年花得比赚得多，只能继续刷国家信用卡。",
+          "impact": "巨额军费与减税叠加，是美债长端收益率居高不下的重要隐忧。"
+        }
+      ]
     },
     {
       "id": "5852cb650d57",
@@ -639,18 +675,26 @@
       "published_cst": "12-06 04:53",
       "published_date": "2026-12-06",
       "published_ts": 1796503981,
-      "region_zh": "中国大陆",
-      "lat": 34.84,
-      "lon": 104.86,
+      "region_zh": "西太平洋 / 太空安全",
+      "lat": 21.35,
+      "lon": -157.97,
       "title_en": "New Details On China’s Orbital Missile Interceptor Test From America’s Top General In The Pacific",
       "summary_en": "Adm. Sam Paparo, commander of U.S. Pacific Command, said he was \"surprised by the brazenness of China's employment of a weapon from space.\" The post New Details On China’s Orbital Missile Interceptor Test From America’s Top General In The Pacific appeared first on TWZ .",
       "featured": false,
-      "title_zh": "New Details On China’s Orbital Missile Interceptor Test From America’s Top General In The Pacific",
-      "tldr": "Adm. Sam Paparo, commander of U.S. Pacific Command, said he was \"surprised by the bra",
-      "fact_detail": "Adm. Sam Paparo, commander of U.S. Pacific Command, said he was \"surprised by the brazenness of China's employment of a weapon from space.\" The post New Details On China’s Orbital Missile Interceptor Test From America’s Top General In The Pacific appeared first on TWZ .",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
+      "title_zh": "美印太司令披露中国轨道反导拦截试验新细节，称太空武器动向引美军高度警惕",
+      "tldr": "美印太司令部司令帕帕罗谈及中国轨道拦截试验细节，凸显大国太空攻防博弈升温。",
+      "fact_detail": "据 The War Zone 报道，美国印太司令部司令塞缪尔·帕帕罗海军上将（Adm. Sam Paparo）近日披露了更多关于中国轨道导弹拦截试验的评估细节，并坦言对太空领域新型拦截能力的推进节奏与展示方式感到震惊。",
+      "context_impact": "现代大国远程精确打击高度依赖低轨侦察与预警卫星网络。太空轨道拦截与反卫/反导技术演进，意味着大国战略威慑边界正从大气层全面延伸至外层空间。",
+      "outlook_prediction": "预计美国太空军将在新一轮预算中加速推进低轨分散式卫星星座（降低单星被毁风险）与太空态势感知网络建设。",
+      "terms": [
+        {
+          "term": "低轨卫星",
+          "category": "空间科技",
+          "summary": "运行在近地轨道的通信与侦察卫星群，通过海量组网提升抗摧毁韧性。",
+          "analogy": "把一整颗大卫星拆成上千颗小卫星铺满低空，打掉几颗依然不断网。",
+          "impact": "太空攻防对抗正迫使各方加快低轨星座备份建设。"
+        }
+      ]
     },
     {
       "id": "c608dc767862",
@@ -695,42 +739,26 @@
       "published_cst": "12-06 05:05",
       "published_date": "2026-12-06",
       "published_ts": 1796504734,
-      "region_zh": "台湾",
-      "lat": 22.55,
-      "lon": 122.13,
+      "region_zh": "台湾 / 台欧经贸",
+      "lat": 25.03,
+      "lon": 121.56,
       "title_en": "義大利郵報專訪 林佳龍：與台灣合作製造將成未來趨勢",
       "summary_en": "（中央社記者黃雅詩羅馬5日專電）義大利郵報（ItalyPost）5日刊登外交部長林佳龍專訪，強調台義可在晶片、無人機等多項領域成為夥伴，與台灣合作製造（Made with Taiwan）將成未來趨勢。他也呼籲台歐加強國防工業合作，放寬對台軍售限制，並共同維護海底電纜安全。",
       "featured": true,
-      "title_zh": "義大利郵報專訪 林佳龍：與台灣合作製造將成未來趨勢",
-      "tldr": "（中央社記者黃雅詩羅馬5日專電）義大利郵報（ItalyPost）5日刊登外交部長林佳龍專訪，強調台義可在晶片、無人機等多項領域成為夥伴，與台灣合作製造（Made with",
-      "fact_detail": "（中央社記者黃雅詩羅馬5日專電）義大利郵報（ItalyPost）5日刊登外交部長林佳龍專訪，強調台義可在晶片、無人機等多項領域成為夥伴，與台灣合作製造（Made with Taiwan）將成未來趨勢。他也呼籲台歐加強國防工業合作，放寬對台軍售限制，並共同維護海底電纜安全。",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
-    },
-    {
-      "id": "88025493c4b2",
-      "category": "politics",
-      "source": "中央社 CNA 国际",
-      "source_tier": "台湾中央通讯社",
-      "origin_tag": "台湾",
-      "lang": "zh",
-      "url": "https://www.cna.com.tw/news/aopl/202612060005.aspx",
-      "published_cst": "12-06 04:16",
-      "published_date": "2026-12-06",
-      "published_ts": 1796501789,
-      "region_zh": "叙利亚 / 伊拉克",
-      "lat": 32.18,
-      "lon": 45.51,
-      "title_en": "胡德堡13死槍擊案兇手遭行刑隊槍決 美軍65年來首度執行死刑",
-      "summary_en": "（中央社德州胡德堡5日綜合外電報導）前美國陸軍少校哈山今天在德州胡德堡（Fort Hood）遭行刑隊槍決。他曾是美軍精神科醫師，2009年為報復美國主導的伊拉克與阿富汗戰爭，在這座軍事基地開槍殺害13人，成為美國軍事基地史上最嚴重槍擊事件。",
-      "featured": true,
-      "title_zh": "胡德堡13死槍擊案兇手遭行刑隊槍決 美軍65年來首度執行死刑",
-      "tldr": "（中央社德州胡德堡5日綜合外電報導）前美國陸軍少校哈山今天在德州胡德堡（Fort Hood）遭行刑隊槍決。他曾是美軍精神科醫師，2009年為報復美國主導的伊拉克與阿富汗戰",
-      "fact_detail": "（中央社德州胡德堡5日綜合外電報導）前美國陸軍少校哈山今天在德州胡德堡（Fort Hood）遭行刑隊槍決。他曾是美軍精神科醫師，2009年為報復美國主導的伊拉克與阿富汗戰爭，在這座軍事基地開槍殺害13人，成為美國軍事基地史上最嚴重槍擊事件。",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
+      "title_zh": "台外事部门负责人受访意媒：主张台欧在芯片、无人机与海底光缆安全深化合作",
+      "tldr": "林佳龙接受意大利媒体专访，呼吁欧洲扩大与台湾合作制造并共同维护海底光缆安全。",
+      "fact_detail": "据台湾中央社报道，意大利媒体 ItalyPost 刊登台湾外事部门负责人林佳龙专访。林佳龙称台湾与意大利可在芯片、无人机等领域互补合作，强调“与台湾合作制造”将成为趋势，并呼吁欧洲加强防务工业协作与海底光缆安全防护。",
+      "context_impact": "在欧洲推动供应链“去风险”和强化自主防务产能的背景下，台湾方面正积极借助半导体与无人机制造优势，寻求与欧洲国家建立更紧密的产业与安全联结。",
+      "outlook_prediction": "欧洲各国在“对华经贸利益”与“对台半导体合作”之间仍将谨慎权衡，实质进展预计优先落地在民用芯片、工业无人机与海缆运维等具体商业项目。",
+      "terms": [
+        {
+          "term": "海底光缆",
+          "category": "全球基建",
+          "summary": "承载全球超 95% 跨洲互联网与金融通信的海底光纤命脉。",
+          "analogy": "全球互联网藏在深海里的主神经线。",
+          "impact": "海缆安全已成为欧洲与亚太地区高度敏感的新基础设施议题。"
+        }
+      ]
     },
     {
       "id": "ba4b2d531756",
@@ -748,7 +776,7 @@
       "lon": 116.4,
       "title_en": "調查：越來越多非洲年輕人欲赴中國留學就業",
       "summary_en": "作為加強與非洲關係的一環，北京投入大量資源，推動教育交流和職業培訓，並為非洲學生提供獎學金。然而，中國處理對非洲關係的方式也受到批評。",
-      "featured": false,
+      "featured": true,
       "title_zh": "调查显示越来越多非洲年轻人希望赴中国留学与就业，中非人才交流升温",
       "tldr": "BBC 中文关注中非教育与职业培训合作升温，同时呈现各方对合作模式的多元讨论。",
       "fact_detail": "据 BBC 中文报道，最新调查显示越来越多非洲青年将中国视为留学深造与就业发展的热门目的地。北京近年持续加大对非奖学金、高校交流和职业技能培训投入，但国际舆论围绕中非经贸与人才合作的影响仍存在不同声音。",
@@ -830,41 +858,25 @@
       "published_cst": "12-06 05:46",
       "published_date": "2026-12-06",
       "published_ts": 1796507195,
-      "region_zh": "美国",
-      "lat": 38.02,
-      "lon": -77.54,
-      "title_en": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
-      "summary_en": "The US ambassador to the UN takes on a new role as the public face of the Trump administration.",
-      "featured": false,
-      "title_zh": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
-      "tldr": "The US ambassador to the UN takes on a new role as the public face of the Trump admin",
-      "fact_detail": "The US ambassador to the UN takes on a new role as the public face of the Trump administration.",
-      "context_impact": "",
-      "outlook_prediction": "",
-      "terms": []
-    },
-    {
-      "id": "d3eeb5217395",
-      "category": "politics",
-      "source": "中新网要闻",
-      "source_tier": "中国新闻网",
-      "origin_tag": "国内",
-      "lang": "zh",
-      "url": "https://www.chinanews.com.cn/gj/2026/12-05/10743544.shtml",
-      "published_cst": "12-05 23:17",
-      "published_date": "2026-12-05",
-      "published_ts": 1796483875,
       "region_zh": "美国 / 白宫人事",
       "lat": 38.9,
       "lon": -77.04,
-      "title_en": "特朗普宣布迈克尔·华尔兹出任白宫新闻秘书",
-      "summary_en": "中新社华盛顿12月5日电 美国总统特朗普4日晚宣布，任命迈克尔·华尔兹(Michael Waltz)为白宫新闻秘书。华尔兹目前担任美国常驻联合国代表，他将于明年1月1日履新。",
+      "title_en": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
+      "summary_en": "The US ambassador to the UN takes on a new role as the public face of the Trump administration.",
       "featured": false,
-      "title_zh": "特朗普宣布任命迈克尔·华尔兹出任白宫新闻秘书，明年元旦履新",
-      "tldr": "现任美国常驻联合国代表华尔兹将转任白宫首席发言人，强化白宫对外强硬沟通风格。",
-      "fact_detail": "据中新网华盛顿电，美国总统特朗普宣布任命现任美国常驻联合国代表迈克尔·华尔兹（Michael Waltz）出任白宫新闻秘书，并将于明年 1 月 1 日正式履新。",
-      "context_impact": "华尔兹拥有深厚国安与外交背景，由驻联合国代表直接转任白宫新闻秘书，显示白宫希望将核心外交与国安叙事更紧密地整合进日常新闻发布体系。",
-      "outlook_prediction": "接下来可关注美国常驻联合国代表的继任人选，以及明年 1 月后白宫新闻简报会在涉外热点上的措辞变化。"
+      "title_zh": "背景起底：即将出任白宫新闻秘书的迈克尔·华尔兹是谁？",
+      "tldr": "半岛电视台梳理特朗普新任白宫发言人华尔兹履历：从驻联合国代表到白宫前台核心声音。",
+      "fact_detail": "据半岛电视台人物背景报道，现任美国常驻联合国代表迈克尔·华尔兹（Michael Waltz）获特朗普任命，将转任白宫新闻秘书，正式成为美国行政当局面向全球媒体的核心公开代言人。",
+      "context_impact": "相较传统新闻传播出身的白宫发言人，华尔兹具备浓厚军政、国安与多边外交履历，预示白宫未来对外吹风会将带有更直接的地缘安全与强硬谈判色彩。",
+      "outlook_prediction": "明年 1 月履新后，华尔兹在涉华、中东及关税政策记者会上的首次亮相措辞，将是外媒与金融市场捕捉白宫新一年政策优先级的窗口。",
+      "terms": [],
+      "also_reported": [
+        {
+          "source": "中新网要闻",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-05/10743544.shtml",
+          "origin_tag": "国内"
+        }
+      ]
     },
     {
       "id": "b7e216af11ed",
@@ -946,7 +958,7 @@
       "lon": -77.12,
       "title_en": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
       "summary_en": "Nvidia's Jensen Huang has been a champion of open-source AI. His scandal has the community concerned about the technology's future.",
-      "featured": false,
+      "featured": true,
       "title_zh": "英伟达黄仁勋华盛顿遇挫，开源AI开发者担忧未来",
       "tldr": "英伟达CEO黄仁勋在华盛顿遭遇争议，开源AI开发者担忧技术未来。",
       "fact_detail": "Nvidia的CEO黄仁勋因涉嫌不当行为在华盛顿受到调查，这一事件导致开源AI社区对技术未来的担忧。",
@@ -1191,7 +1203,7 @@
       "lon": 121.53,
       "title_en": "見好就收還是豪賭追擊？Roguelike 自走棋新作《全軍出雞》電玩瘋實機試玩影片公開",
       "summary_en": "Devolver Digital 此次在 G-Eight 2026 遊戲展會場開放 Roguelike 自走棋新作《全軍出雞》試玩，巴哈姆特電玩瘋釋出現場實機試玩影片，展示如何從零開始招募動物，一路擴編大軍面對敵人來襲。 在《全軍出雞》中，玩家要集結各種動物、植物，....",
-      "featured": false,
+      "featured": true,
       "title_zh": "台湾 G-Eight 2026 游戏展现场直击：Roguelike 自走棋新作《全军出鸡》实机公开",
       "tldr": "巴哈姆特电玩疯释出台北 G-Eight 独立游戏展试玩实机，展现高人气肉鸽自走棋玩法。",
       "fact_detail": "据台湾巴哈姆特 GNN 报道，知名独立发行商 Devolver Digital 在台北 G-Eight 2026 游戏展现场开放 Roguelike 自走棋新作《全军出鸡》试玩，巴哈姆特电玩疯同步公开实机试玩影片，呈现玩家从零招募动物与植物军团、在见好就收与豪赌追击间抉择的爽快循环。",

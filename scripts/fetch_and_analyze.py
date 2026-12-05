@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -474,12 +475,22 @@ def call_llm_json(prompt, cfg):
         body = {
             "model": cfg["model"],
             "temperature": 0.25,
+            "max_tokens": 4096,
+            "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": "你是一位严谨、克制、文风自然的新闻总编，像顶级财经/国际报刊一样写作，绝不使用浮夸营销体或模板化AI腔。仅输出合法JSON。"},
+                {"role": "system", "content": "你是一位严谨、克制、文风自然的新闻总编，像顶级财经/国际报刊一样写作，绝不使用浮夸营销体或模板化AI腔。必须输出严格合法的 JSON 对象，字符串内部不要出现未转义的英文双引号。"},
                 {"role": "user", "content": prompt},
             ],
         }
-        res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=75)
+        try:
+            res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=75)
+        except urllib.error.HTTPError as he:
+            # Fallback if a custom provider does not accept response_format
+            if he.code == 400:
+                body.pop("response_format", None)
+                res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=75)
+            else:
+                raise
         text = res["choices"][0]["message"]["content"]
 
     cleaned = text.strip()
@@ -489,40 +500,20 @@ def call_llm_json(prompt, cfg):
     return json.loads(match.group(1) if match else cleaned)
 
 
-def enrich_articles_with_ai(articles, cfg, existing_cache=None):
-    if not cfg or not articles:
-        return None
-
-    existing_cache = existing_cache or {}
-    to_translate = []
-    reused_count = 0
-    for a in articles:
-        prev = existing_cache.get(a["id"])
-        if prev and prev.get("fact_detail") and prev.get("context_impact") and prev.get("tldr"):
-            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "context_impact", "outlook_prediction", "terms"):
-                if prev.get(k):
-                    a[k] = prev[k]
-            reused_count += 1
-        else:
-            to_translate.append(a)
-    print(f"[INFO] Incremental AI cache: reused={reused_count}, new_to_translate={len(to_translate)}")
-
-    enriched_map = {}
-    for i in range(0, len(to_translate), 8):
-        chunk = to_translate[i : i + 8]
-        slim_input = [
-            {
-                "id": a["id"],
-                "category": a["category"],
-                "source": a["source"],
-                "origin": a.get("origin_tag", "国际"),
-                "region_hint": a["region_zh"],
-                "title": a["title_en"],
-                "summary": a["summary_en"],
-            }
-            for a in chunk
-        ]
-        prompt = f"""你是面向简体中文读者的资深新闻编辑，请将以下海内外及两岸新闻统一整理为自然、准确、克制的简体中文报道（繁体源统一转简体并顺畅表达）。
+def _build_article_prompt(chunk):
+    slim_input = [
+        {
+            "id": a["id"],
+            "category": a["category"],
+            "source": a["source"],
+            "origin": a.get("origin_tag", "国际"),
+            "region_hint": a["region_zh"],
+            "title": a["title_en"],
+            "summary": a["summary_en"],
+        }
+        for a in chunk
+    ]
+    return f"""你是面向简体中文读者的资深新闻编辑，请将以下海内外及两岸新闻统一整理为自然、准确、克制的简体中文报道（繁体源统一转简体并顺畅表达）。
 
 【写作规范】
 1. 拒绝浮夸 AI 腔和感叹号，文风干练自然，像优质报刊速览。
@@ -531,6 +522,7 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
 4. outlook_prediction 基于事实客观分析未来 1~4 周值得留意的走向与观察点。
 5. terms 提取 1~3 个读者可能陌生的专业词（含军事/政治/金融/科技/游戏术语），用生活化比喻讲透。
 6. title_zh 不要以媒体名或栏目名开头（如“快讯：”“XX观察：”“XX专访：”），来源会单独显示；控制在 30 字以内。
+7. 所有中文引语请使用中文引号「」或“”，避免在 JSON 字符串中出现未转义英文双引号。
 
 输入新闻：
 {json.dumps(slim_input, ensure_ascii=False)}
@@ -558,13 +550,48 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
     }}
   ]
 }}"""
+
+
+def enrich_articles_with_ai(articles, cfg, existing_cache=None):
+    if not cfg or not articles:
+        return None
+
+    existing_cache = existing_cache or {}
+    to_translate = []
+    reused_count = 0
+    for a in articles:
+        prev = existing_cache.get(a["id"])
+        if prev and prev.get("fact_detail") and prev.get("context_impact") and prev.get("tldr"):
+            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "context_impact", "outlook_prediction", "terms"):
+                if prev.get(k):
+                    a[k] = prev[k]
+            reused_count += 1
+        else:
+            to_translate.append(a)
+    print(f"[INFO] Incremental AI cache: reused={reused_count}, new_to_translate={len(to_translate)}")
+
+    enriched_map = {}
+    # Small 4-item chunks + single-item retry fallback ensures free models (glm-4-flash/Qwen/Groq) never drop items
+    for i in range(0, len(to_translate), 4):
+        chunk = to_translate[i : i + 4]
         try:
-            out = call_llm_json(prompt, cfg)
+            out = call_llm_json(_build_article_prompt(chunk), cfg)
             for item in out.get("items", []):
                 if item.get("id"):
                     enriched_map[item["id"]] = item
         except Exception as e:
-            print(f"[WARN] AI batch {i} failed: {e}", file=sys.stderr)
+            print(f"[WARN] AI batch {i} failed ({e}); retrying item-by-item...", file=sys.stderr)
+            for single in chunk:
+                time.sleep(1.0)
+                try:
+                    out = call_llm_json(_build_article_prompt([single]), cfg)
+                    for item in out.get("items", []):
+                        if item.get("id"):
+                            enriched_map[item["id"]] = item
+                except Exception as e2:
+                    print(f"[WARN] AI single item {single['id']} failed: {e2}", file=sys.stderr)
+        if i + 4 < len(to_translate):
+            time.sleep(1.0)
 
     for a in to_translate:
         en = enriched_map.get(a["id"])
