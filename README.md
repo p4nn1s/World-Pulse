@@ -6,7 +6,7 @@
 
 ## 核心特性
 
-- **40 家国内外、台湾与海外权威信源（同题自动聚合去重）**
+- **40 家两岸与海外权威信源（同题自动聚合去重）**
   - **军事**：Defense News、Breaking Defense、USNI News、The War Zone、Defense One、Military Times
   - **政治**：中新网、中央社 CNA（政治/国际）、BBC 中文、德国之声中文、BBC World、The Guardian、Al Jazeera、France 24
   - **金融**：中新网财经、FT 中文网、中央社 CNA 财经、CNBC、BBC Business、Financial Times + 标普 500 / 纳指 / 黄金 / 原油 / 美元 / 比特币 / 汇率快照
