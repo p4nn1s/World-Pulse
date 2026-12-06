@@ -164,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=17', { updateViaCache: 'none' })
+      .register('./sw.js?v=18', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
@@ -881,12 +881,12 @@
       : '';
 
     function splitLongProseParagraph(text) {
-      if (text.length <= 240) return [text];
+      if (text.length <= 175) return [text];
       const out = [];
       let rem = text;
-      while (rem.length > 240) {
+      while (rem.length > 175) {
         let cut = -1;
-        for (let i = 140; i <= Math.min(220, rem.length - 40); i++) {
+        for (let i = 95; i <= Math.min(168, rem.length - 36); i++) {
           if ('。！？'.includes(rem[i])) {
             cut = i + 1;
             break;
@@ -917,6 +917,11 @@
       return false;
     }
 
+    function isSpeechQuoteParagraph(line) {
+      if (line.length < 42 || line.length > 260) return false;
+      return /^[“「『"]/.test(line) && (/[”」』"]/.test(line.slice(10)) || /(?:说|表示|坦言|笑称|指出|解释|回忆|透露)/.test(line));
+    }
+
     function renderEditorialBody(rawText, article) {
       const cleanedLines = rawText
         .replace(/<!--[\s\S]*?-->/g, '')
@@ -932,11 +937,19 @@
           return true;
         });
 
+      const hasExplicitHeadings = cleanedLines.some(
+        (ln, i) => /^#{2,4}\s+/.test(ln) || (/^\*\*[^*]{2,40}\*\*$/.test(ln) && !/[。！？.!?]$/.test(ln.slice(2, -2))) || isImplicitSubheading(ln, i, cleanedLines)
+      );
+      const totalChars = cleanedLines.reduce((acc, s) => acc + s.length, 0);
+      const enableRhythmBreaks = !hasExplicitHeadings && totalChars >= 850 && cleanedLines.length >= 8;
+
       const formatInlineBold = (htmlStr) => htmlStr.replace(/\*\*([^*\n]{1,40})\*\*/g, '<strong>$1</strong>');
 
       const blocks = [];
       let listBuf = [];
       let bodyParaCount = 0;
+      let parasSinceBreak = 0;
+      let charsSinceBreak = 0;
 
       const flushList = () => {
         if (!listBuf.length) return;
@@ -955,6 +968,8 @@
           flushList();
           const hTxt = ln.replace(/^#{2,4}\s+/, '').replace(/^\*\*|\*\*$/g, '').trim();
           blocks.push(`<h3 class="reader-h3">${escapeHtml(hTxt)}</h3>`);
+          parasSinceBreak = 0;
+          charsSinceBreak = 0;
           continue;
         }
         // Implicit Chinese section heading (■ xxx / 一、xxx / 【xxx】 / short divider title)
@@ -962,6 +977,8 @@
           flushList();
           const hTxt = ln.replace(/^[■▪◆▎●]+\s*/, '').trim();
           blocks.push(`<h3 class="reader-h3">${escapeHtml(hTxt)}</h3>`);
+          parasSinceBreak = 0;
+          charsSinceBreak = 0;
           continue;
         }
         // Blockquote
@@ -969,6 +986,8 @@
           flushList();
           const qTxt = ln.replace(/^>\s+/, '').trim();
           blocks.push(`<blockquote class="reader-quote">${formatInlineBold(explainer.highlightText(qTxt, article.id, 1))}</blockquote>`);
+          parasSinceBreak++;
+          charsSinceBreak += qTxt.length;
           continue;
         }
         // List item
@@ -977,6 +996,24 @@
           continue;
         }
         flushList();
+
+        // Direct interviewee quote block — breaks up monotonous walls of text in interviews/features
+        if (isSpeechQuoteParagraph(ln)) {
+          const innerQ = formatInlineBold(explainer.highlightText(ln, article.id, 1));
+          blocks.push(`<blockquote class="reader-quote reader-quote-speech">${innerQ}</blockquote>`);
+          parasSinceBreak++;
+          charsSinceBreak += ln.length;
+          bodyParaCount++;
+          continue;
+        }
+
+        // Insert subtle magazine rhythm divider every ~4-5 paragraphs in headingless long articles
+        if (enableRhythmBreaks && parasSinceBreak >= 4 && charsSinceBreak >= 440 && i < cleanedLines.length - 2) {
+          blocks.push(`<div class="reader-section-break" aria-hidden="true">···</div>`);
+          parasSinceBreak = 0;
+          charsSinceBreak = 0;
+        }
+
         const subParas = splitLongProseParagraph(ln);
         for (const sp of subParas) {
           const isLead = bodyParaCount === 0 && cleanedLines.length >= 4 && sp.length >= 24 && sp.length <= 130;
@@ -984,6 +1021,8 @@
           const inner = formatInlineBold(maxHi > 0 ? explainer.highlightText(sp, article.id, maxHi) : escapeHtml(sp));
           blocks.push(`<p class="reader-prose-p ${isLead ? 'reader-lead' : ''}">${inner}</p>`);
           bodyParaCount++;
+          parasSinceBreak++;
+          charsSinceBreak += sp.length;
         }
       }
       flushList();
@@ -993,7 +1032,20 @@
     const rawFullBody = (a.full_text_zh || a.fact_detail || a.summary_en || '').trim();
     const isFullArticle = Boolean(a.full_text_zh && a.full_text_zh.trim().length >= 220);
     const bodyCharCount = rawFullBody.replace(/\s+/g, '').length;
+    const estReadMin = Math.max(1, Math.round(bodyCharCount / 460));
     const bodyHtml = renderEditorialBody(rawFullBody, a);
+
+    const briefBoxHtml = isFullArticle && bodyCharCount >= 650 && a.tldr
+      ? `
+        <div class="reader-brief-box">
+          <div class="reader-brief-meta">
+            <span>本篇核心速览</span>
+            <span>约 ${bodyCharCount.toLocaleString()} 字 · 预计阅读 ${estReadMin} 分钟</span>
+          </div>
+          <p class="reader-brief-text">${escapeHtml(a.tldr)}</p>
+        </div>
+      `
+      : '';
 
     const bodySecTitle = a.is_unverified
       ? (isFullArticle ? `风声全文（未经证实 · 约 ${bodyCharCount} 字）` : '风声内容（未经证实）')
@@ -1019,6 +1071,7 @@
       <h2 class="reader-article-title" id="reader-title">${escapeHtml(a.title_zh || a.title_en)}</h2>
       <div class="reader-article-sub">${escapeHtml(a.source)}（${escapeHtml(a.source_tier || (a.is_unverified ? '前哨信源' : '权威信源'))}） · ${escapeHtml(formatRelativeTime(a))}（${escapeHtml(a.published_cst || '')}）</div>
       ${unverifiedBannerHtml}
+      ${briefBoxHtml}
 
       <div class="reader-section">
         <div class="reader-sec-label">${bodySecTitle}</div>
@@ -1034,6 +1087,8 @@
       ${a.title_en && a.title_en !== a.title_zh ? `<div class="reader-orig-en">原稿标题：${escapeHtml(a.title_en)}</div>` : ''}
     `;
     body.scrollTop = 0;
+    const progFill = document.getElementById('reader-progress-fill');
+    if (progFill) progFill.style.width = '0%';
 
     srcBtn.href = a.url || '#';
     prevBtn.disabled = idx <= 0;
@@ -1108,6 +1163,19 @@
     document.getElementById('btn-reader-next').addEventListener('click', () => {
       if (state.readerIndex < state.filteredArticles.length - 1) openReaderByIndex(state.readerIndex + 1);
     });
+
+    const readerScrollEl = document.getElementById('reader-body');
+    const progFillEl = document.getElementById('reader-progress-fill');
+    readerScrollEl?.addEventListener(
+      'scroll',
+      () => {
+        if (!progFillEl) return;
+        const max = Math.max(1, readerScrollEl.scrollHeight - readerScrollEl.clientHeight);
+        const pct = Math.min(100, Math.max(0, (readerScrollEl.scrollTop / max) * 100));
+        progFillEl.style.width = `${pct.toFixed(1)}%`;
+      },
+      { passive: true }
+    );
   }
 
   // ------------------------------------------------------------------------

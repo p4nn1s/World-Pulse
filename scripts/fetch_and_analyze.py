@@ -522,7 +522,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
         aid = hashlib.md5(f"{source_name}:{title}".encode("utf-8")).hexdigest()[:12]
         region_zh, lat, lon = infer_geo(f"{title} {desc}", category, origin_tag)
         pub_dt = parse_pub_datetime(pub)
-        rss_full = html_to_paragraphs(full_html)
+        rss_full = html_to_paragraphs(full_html, title_hint=title)
         items.append(
             {
                 "id": aid,
@@ -540,7 +540,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
                 "lon": lon,
                 "title_en": title,
                 "summary_en": desc[:520],
-                "full_text_raw": rss_full if len(rss_full) >= len(desc) else desc,
+                "full_text_raw": rss_full if len(rss_full) >= 180 else desc,
                 "is_unverified": False,
                 "signal_type": "official",
                 "signal_label": "",
@@ -1145,15 +1145,15 @@ def _fetch_one_fulltext(article):
     """Fetch complete article text from its source URL when RSS only provided a short blurb."""
     url = article.get("url") or ""
     existing = (article.get("full_text_raw") or article.get("summary_en") or "").strip()
-    # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS) or articles already carrying full text
+    # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS) or articles already carrying structured multi-paragraph text
     if not url or any(h in url for h in ("t.me/", "bsky.app/", "polymarket.com/", "ioda.inetintel", "earthquake.usgs.gov")):
         return existing
-    if len(existing) >= 650:
+    if len(existing) >= 650 and "\n\n" in existing:
         return existing
     try:
         raw_bytes = http_get(url, timeout=9, accept="text/html,application/xhtml+xml,*/*")[:450000]
         extracted = extract_full_article_from_html(raw_bytes, title_hint=article.get("title_en") or article.get("title_zh") or "")
-        if len(extracted) > len(existing) + 80:
+        if extracted and (("\n\n" in extracted and "\n\n" not in existing and len(extracted) >= 220) or len(extracted) > len(existing) + 80):
             return extracted
     except Exception:
         pass
@@ -1498,8 +1498,10 @@ def translate_full_article_to_zh(article, cfg):
     sys_prompt = (
         "你是资深专业新闻翻译编辑。请将输入的完整新闻正文逐段忠实处理为自然流畅的简体中文。"
         "【铁律】严禁缩写、严禁概括、严禁省略任何段落、细节、数据、人名或引语！"
-        "保留原文自然分段（段落间空一行），并原样保留输入中的 Markdown 结构标记（如 `## ` 小标题、`> ` 引用块、`- ` 列表项），"
-        "直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
+        "【清晰排版要求】① 保留原文自然分段（段落间空一行），原样保留已有 `## ` 小标题、`> ` 引用块和 `- ` 列表项；"
+        "② 若输入正文超过 600 字且本身没有小标题，请在不删减任何内容的前提下，每隔 3~5 段按话题转折插入一个简洁小标题（格式：`## 8~16字小标题`），让长文易于扫读呼吸；"
+        "③ 受访者的独立完整发言或核心引语段落可用 `> ` 引用块排版；"
+        "④ 直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
     )
     chunks = _split_paragraphs_for_translation(raw, max_chars=3600)[:3]
     translated_parts = []
