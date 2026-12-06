@@ -63,6 +63,7 @@
       source: a.source,
       source_tier: a.source_tier || '',
       origin_tag: a.origin_tag || '国际',
+      lang: a.lang || '',
       url: a.url,
       published_cst: a.published_cst || '',
       published_date: a.published_date || '',
@@ -163,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=13', { updateViaCache: 'none' })
+      .register('./sw.js?v=14', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
@@ -878,18 +879,111 @@
       `
       : '';
 
+    function splitLongProseParagraph(text) {
+      if (text.length <= 240) return [text];
+      const out = [];
+      let rem = text;
+      while (rem.length > 240) {
+        let cut = -1;
+        for (let i = 140; i <= Math.min(220, rem.length - 40); i++) {
+          if ('。！？'.includes(rem[i])) {
+            cut = i + 1;
+            break;
+          }
+        }
+        if (cut === -1) break;
+        out.push(rem.slice(0, cut).trim());
+        rem = rem.slice(cut).trim();
+      }
+      if (rem) out.push(rem);
+      return out;
+    }
+
+    function isImplicitSubheading(line, idx, allLines) {
+      if (line.length < 4 || line.length > 52) return false;
+      if (/^[■▪◆▎●]\s*\S/.test(line)) return true;
+      if (/^【[^】]{2,28}】$/.test(line)) return true;
+      if (/^(?:[一二三四五六七八九十]+[、.．]|\d{1,2}[、.]\s*[^0-9]|第[一二三四五六七八九十\d]+[部分章节条])/.test(line) && !/[。！？.!?]$/.test(line)) {
+        return true;
+      }
+      // Short standalone section title between body paragraphs (no trailing sentence punctuation)
+      if (idx > 0 && idx < allLines.length - 1 && line.length >= 6 && line.length <= 28) {
+        const nextLen = (allLines[idx + 1] || '').length;
+        if (nextLen >= 40 && !/[。！？.!?：；,;，]$/.test(line) && (line.match(/[，,、]/g) || []).length <= 1) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function renderEditorialBody(rawText, article) {
+      const cleanedLines = rawText
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/-->/g, '')
+        .split(/\n+/)
+        .map((p) => p.replace(/^(?:关闭窗口|關閉視窗)\s*/, '').trim())
+        .filter((p) => p && !(/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/.test(p) && p.length <= 28));
+
+      const blocks = [];
+      let listBuf = [];
+      let bodyParaCount = 0;
+
+      const flushList = () => {
+        if (!listBuf.length) return;
+        blocks.push(
+          `<ul class="reader-list">${listBuf
+            .map((li) => `<li>${explainer.highlightText(li, article.id, 1)}</li>`)
+            .join('')}</ul>`
+        );
+        listBuf = [];
+      };
+
+      for (let i = 0; i < cleanedLines.length; i++) {
+        const ln = cleanedLines[i];
+        // Explicit Markdown heading
+        if (/^#{2,4}\s+/.test(ln)) {
+          flushList();
+          const hTxt = ln.replace(/^#{2,4}\s+/, '').trim();
+          blocks.push(`<h3 class="reader-h3">${escapeHtml(hTxt)}</h3>`);
+          continue;
+        }
+        // Implicit Chinese section heading (■ xxx / 一、xxx / 【xxx】 / short divider title)
+        if (isImplicitSubheading(ln, i, cleanedLines)) {
+          flushList();
+          const hTxt = ln.replace(/^[■▪◆▎●]+\s*/, '').trim();
+          blocks.push(`<h3 class="reader-h3">${escapeHtml(hTxt)}</h3>`);
+          continue;
+        }
+        // Blockquote
+        if (/^>\s+/.test(ln)) {
+          flushList();
+          const qTxt = ln.replace(/^>\s+/, '').trim();
+          blocks.push(`<blockquote class="reader-quote">${explainer.highlightText(qTxt, article.id, 1)}</blockquote>`);
+          continue;
+        }
+        // List item
+        if (/^[-*•]\s+/.test(ln)) {
+          listBuf.push(ln.replace(/^[-*•]\s+/, '').trim());
+          continue;
+        }
+        flushList();
+        const subParas = splitLongProseParagraph(ln);
+        for (const sp of subParas) {
+          const isLead = bodyParaCount === 0 && cleanedLines.length >= 4 && sp.length >= 24 && sp.length <= 130;
+          const maxHi = bodyParaCount < 4 ? 2 : bodyParaCount < 8 ? 1 : 0;
+          const inner = maxHi > 0 ? explainer.highlightText(sp, article.id, maxHi) : escapeHtml(sp);
+          blocks.push(`<p class="reader-prose-p ${isLead ? 'reader-lead' : ''}">${inner}</p>`);
+          bodyParaCount++;
+        }
+      }
+      flushList();
+      return blocks.join('');
+    }
+
     const rawFullBody = (a.full_text_zh || a.fact_detail || a.summary_en || '').trim();
     const isFullArticle = Boolean(a.full_text_zh && a.full_text_zh.trim().length >= 220);
     const bodyCharCount = rawFullBody.replace(/\s+/g, '').length;
-    const paras = rawFullBody.split(/\n+/).map((p) => p.trim()).filter(Boolean);
-    const bodyHtml = paras
-      .map((p, pIdx) => {
-        // Keep highlighting tasteful across long multi-paragraph articles (max 2 highlights per early paragraph)
-        const maxHi = pIdx < 4 ? 2 : pIdx < 8 ? 1 : 0;
-        const inner = maxHi > 0 ? explainer.highlightText(p, a.id, maxHi) : escapeHtml(p);
-        return `<p class="reader-prose-p">${inner}</p>`;
-      })
-      .join('');
+    const bodyHtml = renderEditorialBody(rawFullBody, a);
 
     const bodySecTitle = a.is_unverified
       ? (isFullArticle ? `风声全文（未经证实 · 约 ${bodyCharCount} 字）` : '风声内容（未经证实）')
@@ -897,11 +991,18 @@
       ? (a.origin_tag === '国内'
           ? `完整原文 · 约 ${bodyCharCount} 字`
           : `完整中文译文 · 约 ${bodyCharCount} 字`)
-      : '报道正文';
+      : '精炼摘要（未含全文）';
 
-    const shortSourceNote = !isFullArticle && !a.is_unverified
-      ? `<div class="reader-short-note">注：该媒体当前仅开放导语或设访问限制，可点击右下角「阅读原文」查看站点原页。</div>`
-      : '';
+    let shortSourceNote = '';
+    if (!isFullArticle && !a.is_unverified) {
+      const isPodcast = /\/radios\/|podcast|audio/i.test(a.url || '');
+      const reason = isPodcast
+        ? '该条目为音频/播客节目，原页仅提供节目简介，可点击下方「权威原文」收听完整节目。'
+        : a.lang === 'en'
+        ? '当前展示为精炼中文摘要；下一次云端 GitHub Actions 自动刷新（或手动运行）将为该外媒长文补齐完整中文译文，也可点击下方「权威原文」直达。'
+        : '该媒体原页受反爬或付费墙限制未能抓全完整正文，可点击下方「权威原文」直达查看。';
+      shortSourceNote = `<div class="reader-short-note">提示：${reason}</div>`;
+    }
 
     body.dataset.articleId = a.id;
     body.innerHTML = `

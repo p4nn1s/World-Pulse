@@ -196,36 +196,122 @@ _BOILERPLATE_PHRASES = (
     "privacy policy", "terms of service", "enable cookies", "ad blocker",
     "隐私政策", "免责声明", "版权所有", "未经授权禁止转载", "责任编辑", "本网站所刊载信息",
     "扫描二维码", "点击下载", "关注微信公众号", "相关新闻", "延伸阅读", "更多新闻",
+    "旺普網路資訊", "本網站已依台灣網站內容分級",
+)
+
+# Stop extraction when hitting article tail chrome (comments, next-article promo, author contact footer)
+_TAIL_STOP_PATTERNS = (
+    r"^请登录后发表评论",
+    r"^没有账号请注册",
+    r"^根据相关规定，无法对未认证",
+    r"^下一篇\s*20\d\d",
+    r"^上一篇\s*20\d\d",
+    r"^(?:延伸阅读|相关推荐|相关阅读|推荐阅读|推荐文章|猜你喜欢|热门评论|网友评论)",
+    r"^累计已发布\s*\d+",
+    r"^[\w.\-]+@[\w.\-]+\.\w{2,}$",
+    r"^©\s*20\d\d",
 )
 
 
-def html_to_paragraphs(raw_html):
-    """Convert HTML fragment to clean multi-paragraph plain text without abridging."""
+def _clean_paragraph_text(raw):
+    t = html.unescape(re.sub(r"<!--[\s\S]*?-->", " ", raw or ""))
+    t = re.sub(r"<[^>]+>", "", t)
+    t = t.replace("-->", "").replace("<!--", "")
+    t = re.sub(r"^(?:关闭窗口|關閉視窗)\s*", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def _normalize_block_line(tag_name, inner_html, plain_text):
+    """Preserve headings, quotes, and list bullets as clean Markdown structure markers."""
+    t = plain_text
+    if tag_name in ("h2", "h3", "h4"):
+        t = re.sub(r"^[■▪◆▎●•]+\s*", "", t).strip()
+        return f"## {t}" if 3 <= len(t) <= 64 else t
+    if tag_name == "blockquote":
+        return f"> {t}"
+    if tag_name == "li":
+        return f"- {t}"
+    # Detect Chinese editorial section headings like "■ 11月游戏版号下发..."
+    if re.match(r"^[■▪◆▎●]\s*\S", t) and len(t) <= 60:
+        return f"## {re.sub(r'^[■▪◆▎●]+\s*', '', t).strip()}"
+    # Detect bold-only short paragraphs used as subheadings (<p><strong>Subheading</strong></p>)
+    if tag_name == "p" and 4 <= len(t) <= 44 and not re.search(r"[。！？.!?]$", t):
+        inner_stripped = re.sub(r"\s+", "", inner_html or "")
+        if re.match(r"^<(?:strong|b)[^>]*>.*</(?:strong|b)>$", inner_stripped, re.I):
+            return f"## {t}"
+    return t
+
+
+def html_to_paragraphs(raw_html, title_hint=""):
+    """Convert HTML fragment to clean structured Markdown paragraphs without abridging."""
     if not raw_html:
         return ""
-    cleaned = re.sub(r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+    cleaned = re.sub(r"<!--[\s\S]*?-->", " ", raw_html)
+    cleaned = re.sub(
+        r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>",
+        " ",
+        cleaned,
+        flags=re.S | re.I,
+    )
+    title_norm = re.sub(r"\W+", "", (title_hint or "").lower())
     ps = []
-    for m in re.finditer(r"<(?:p|li|blockquote|h2|h3)[^>]*>(.*?)</(?:p|li|blockquote|h2|h3)>", cleaned, re.S | re.I):
-        t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
-        t = re.sub(r"\s+", " ", t).strip()
-        if len(t) < 16:
+
+    for m in re.finditer(r"<(h2|h3|h4|blockquote|li|p)(?:\s[^>]*)?>(.*?)</\1>", cleaned, re.S | re.I):
+        tag_name = m.group(1).lower()
+        inner = m.group(2)
+        t = _clean_paragraph_text(inner)
+        if not t:
+            continue
+        # Stop at comments / next-article promo tail
+        if len(ps) >= 2 and any(re.search(pat, t, re.I) for pat in _TAIL_STOP_PATTERNS):
+            break
+        # Drop standalone timestamp lines or pure UI labels
+        if re.match(r"^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}", t) and len(t) <= 28:
+            continue
+        min_len = 4 if tag_name in ("h2", "h3", "h4") or re.match(r"^[■▪◆▎●]\s*", t) else 15
+        if len(t) < min_len:
             continue
         low = t.lower()
         if any(bad in low for bad in _BOILERPLATE_PHRASES):
             continue
-        if ps and ps[-1] == t:
+        # Skip duplicate leading headline copy
+        if len(ps) < 2 and title_norm and len(title_norm) >= 8:
+            t_norm = re.sub(r"\W+", "", t.lower())
+            if t_norm == title_norm:
+                continue
+        formatted = _normalize_block_line(tag_name, inner, t)
+        if ps and ps[-1] == formatted:
             continue
-        ps.append(t)
-    if not ps:
-        plain = html.unescape(re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.I))
-        plain = re.sub(r"<[^>]+>", " ", plain)
-        lines = [re.sub(r"\s+", " ", ln).strip() for ln in plain.splitlines()]
-        ps = [ln for ln in lines if len(ln) >= 16 and not any(b in ln.lower() for b in _BOILERPLATE_PHRASES)]
+        ps.append(formatted)
+
+    # Fallback for <div class="GN-lbox3B"> / <br>-separated articles (e.g. Bahamut GNN)
+    if sum(len(x) for x in ps) < 180:
+        plain = re.sub(r"<(?:br|/div|/p|/h[1-6])\s*/?>", "\n", cleaned, flags=re.I)
+        plain = html.unescape(re.sub(r"<[^>]+>", "", plain)).replace("-->", "").replace("<!--", "")
+        fb_ps = []
+        for ln in plain.splitlines():
+            t = re.sub(r"\s+", " ", ln).strip()
+            if not t or len(t) < 15:
+                continue
+            if len(fb_ps) >= 2 and any(re.search(pat, t, re.I) for pat in _TAIL_STOP_PATTERNS):
+                break
+            if any(bad in t.lower() for bad in _BOILERPLATE_PHRASES):
+                continue
+            if fb_ps and fb_ps[-1] == t:
+                continue
+            fb_ps.append(t)
+        if sum(len(x) for x in fb_ps) > sum(len(x) for x in ps):
+            ps = fb_ps
+
+    # Trim trailing heading with no body following it
+    while ps and ps[-1].startswith("## "):
+        ps.pop()
     return "\n\n".join(ps)[:12000]
 
 
-def extract_full_article_from_html(raw_bytes):
-    """Extract full multi-paragraph article text from an article HTML page."""
+def extract_full_article_from_html(raw_bytes, title_hint=""):
+    """Extract clean, structured multi-paragraph article text from an article HTML page."""
     text = None
     for enc in ("utf-8", "gb18030"):
         try:
@@ -236,11 +322,21 @@ def extract_full_article_from_html(raw_bytes):
     if text is None:
         text = raw_bytes.decode("utf-8", "ignore")
 
-    body = re.sub(r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+    body = re.sub(r"<!--[\s\S]*?-->", " ", text)
+    body = re.sub(
+        r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>",
+        " ",
+        body,
+        flags=re.S | re.I,
+    )
     containers = []
+    # Dedicated Bahamut GNN body block (uses <div>/<br> instead of <p>)
+    m_gnn = re.search(r'<div[^>]+class="[^"]*GN-lbox3B[^"]*"[^>]*>(.*?)<div[^>]+class="[^"]*(?:GN-lbox3C|BH-rbox)', body, re.S | re.I)
+    if m_gnn:
+        containers.append(m_gnn.group(1))
     for pat in (
         r"<article[^>]*>(.*?)</article>",
-        r'<div[^>]+class="[^"]*(?:left_zw|article[-_ ]?body|article[-_ ]?content|entry[-_ ]?content|post[-_ ]?content|story[-_ ]?body|main[-_ ]?content|rich[-_ ]?text|caas-body|paragraph|content_desc|art_content|gnn-content)[^"]*"[^>]*>(.*?)</div>',
+        r'<div[^>]+class="[^"]*(?:left_zw|the-content|article[-_ ]?body|article[-_ ]?content|entry[-_ ]?content|post[-_ ]?content|story[-_ ]?body|main[-_ ]?content|rich[-_ ]?text|caas-body|paragraph|content_desc|art_content|news[-_ ]?content)[^"]*"[^>]*>(.*?)</div>',
         r"<main[^>]*>(.*?)</main>",
     ):
         for m in re.finditer(pat, body, re.S | re.I):
@@ -248,11 +344,11 @@ def extract_full_article_from_html(raw_bytes):
 
     best = ""
     for c in containers:
-        cand = html_to_paragraphs(c)
+        cand = html_to_paragraphs(c, title_hint=title_hint)
         if len(cand) > len(best):
             best = cand
     if len(best) < 220:
-        cand_all = html_to_paragraphs(body)
+        cand_all = html_to_paragraphs(body, title_hint=title_hint)
         if len(cand_all) > len(best):
             best = cand_all
     return best[:12000]
@@ -1020,7 +1116,7 @@ def _fetch_one_fulltext(article):
         return existing
     try:
         raw_bytes = http_get(url, timeout=9, accept="text/html,application/xhtml+xml,*/*")[:450000]
-        extracted = extract_full_article_from_html(raw_bytes)
+        extracted = extract_full_article_from_html(raw_bytes, title_hint=article.get("title_en") or article.get("title_zh") or "")
         if len(extracted) > len(existing) + 80:
             return extracted
     except Exception:
@@ -1359,7 +1455,8 @@ def translate_full_article_to_zh(article, cfg):
     sys_prompt = (
         "你是资深专业新闻翻译编辑。请将输入的完整新闻正文逐段忠实处理为自然流畅的简体中文。"
         "【铁律】严禁缩写、严禁概括、严禁省略任何段落、细节、数据、人名或引语！"
-        "保留原文自然分段（段落间空一行），直接输出完整中文正文，不要输出标题、开场白、说明文字或结尾总结。"
+        "保留原文自然分段（段落间空一行），并原样保留输入中的 Markdown 结构标记（如 `## ` 小标题、`> ` 引用块、`- ` 列表项），"
+        "直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
     )
     chunks = _split_paragraphs_for_translation(raw, max_chars=2800)
     translated_parts = []

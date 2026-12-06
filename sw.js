@@ -1,13 +1,13 @@
-const CACHE_NAME = 'world-pulse-v13';
+const CACHE_NAME = 'world-pulse-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/styles.css?v=13',
-  './assets/wave.js?v=13',
-  './assets/globe.js?v=13',
-  './assets/explainer.js?v=13',
-  './assets/app.js?v=13',
+  './assets/styles.css?v=14',
+  './assets/wave.js?v=14',
+  './assets/globe.js?v=14',
+  './assets/explainer.js?v=14',
+  './assets/app.js?v=14',
   './assets/world-land.json',
   './assets/icon.svg',
   './data/glossary.json'
