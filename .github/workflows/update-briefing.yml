@@ -9,10 +9,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-briefing
+  cancel-in-progress: false
+
 jobs:
   update-briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,5 +47,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: update global briefing $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase origin main || true
             git push
           fi

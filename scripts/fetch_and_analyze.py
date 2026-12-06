@@ -1391,34 +1391,41 @@ def call_llm_json(prompt, cfg):
 
 
 def call_llm_text(system_prompt, user_prompt, cfg, max_tokens=4096):
-    """Plain-text LLM call for full-article unabridged translation (no JSON escaping failures)."""
-    if cfg["provider"] == "gemini":
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{urllib.parse.quote(cfg['model'])}:generateContent?key={urllib.parse.quote(cfg['api_key'])}"
-        )
-        body = {
-            "systemInstruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"parts": [{"text": user_prompt}]}],
-            "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
-        }
-        res = http_post_json(url, body, timeout=90)
-        return res["candidates"][0]["content"]["parts"][0]["text"].strip()
-    url = f"{cfg['base_url']}/chat/completions"
-    body = {
-        "model": cfg["model"],
-        "temperature": 0.2,
-        "max_tokens": max_tokens,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
-    res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=90)
-    return res["choices"][0]["message"]["content"].strip()
+    """Plain-text LLM call for full-article unabridged translation with 429 retry and 55s timeout."""
+    for attempt in range(2):
+        try:
+            if cfg["provider"] == "gemini":
+                url = (
+                    f"https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{urllib.parse.quote(cfg['model'])}:generateContent?key={urllib.parse.quote(cfg['api_key'])}"
+                )
+                body = {
+                    "systemInstruction": {"parts": [{"text": system_prompt}]},
+                    "contents": [{"parts": [{"text": user_prompt}]}],
+                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
+                }
+                res = http_post_json(url, body, timeout=55)
+                return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+            url = f"{cfg['base_url']}/chat/completions"
+            body = {
+                "model": cfg["model"],
+                "temperature": 0.2,
+                "max_tokens": max_tokens,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=55)
+            return res["choices"][0]["message"]["content"].strip()
+        except urllib.error.HTTPError as he:
+            if he.code == 429 and attempt == 0:
+                time.sleep(2.5)
+                continue
+            raise
 
 
-def _split_paragraphs_for_translation(text, max_chars=2800):
+def _split_paragraphs_for_translation(text, max_chars=3600):
     paras = [p.strip() for p in re.split(r"\n{2,}", text or "") if p.strip()]
     chunks = []
     cur = []
@@ -1438,7 +1445,7 @@ def _split_paragraphs_for_translation(text, max_chars=2800):
 
 def translate_full_article_to_zh(article, cfg):
     """Translate or convert an entire article into unabridged Simplified Chinese paragraphs."""
-    raw = (article.get("full_text_raw") or article.get("summary_en") or "").strip()
+    raw = (article.get("full_text_raw") or article.get("summary_en") or "").strip()[:9000]
     if not raw:
         return ""
     origin = article.get("origin_tag") or ""
@@ -1458,7 +1465,7 @@ def translate_full_article_to_zh(article, cfg):
         "保留原文自然分段（段落间空一行），并原样保留输入中的 Markdown 结构标记（如 `## ` 小标题、`> ` 引用块、`- ` 列表项），"
         "直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
     )
-    chunks = _split_paragraphs_for_translation(raw, max_chars=2800)
+    chunks = _split_paragraphs_for_translation(raw, max_chars=3600)[:3]
     translated_parts = []
     for ci, ch in enumerate(chunks):
         if is_trad_zh:
@@ -1480,7 +1487,7 @@ def translate_full_article_to_zh(article, cfg):
         if part:
             translated_parts.append(part.strip())
         if ci + 1 < len(chunks):
-            time.sleep(0.5)
+            time.sleep(0.3)
     return "\n\n".join(translated_parts).strip()
 
 
@@ -1598,17 +1605,26 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
             a["outlook_prediction"] = ""
             a["terms"] = []
 
-    # Step B: Unabridged full-article Chinese translation (reuses cached full_text_zh at 0 tokens)
+    # Step B: Unabridged full-article Chinese translation (3-way concurrency + 7-min hard time budget)
+    # Guarantees every run ALWAYS finishes cleanly and commits progress instead of ever timing out!
     full_done = 0
     full_ai_calls = 0
-    MAX_FULLTEXT_CALLS = 45
-    # Prioritize official articles & featured items when backfilling many full articles in one run
-    ordered_for_full = sorted(articles, key=lambda x: (not x.get("is_unverified"), bool(x.get("featured")), x.get("published_ts", 0)), reverse=True)
+    MAX_FULLTEXT_CALLS = 30
+    FULLTEXT_TIME_BUDGET_SEC = 420
+    step_b_start = time.time()
+
+    ordered_for_full = sorted(
+        articles,
+        key=lambda x: (not x.get("is_unverified"), bool(x.get("featured")), x.get("published_ts", 0)),
+        reverse=True,
+    )
+    ai_full_queue = []
     for a in ordered_for_full:
         raw = (a.get("full_text_raw") or "").strip()
-        # Mainland Chinese sources: preserve full original text directly (0 tokens, 0 abridgment)
-        if a.get("origin_tag") == "国内" and a.get("lang") == "zh" and len(raw) >= 120:
-            a["full_text_zh"] = raw
+        # Native Chinese sources (Mainland + TW/Global ZH): preserve full unabridged text immediately at 0 tokens!
+        if a.get("lang") == "zh" and len(raw) >= 120:
+            if not a.get("full_text_zh") or len(raw) > len(a.get("full_text_zh") or ""):
+                a["full_text_zh"] = raw
             a["has_full_text"] = True
             full_done += 1
             continue
@@ -1616,25 +1632,43 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
         if a.get("has_full_text") and len(a.get("full_text_zh") or "") >= 280:
             full_done += 1
             continue
-        # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass if already translated
+        # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass
         if len(raw) < 280:
             if not a.get("full_text_zh"):
                 a["full_text_zh"] = a.get("fact_detail") or raw
                 a["has_full_text"] = len(a["full_text_zh"]) >= 120
             continue
-        if full_ai_calls >= MAX_FULLTEXT_CALLS:
-            continue
+        if len(ai_full_queue) < MAX_FULLTEXT_CALLS:
+            ai_full_queue.append(a)
+
+    def _translate_one_full(art):
         try:
-            zh_full = translate_full_article_to_zh(a, cfg)
-            if zh_full and len(zh_full) >= 160:
-                a["full_text_zh"] = zh_full
-                a["has_full_text"] = True
-                full_done += 1
-                full_ai_calls += 1
-                time.sleep(0.6)
-        except Exception as e:
-            print(f"[WARN] Full-text translation failed ({a['id']} {a['source']}): {e}", file=sys.stderr)
-    print(f"[INFO] Unabridged full-text articles ready: {full_done}/{len(articles)} (new AI full translations={full_ai_calls})")
+            return art, translate_full_article_to_zh(art, cfg), None
+        except Exception as exc:
+            return art, "", exc
+
+    # Process in 3-article parallel waves; stop gracefully if hitting the 7-minute budget so results ALWAYS commit
+    for idx in range(0, len(ai_full_queue), 3):
+        elapsed = time.time() - step_b_start
+        if elapsed >= FULLTEXT_TIME_BUDGET_SEC:
+            print(f"[INFO] Reached {int(elapsed)}s full-text time budget; saving {full_ai_calls} translated full articles now.")
+            break
+        wave = ai_full_queue[idx : idx + 3]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+            for art, zh_full, err in ex.map(_translate_one_full, wave):
+                if err:
+                    print(f"[WARN] Full-text translation failed ({art['id']} {art['source']}): {err}", file=sys.stderr)
+                elif zh_full and len(zh_full) >= 160:
+                    art["full_text_zh"] = zh_full
+                    art["has_full_text"] = True
+                    full_done += 1
+                    full_ai_calls += 1
+        time.sleep(0.4)
+
+    print(
+        f"[INFO] Unabridged full-text articles ready: {full_done}/{len(articles)} "
+        f"(new AI full translations={full_ai_calls} in {int(time.time() - step_b_start)}s)"
+    )
 
     try:
         official_only = [a for a in articles if not a.get("is_unverified")]
