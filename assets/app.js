@@ -164,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=18', { updateViaCache: 'none' })
+      .register('./sw.js?v=19', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
@@ -923,19 +923,30 @@
     }
 
     function renderEditorialBody(rawText, article) {
-      const cleanedLines = rawText
+      const rawLines = rawText
         .replace(/<!--[\s\S]*?-->/g, '')
         .replace(/-->/g, '')
         .split(/\n+/)
         .map((p) => p.replace(/^(?:关闭窗口|關閉視窗)\s*/, '').trim())
-        .filter((p) => {
-          if (!p) return false;
-          if (/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/.test(p) && p.length <= 28) return false;
-          if ((p.match(/\|/g) || []).length >= 5) return false;
-          if (/^>?\s*https?:\/\/\S+$/.test(p)) return false;
-          if (p.includes('【铁律】') || p.includes('严禁省略任何段落')) return false;
-          return true;
-        });
+        .filter(Boolean);
+
+      const TAIL_STOP_RE = /^(?:相关文章|相关推荐|相关阅读|推荐阅读|推荐文章|更多相关新闻|延伸阅读|热门评论|网友评论|读者评论|评论|排序方式\s*最新的在上方|related articles?|more on this story|comments?)$/i;
+      const NOISE_LINE_RE = /(?:使用原生工具分享|通过邮件分享|通过电邮分享|在新窗口中打开|复制到剪贴板|share using native|share on (?:mail|facebook|twitter|x|linkedin|whatsapp|reddit)|copied to clipboard|opens in new window|欢迎关注.{0,20}微信公众号|本文版权及著作权归原作者所有|matrix\s*是少数派的写作社区|^(?:图像来源|圖像來源|图片来源|image source)\s*[，,:：]|^(?:听友群|投稿邮箱|联系邮箱)\s*[：:]|^本文系用户投稿，不代表)/i;
+
+      const cleanedLines = [];
+      for (const p of rawLines) {
+        const bare = p.replace(/^(?:#{2,4}|[-*•>])\s*/, '').trim();
+        if (cleanedLines.length >= 1 && TAIL_STOP_RE.test(bare)) break;
+        if (/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/.test(bare) && bare.length <= 28) continue;
+        if ((bare.match(/\|/g) || []).length >= 5 || bare.startsWith('各地 ')) continue;
+        if (/^https?:\/\/\S+(?:\s+\d{4}.*)?$/.test(bare)) continue;
+        if (bare.includes('【铁律】') || bare.includes('严禁省略任何段落')) continue;
+        if (NOISE_LINE_RE.test(bare)) continue;
+        cleanedLines.push(p);
+      }
+      while (cleanedLines.length && /^#{2,4}\s+/.test(cleanedLines[cleanedLines.length - 1])) {
+        cleanedLines.pop();
+      }
 
       const hasExplicitHeadings = cleanedLines.some(
         (ln, i) => /^#{2,4}\s+/.test(ln) || (/^\*\*[^*]{2,40}\*\*$/.test(ln) && !/[。！？.!?]$/.test(ln.slice(2, -2))) || isImplicitSubheading(ln, i, cleanedLines)

@@ -195,9 +195,15 @@ _BOILERPLATE_PHRASES = (
     "cookie", "subscribe", "sign up for", "all rights reserved", "javascript",
     "newsletter", "read more:", "related:", "follow us on", "copyright ©",
     "privacy policy", "terms of service", "enable cookies", "ad blocker",
+    "share using native", "copied to clipboard", "opens in new window",
+    "share on mail", "share on facebook", "share on twitter", "share on x",
+    "share on linkedin", "share on whatsapp", "share on reddit", "click to share",
     "隐私政策", "免责声明", "版权所有", "未经授权禁止转载", "责任编辑", "本网站所刊载信息",
     "扫描二维码", "点击下载", "关注微信公众号", "相关新闻", "延伸阅读", "更多新闻",
     "旺普網路資訊", "本網站已依台灣網站內容分級",
+    "使用原生工具分享", "通过邮件分享", "在新窗口中打开", "复制到剪贴板", "复制链接",
+    "欢迎关注爱范儿官方微信公众号", "本文版权及著作权归原作者所有",
+    "matrix 是少数派的写作社区",
 )
 
 # Stop extraction when hitting article tail chrome (comments, next-article promo, author contact footer)
@@ -207,11 +213,57 @@ _TAIL_STOP_PATTERNS = (
     r"^根据相关规定，无法对未认证",
     r"^下一篇\s*20\d\d",
     r"^上一篇\s*20\d\d",
+    r"^(?:延伸阅读|相关推荐|相关阅读|相关文章|推荐阅读|推荐文章|更多相关新闻|猜你喜欢|热门评论|网友评论|读者评论|评论)$",
     r"^(?:延伸阅读|相关推荐|相关阅读|推荐阅读|推荐文章|猜你喜欢|热门评论|网友评论)",
+    r"^排序方式\s*(?:最新的在上方|最早的在上方)",
+    r"^(?:related articles?|related stories|recommended stories|more on this story|leave a comment|comments?)$",
     r"^累计已发布\s*\d+",
     r"^[\w.\-]+@[\w.\-]+\.\w{2,}$",
     r"^©\s*20\d\d",
 )
+
+# Line-level UI chrome / credit / share-widget patterns stripped anywhere in article text
+_NOISE_LINE_PATTERNS = (
+    r"^(?:使用原生工具分享|通过邮件分享|通过电邮分享|分享到|复制链接|打印本文|点击分享)",
+    r"^(?:share\s+(?:on|using|via|this)|email\s+this|copy\s+link|copied\s+to\s+clipboard|print\s+this)",
+    r"^(?:图像来源|圖像來源|图片来源|圖片說明|图源|image\s+source|image\s+caption|photo\s+credit)\s*[，,:：]",
+    r"^(?:听友群|听众群|加群|商务合作|投稿邮箱|联系邮箱|邮箱)\s*[：:]",
+    r"^本文系用户投稿，不代表",
+    r"^#?\s*欢迎关注.{0,20}微信公众号",
+    r"^本文版权及著作权归原作者所有",
+    r"^matrix\s*是少数派的写作社区",
+)
+
+
+def sanitize_article_text(text):
+    """Strip share buttons, comment-sort headers, image credits, and promo footers without touching real prose."""
+    if not text:
+        return ""
+    out = []
+    for seg in re.split(r"\n{2,}", text):
+        s = seg.strip()
+        if not s:
+            continue
+        bare = re.sub(r"^(?:#{2,4}|[-*•>])\s*", "", s).strip()
+        low = bare.lower()
+        # Tail stop check (cuts comment sections / related-article blocks at the end)
+        if len(out) >= 1 and any(re.search(pat, bare, re.I) for pat in _TAIL_STOP_PATTERNS):
+            break
+        # Drop pure UI share/credit/promo lines
+        if any(p in low for p in _BOILERPLATE_PHRASES):
+            continue
+        if any(re.search(pat, bare, re.I) for pat in _NOISE_LINE_PATTERNS):
+            continue
+        if bare.count("|") >= 5 or bare.startswith("各地 "):
+            continue
+        if re.match(r"^https?://\S+(?:\s+\d{4}.*)?$", bare):
+            continue
+        if any(echo in bare for echo in ("【铁律】", "严禁省略任何段落", "不要输出文章总标题")):
+            continue
+        out.append(s)
+    while out and out[-1].startswith("## "):
+        out.pop()
+    return "\n\n".join(out)
 
 
 class _SafeTextExtractor(HTMLParser):
@@ -310,6 +362,8 @@ def html_to_paragraphs(raw_html, title_hint=""):
             continue
         low = t.lower()
         if any(bad in low for bad in _BOILERPLATE_PHRASES):
+            continue
+        if any(re.search(pat, t, re.I) for pat in _NOISE_LINE_PATTERNS):
             continue
         # Skip duplicate leading headline copy
         if len(ps) < 2 and title_norm and len(title_norm) >= 8:
@@ -1497,9 +1551,10 @@ def translate_full_article_to_zh(article, cfg):
     is_trad_zh = lang == "zh"
     sys_prompt = (
         "你是资深专业新闻翻译编辑。请将输入的完整新闻正文逐段忠实处理为自然流畅的简体中文。"
-        "【铁律】严禁缩写、严禁概括、严禁省略任何段落、细节、数据、人名或引语！"
+        "【铁律】严禁缩写、严禁概括、严禁省略任何正文段落、细节、数据、人名或引语！"
+        "【去噪要求】自动跳过输入中残留的网页界面无关文字（如分享按钮 Share/Email/Copy link/Opens in new window、相关文章列表、评论排序、图片来源 Getty Images、订阅弹窗、版权免责或公众号关注等），只输出纯净新闻正文。"
         "【清晰排版要求】① 保留原文自然分段（段落间空一行），原样保留已有 `## ` 小标题、`> ` 引用块和 `- ` 列表项；"
-        "② 若输入正文超过 600 字且本身没有小标题，请在不删减任何内容的前提下，每隔 3~5 段按话题转折插入一个简洁小标题（格式：`## 8~16字小标题`），让长文易于扫读呼吸；"
+        "② 若输入正文超过 600 字且本身没有小标题，请在不删减任何正文内容的前提下，每隔 3~5 段按话题转折插入一个简洁小标题（格式：`## 8~16字小标题`），让长文易于扫读呼吸；"
         "③ 受访者的独立完整发言或核心引语段落可用 `> ` 引用块排版；"
         "④ 直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
     )
@@ -1536,7 +1591,7 @@ def translate_full_article_to_zh(article, cfg):
                 translated_parts.append("\n\n".join(cleaned_paras))
         if ci + 1 < len(chunks):
             time.sleep(0.3)
-    return "\n\n".join(translated_parts).strip()
+    return sanitize_article_text("\n\n".join(translated_parts).strip())
 
 
 def _build_article_prompt(chunk):
