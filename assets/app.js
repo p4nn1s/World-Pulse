@@ -164,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=15', { updateViaCache: 'none' })
+      .register('./sw.js?v=16', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }

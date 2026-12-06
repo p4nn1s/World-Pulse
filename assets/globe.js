@@ -371,35 +371,99 @@ class TacticalGlobe {
     ctx.clip();
 
     ctx.fillStyle = 'rgba(20, 40, 74, 0.88)';
-    ctx.strokeStyle = 'rgba(96, 165, 250, 0.28)';
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(96, 165, 250, 0.32)';
+    ctx.lineWidth = 0.85;
+
+    const R = this.radius;
+    const cx = this.cx;
+    const cy = this.cy;
+
+    // Project a point onto the outer horizon rim circle
+    const rimAngle = (dx, dy) => Math.atan2(dy, dx);
+    const rimPoint = (dx, dy) => {
+      const len = Math.hypot(dx, dy) || 1;
+      return { x: cx + (R * dx) / len, y: cy + (R * dy) / len, ang: Math.atan2(dy, dx) };
+    };
+    const horizonIntersect = (a, b) => {
+      const t = a.z / (a.z - b.z);
+      const dx = (a.x - cx) + ((b.x - cx) - (a.x - cx)) * t;
+      const dy = (a.y - cy) + ((b.y - cy) - (a.y - cy)) * t;
+      return rimPoint(dx, dy);
+    };
+    const traceArcShort = (a0, a1) => {
+      let d = a1 - a0;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      if (Math.abs(d) > 0.002) {
+        ctx.arc(cx, cy, R, a0, a0 + d, d < 0);
+      }
+    };
 
     for (const ring of this.landPolygons) {
-      let visibleCount = 0;
-      const pts = [];
-      for (let i = 0; i < ring.length; i++) {
-        const p = this.project(ring[i][1], ring[i][0]);
-        if (p.z > -0.08) visibleCount++;
-        pts.push(p);
-      }
-      if (visibleCount < 3) continue;
+      const n = ring.length;
+      if (n < 3) continue;
 
+      let frontCount = 0;
+      const pts = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const p = this.project(ring[i][1], ring[i][0]);
+        if (p.z > 0) frontCount++;
+        pts[i] = p;
+      }
+      if (frontCount === 0) continue;
+
+      // 1. Exact horizon-clipped closed fill path (traces globe rim arcs for back-side segments — zero distortion)
       ctx.beginPath();
-      let started = false;
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        if (p.z >= -0.02) {
-          if (!started) {
-            ctx.moveTo(p.x, p.y);
-            started = true;
-          } else {
-            ctx.lineTo(p.x, p.y);
-          }
+      const first = pts[0];
+      if (first.z >= 0) {
+        ctx.moveTo(first.x, first.y);
+      } else {
+        const rp = rimPoint(first.x - cx, first.y - cy);
+        ctx.moveTo(rp.x, rp.y);
+      }
+
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[i];
+        const p1 = pts[(i + 1) % n];
+        if (p0.z >= 0 && p1.z >= 0) {
+          ctx.lineTo(p1.x, p1.y);
+        } else if (p0.z >= 0 && p1.z < 0) {
+          const h = horizonIntersect(p0, p1);
+          ctx.lineTo(h.x, h.y);
+          const r1 = rimPoint(p1.x - cx, p1.y - cy);
+          traceArcShort(h.ang, r1.ang);
+        } else if (p0.z < 0 && p1.z >= 0) {
+          const r0 = rimPoint(p0.x - cx, p0.y - cy);
+          const h = horizonIntersect(p0, p1);
+          traceArcShort(r0.ang, h.ang);
+          ctx.lineTo(p1.x, p1.y);
         } else {
-          started = false;
+          const a0 = rimAngle(p0.x - cx, p0.y - cy);
+          const a1 = rimAngle(p1.x - cx, p1.y - cy);
+          traceArcShort(a0, a1);
         }
       }
+      ctx.closePath();
       ctx.fill();
+
+      // 2. Crisp coastline stroke strictly on front hemisphere segments
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[i];
+        const p1 = pts[(i + 1) % n];
+        if (p0.z >= 0 && p1.z >= 0) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        } else if (p0.z >= 0 && p1.z < 0) {
+          const h = horizonIntersect(p0, p1);
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(h.x, h.y);
+        } else if (p0.z < 0 && p1.z >= 0) {
+          const h = horizonIntersect(p0, p1);
+          ctx.moveTo(h.x, h.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+      }
       ctx.stroke();
     }
 
