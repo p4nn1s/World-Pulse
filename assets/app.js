@@ -154,9 +154,18 @@
   const glSheetTag = document.getElementById('glossary-sheet-tag');
   if (glSheetTag && glossaryCount) glSheetTag.textContent = `离线内置 ${glossaryCount} 词条`;
 
-  // 4. Service Worker
+  // 4. Service Worker (auto-update & reload once when a newer SW takes control)
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloading) return;
+      swReloading = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker
+      .register('./sw.js?v=13', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   }
 
   // 5. Load briefing + 14-day history archive in parallel
