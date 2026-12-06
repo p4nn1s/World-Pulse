@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=19" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20" />
 </head>
 <body>
   <!-- Floating Toast & Pull-to-Refresh Indicator -->
@@ -355,6 +355,14 @@
           <label class="form-label">API Key（仅存本机）</label>
           <input id="cfg-api-key" class="form-control" type="password" placeholder="粘贴你的免费 Key" />
         </div>
+
+        <div class="settings-divider"></div>
+        <div class="form-group">
+          <label class="form-label" for="cfg-reader-passphrase">私人全文阅读口令（仅限站点所有者）</label>
+          <input id="cfg-reader-passphrase" class="form-control" type="password" placeholder="留空则保持公开合规摘要模式" autocomplete="off" />
+          <div class="settings-hint">仅存本机浏览器，用于本地 AES-256 解密个人完整全文归档；公开访问无需填写。</div>
+        </div>
+
         <div class="settings-actions">
           <button class="btn-primary" id="btn-save-settings">保存配置</button>
           <button class="btn-ghost" id="btn-clear-cache">清空缓存</button>
@@ -364,9 +372,9 @@
     </div>
   </div>
 
-  <script src="./assets/wave.js?v=19"></script>
-  <script src="./assets/globe.js?v=19"></script>
-  <script src="./assets/explainer.js?v=19"></script>
-  <script src="./assets/app.js?v=19"></script>
+  <script src="./assets/wave.js?v=20"></script>
+  <script src="./assets/globe.js?v=20"></script>
+  <script src="./assets/explainer.js?v=20"></script>
+  <script src="./assets/app.js?v=20"></script>
 </body>
 </html>

@@ -20,6 +20,70 @@
   const LEGACY_SAVED_KEY = 'wp_saved_ids_v1';
   const SAVED_MAP_KEY = 'wp_saved_articles_v2';
   const UNSAVED_HISTORY_KEY = 'wp_unbookmarked_history_v1';
+  const PASSPHRASE_KEY = 'wp_reader_passphrase_v1';
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  async function decryptPrivateVault(passphrase) {
+    const clean = (passphrase || '').trim();
+    if (!clean) {
+      state.privateFullTexts = {};
+      state.vaultUnlocked = false;
+      return { ok: true, count: 0, mode: 'public' };
+    }
+    if (!window.crypto || !window.crypto.subtle) {
+      return { ok: false, reason: '请通过 HTTPS 或 localhost 访问以启用本机加密解密' };
+    }
+    let vaultObj;
+    try {
+      const res = await fetch(`./data/fulltext.enc.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return { ok: false, reason: '当前站点未配置加密全文包' };
+      vaultObj = await res.json();
+    } catch {
+      return { ok: false, reason: '暂无法读取加密全文包' };
+    }
+    try {
+      const enc = new TextEncoder();
+      const baseKey = await window.crypto.subtle.importKey(
+        'raw',
+        enc.encode(clean),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: base64ToBytes(vaultObj.salt),
+          iterations: Number(vaultObj.iterations || 120000),
+          hash: 'SHA-256',
+        },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: base64ToBytes(vaultObj.iv) },
+        aesKey,
+        base64ToBytes(vaultObj.ct)
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+      const map = parsed && parsed.articles && typeof parsed.articles === 'object' ? parsed.articles : {};
+      state.privateFullTexts = map;
+      state.vaultUnlocked = true;
+      return { ok: true, count: Object.keys(map).length, mode: 'unlocked' };
+    } catch {
+      state.privateFullTexts = {};
+      state.vaultUnlocked = false;
+      return { ok: false, reason: '口令不匹配，当前保持公开合规摘要模式' };
+    }
+  }
 
   const loadIdSet = (key) => {
     try {
@@ -75,8 +139,8 @@
       title_zh: a.title_zh || a.title_en || '',
       tldr: a.tldr || '',
       fact_detail: a.fact_detail || a.summary_en || '',
-      full_text_zh: a.full_text_zh || '',
-      has_full_text: Boolean(a.has_full_text),
+      full_text_zh: (state.vaultUnlocked && state.privateFullTexts[a.id]) || a.full_text_zh || '',
+      has_full_text: Boolean((state.vaultUnlocked && state.privateFullTexts[a.id]) || a.has_full_text),
       context_impact: a.context_impact || '',
       outlook_prediction: a.outlook_prediction || '',
       terms: Array.isArray(a.terms) ? a.terms : [],
@@ -99,6 +163,8 @@
   const state = {
     briefing: null,
     archive: { retention_days: 14, articles: [] },
+    privateFullTexts: {},
+    vaultUnlocked: false,
     readIds: loadIdSet(READ_KEY),
     savedMap: loadJsonMap(SAVED_MAP_KEY),
     unbookmarkedMap: loadJsonMap(UNSAVED_HISTORY_KEY),
@@ -164,12 +230,12 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=19', { updateViaCache: 'none' })
+      .register('./sw.js?v=20', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
 
-  // 5. Load briefing + 14-day history archive in parallel
+  // 5. Load briefing + 14-day history archive (+ silent local decrypt if owner passphrase is saved)
   try {
     const ts = Date.now();
     const [briefRes, archRes] = await Promise.all([
@@ -180,6 +246,10 @@
     state.briefing = await briefRes.json();
     if (archRes && archRes.ok) {
       state.archive = await archRes.json();
+    }
+    const savedPass = localStorage.getItem(PASSPHRASE_KEY) || '';
+    if (savedPass) {
+      await decryptPrivateVault(savedPass);
     }
   } catch (err) {
     document.getElementById('news-feed').innerHTML =
@@ -1040,8 +1110,9 @@
       return blocks.join('');
     }
 
-    const rawFullBody = (a.full_text_zh || a.fact_detail || a.summary_en || '').trim();
-    const isFullArticle = Boolean(a.full_text_zh && a.full_text_zh.trim().length >= 220);
+    const privateFull = (state.vaultUnlocked && state.privateFullTexts[a.id]) || a.full_text_zh || '';
+    const rawFullBody = (privateFull || a.fact_detail || a.summary_en || '').trim();
+    const isFullArticle = Boolean(privateFull && privateFull.trim().length >= 220);
     const bodyCharCount = rawFullBody.replace(/\s+/g, '').length;
     const estReadMin = Math.max(1, Math.round(bodyCharCount / 460));
     const bodyHtml = renderEditorialBody(rawFullBody, a);
@@ -1064,17 +1135,19 @@
       ? (a.origin_tag === '国内'
           ? `完整原文 · 约 ${bodyCharCount} 字`
           : `完整中文译文 · 约 ${bodyCharCount} 字`)
-      : '精炼摘要（未含全文）';
+      : '事实概要';
 
     let shortSourceNote = '';
     if (!isFullArticle && !a.is_unverified) {
       const isPodcast = /\/radios\/|podcast|audio/i.test(a.url || '');
       const reason = isPodcast
         ? '该条目为音频/播客节目，原页仅提供节目简介，可点击下方「权威原文」收听完整节目。'
+        : !state.vaultUnlocked
+        ? '为尊重原媒体版权，公开版仅呈现原创精炼摘要与深度解读；请点击下方「权威原文」直达原站阅读完整报道。'
         : a.lang === 'en'
-        ? '当前展示为精炼中文摘要；下一次云端 GitHub Actions 自动刷新（或手动运行）将为该外媒长文补齐完整中文译文，也可点击下方「权威原文」直达。'
+        ? '当前展示为精炼摘要；下一次云端定时刷新将自动补齐本篇完整译文，也可点击下方「权威原文」直达。'
         : '该媒体原页受反爬或付费墙限制未能抓全完整正文，可点击下方「权威原文」直达查看。';
-      shortSourceNote = `<div class="reader-short-note">提示：${reason}</div>`;
+      shortSourceNote = `<div class="reader-short-note">${reason}</div>`;
     }
 
     body.dataset.articleId = a.id;
@@ -1641,7 +1714,11 @@
       document.getElementById('cfg-api-base').value = cfg.apiBase || '';
       document.getElementById('cfg-api-model').value = cfg.model || '';
       document.getElementById('cfg-api-key').value = cfg.apiKey || '';
-      msg.textContent = '';
+      const passInput = document.getElementById('cfg-reader-passphrase');
+      if (passInput) passInput.value = localStorage.getItem(PASSPHRASE_KEY) || '';
+      msg.textContent = state.vaultUnlocked
+        ? `当前状态：已解锁私人完整全文（${Object.keys(state.privateFullTexts).length} 篇）`
+        : '';
       syncFields();
       backdrop.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1649,7 +1726,7 @@
 
     selProvider.addEventListener('change', syncFields);
 
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
+    document.getElementById('btn-save-settings').addEventListener('click', async () => {
       explainer.saveSettings({
         provider: selProvider.value,
         workerUrl: document.getElementById('cfg-worker-url').value.trim(),
@@ -1657,7 +1734,21 @@
         model: document.getElementById('cfg-api-model').value.trim(),
         apiKey: document.getElementById('cfg-api-key').value.trim(),
       });
-      msg.textContent = '已保存到本机浏览器';
+      const pass = (document.getElementById('cfg-reader-passphrase')?.value || '').trim();
+      if (pass) {
+        localStorage.setItem(PASSPHRASE_KEY, pass);
+        msg.textContent = '正在本机验证并解密私人全文包…';
+        const res = await decryptPrivateVault(pass);
+        if (res.ok && res.mode === 'unlocked') {
+          msg.textContent = `✓ 已保存，本机已解锁完整全文（共 ${res.count} 篇）`;
+        } else {
+          msg.textContent = `已保存（${res.reason || '口令不匹配'}）`;
+        }
+      } else {
+        localStorage.removeItem(PASSPHRASE_KEY);
+        await decryptPrivateVault('');
+        msg.textContent = '已保存到本机浏览器（公开合规摘要模式）';
+      }
     });
 
     document.getElementById('btn-clear-cache').addEventListener('click', () => {
@@ -1736,6 +1827,11 @@
 
         state.briefing = newBrief;
         if (newArch) state.archive = newArch;
+
+        const savedPass = localStorage.getItem(PASSPHRASE_KEY) || '';
+        if (savedPass) {
+          await decryptPrivateVault(savedPass);
+        }
 
         const newCount = (newBrief.articles || []).filter((a) => !prevIds.has(a.id)).length;
         pruneUnbookmarkedHistory();

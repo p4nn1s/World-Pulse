@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install optional AES-GCM crypto helper
+        run: python -m pip install --quiet cryptography || true
+
       - name: Fetch authoritative news & generate Chinese deep briefing
         env:
           # 以下免费 API Key 在仓库 Settings -> Secrets and variables -> Actions 中任选填一个即可
@@ -36,6 +39,8 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          # 可选：填写私人阅读口令后，公开 JSON 仅留合规摘要，完整全文 AES-256-GCM 加密存入 data/fulltext.enc.json
+          READER_PASSPHRASE: ${{ secrets.READER_PASSPHRASE }}
         run: python scripts/fetch_and_analyze.py
 
       - name: Commit and push updated briefing
@@ -43,6 +48,7 @@ jobs:
           git config user.name "world-pulse-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/briefing.json data/archive.json
+          if [ -f data/fulltext.enc.json ]; then git add data/fulltext.enc.json; fi
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

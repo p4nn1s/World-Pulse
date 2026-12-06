@@ -10,6 +10,7 @@ Supported free AI keys (set ANY ONE in environment / GitHub Secrets):
   - LLM_API_KEY + LLM_BASE_URL + LLM_MODEL (Any OpenAI-compatible free endpoint)
 """
 
+import base64
 import concurrent.futures
 import datetime
 import email.utils
@@ -19,6 +20,7 @@ from html.parser import HTMLParser
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -30,6 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "briefing.json"
 ARCHIVE_PATH = ROOT / "data" / "archive.json"
+VAULT_PATH = ROOT / "data" / "fulltext.enc.json"
+VAULT_ITERATIONS = 120000
 ACTIVE_WINDOW_HOURS = 48
 ARCHIVE_RETENTION_DAYS = 14
 MAX_ARCHIVE_ITEMS = 400
@@ -1649,7 +1653,7 @@ def _build_article_prompt(chunk):
 }}"""
 
 
-def enrich_articles_with_ai(articles, cfg, existing_cache=None):
+def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=True):
     if not cfg or not articles:
         return None
 
@@ -1708,70 +1712,70 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
             a["outlook_prediction"] = ""
             a["terms"] = []
 
-    # Step B: Unabridged full-article Chinese translation (3-way concurrency + 7-min hard time budget)
-    # Guarantees every run ALWAYS finishes cleanly and commits progress instead of ever timing out!
-    full_done = 0
-    full_ai_calls = 0
-    MAX_FULLTEXT_CALLS = 30
-    FULLTEXT_TIME_BUDGET_SEC = 420
-    step_b_start = time.time()
+    # Step B: Unabridged full-article Chinese translation (only when private vault or self-hosted fulltext is enabled)
+    if want_fulltext:
+        full_done = 0
+        full_ai_calls = 0
+        MAX_FULLTEXT_CALLS = 30
+        FULLTEXT_TIME_BUDGET_SEC = 420
+        step_b_start = time.time()
 
-    ordered_for_full = sorted(
-        articles,
-        key=lambda x: (not x.get("is_unverified"), bool(x.get("featured")), x.get("published_ts", 0)),
-        reverse=True,
-    )
-    ai_full_queue = []
-    for a in ordered_for_full:
-        raw = (a.get("full_text_raw") or "").strip()
-        # Native Chinese sources (Mainland + TW/Global ZH): preserve full unabridged text immediately at 0 tokens!
-        if a.get("lang") == "zh" and len(raw) >= 120:
-            if not a.get("full_text_zh") or len(raw) > len(a.get("full_text_zh") or ""):
-                a["full_text_zh"] = raw
-            a["has_full_text"] = True
-            full_done += 1
-            continue
-        # Already has a solid full translation in cache
-        if a.get("has_full_text") and len(a.get("full_text_zh") or "") >= 280:
-            full_done += 1
-            continue
-        # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass
-        if len(raw) < 280:
-            if not a.get("full_text_zh"):
-                a["full_text_zh"] = a.get("fact_detail") or raw
-                a["has_full_text"] = len(a["full_text_zh"]) >= 120
-            continue
-        if len(ai_full_queue) < MAX_FULLTEXT_CALLS:
-            ai_full_queue.append(a)
+        ordered_for_full = sorted(
+            articles,
+            key=lambda x: (not x.get("is_unverified"), bool(x.get("featured")), x.get("published_ts", 0)),
+            reverse=True,
+        )
+        ai_full_queue = []
+        for a in ordered_for_full:
+            raw = (a.get("full_text_raw") or "").strip()
+            # Native Chinese sources (Mainland + TW/Global ZH): preserve full unabridged text immediately at 0 tokens!
+            if a.get("lang") == "zh" and len(raw) >= 120:
+                if not a.get("full_text_zh") or len(raw) > len(a.get("full_text_zh") or ""):
+                    a["full_text_zh"] = sanitize_article_text(raw)
+                a["has_full_text"] = True
+                full_done += 1
+                continue
+            # Already has a solid full translation in cache
+            if a.get("has_full_text") and len(a.get("full_text_zh") or "") >= 280:
+                full_done += 1
+                continue
+            # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass
+            if len(raw) < 280:
+                if not a.get("full_text_zh"):
+                    a["full_text_zh"] = a.get("fact_detail") or raw
+                    a["has_full_text"] = len(a["full_text_zh"]) >= 120
+                continue
+            if len(ai_full_queue) < MAX_FULLTEXT_CALLS:
+                ai_full_queue.append(a)
 
-    def _translate_one_full(art):
-        try:
-            return art, translate_full_article_to_zh(art, cfg), None
-        except Exception as exc:
-            return art, "", exc
+        def _translate_one_full(art):
+            try:
+                return art, translate_full_article_to_zh(art, cfg), None
+            except Exception as exc:
+                return art, "", exc
 
-    # Process in 3-article parallel waves; stop gracefully if hitting the 7-minute budget so results ALWAYS commit
-    for idx in range(0, len(ai_full_queue), 3):
-        elapsed = time.time() - step_b_start
-        if elapsed >= FULLTEXT_TIME_BUDGET_SEC:
-            print(f"[INFO] Reached {int(elapsed)}s full-text time budget; saving {full_ai_calls} translated full articles now.")
-            break
-        wave = ai_full_queue[idx : idx + 3]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-            for art, zh_full, err in ex.map(_translate_one_full, wave):
-                if err:
-                    print(f"[WARN] Full-text translation failed ({art['id']} {art['source']}): {err}", file=sys.stderr)
-                elif zh_full and len(zh_full) >= 160:
-                    art["full_text_zh"] = zh_full
-                    art["has_full_text"] = True
-                    full_done += 1
-                    full_ai_calls += 1
-        time.sleep(0.4)
+        # Process in 3-article parallel waves; stop gracefully if hitting the 7-minute budget so results ALWAYS commit
+        for idx in range(0, len(ai_full_queue), 3):
+            elapsed = time.time() - step_b_start
+            if elapsed >= FULLTEXT_TIME_BUDGET_SEC:
+                print(f"[INFO] Reached {int(elapsed)}s full-text time budget; saving {full_ai_calls} translated full articles now.")
+                break
+            wave = ai_full_queue[idx : idx + 3]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+                for art, zh_full, err in ex.map(_translate_one_full, wave):
+                    if err:
+                        print(f"[WARN] Full-text translation failed ({art['id']} {art['source']}): {err}", file=sys.stderr)
+                    elif zh_full and len(zh_full) >= 160:
+                        art["full_text_zh"] = zh_full
+                        art["has_full_text"] = True
+                        full_done += 1
+                        full_ai_calls += 1
+            time.sleep(0.4)
 
-    print(
-        f"[INFO] Unabridged full-text articles ready: {full_done}/{len(articles)} "
-        f"(new AI full translations={full_ai_calls} in {int(time.time() - step_b_start)}s)"
-    )
+        print(
+            f"[INFO] Unabridged full-text articles ready: {full_done}/{len(articles)} "
+            f"(new AI full translations={full_ai_calls} in {int(time.time() - step_b_start)}s)"
+        )
 
     try:
         official_only = [a for a in articles if not a.get("is_unverified")]
@@ -1923,7 +1927,101 @@ def assign_featured(articles, per_cat_official=3, per_cat_signal=2):
             a["featured"] = off_counts[c] <= per_cat_official
 
 
-def load_existing_cache():
+# ---------------------------------------------------------------------------
+# Private Encrypted Full-Text Vault (PBKDF2-SHA256 + AES-256-GCM)
+# Compatible byte-for-byte with browser Web Crypto API (crypto.subtle)
+# ---------------------------------------------------------------------------
+
+def _aes256_gcm_encrypt(plaintext_bytes, passphrase):
+    salt = os.urandom(16)
+    iv = os.urandom(12)
+    key = hashlib.pbkdf2_hmac("sha256", passphrase.encode("utf-8"), salt, VAULT_ITERATIONS, dklen=32)
+    try:
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        ct = AESGCM(key).encrypt(iv, plaintext_bytes, None)
+    except ImportError:
+        js = (
+            "const c=require('crypto'),k=Buffer.from(process.argv[1],'base64'),"
+            "iv=Buffer.from(process.argv[2],'base64'),chunks=[];"
+            "process.stdin.on('data',d=>chunks.push(d));"
+            "process.stdin.on('end',()=>{"
+            "const ci=c.createCipheriv('aes-256-gcm',k,iv);"
+            "const out=Buffer.concat([ci.update(Buffer.concat(chunks)),ci.final(),ci.getAuthTag()]);"
+            "process.stdout.write(out.toString('base64'));});"
+        )
+        proc = subprocess.run(
+            ["node", "-e", js, base64.b64encode(key).decode("ascii"), base64.b64encode(iv).decode("ascii")],
+            input=plaintext_bytes,
+            capture_output=True,
+            check=True,
+        )
+        ct = base64.b64decode(proc.stdout.decode("ascii").strip())
+    return {
+        "v": 1,
+        "alg": "AES-256-GCM",
+        "kdf": "PBKDF2-SHA256",
+        "iterations": VAULT_ITERATIONS,
+        "salt": base64.b64encode(salt).decode("ascii"),
+        "iv": base64.b64encode(iv).decode("ascii"),
+        "ct": base64.b64encode(ct).decode("ascii"),
+    }
+
+
+def _aes256_gcm_decrypt(vault_obj, passphrase):
+    salt = base64.b64decode(vault_obj["salt"])
+    iv = base64.b64decode(vault_obj["iv"])
+    ct = base64.b64decode(vault_obj["ct"])
+    iters = int(vault_obj.get("iterations") or VAULT_ITERATIONS)
+    key = hashlib.pbkdf2_hmac("sha256", passphrase.encode("utf-8"), salt, iters, dklen=32)
+    try:
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        return AESGCM(key).decrypt(iv, ct, None)
+    except ImportError:
+        js = (
+            "const c=require('crypto'),k=Buffer.from(process.argv[1],'base64'),"
+            "iv=Buffer.from(process.argv[2],'base64'),chunks=[];"
+            "process.stdin.on('data',d=>chunks.push(d));"
+            "process.stdin.on('end',()=>{"
+            "const raw=Buffer.concat(chunks),tag=raw.subarray(raw.length-16),enc=raw.subarray(0,raw.length-16);"
+            "const de=c.createDecipheriv('aes-256-gcm',k,iv);de.setAuthTag(tag);"
+            "process.stdout.write(Buffer.concat([de.update(enc),de.final()]));});"
+        )
+        proc = subprocess.run(
+            ["node", "-e", js, base64.b64encode(key).decode("ascii"), base64.b64encode(iv).decode("ascii")],
+            input=ct,
+            capture_output=True,
+            check=True,
+        )
+        return proc.stdout
+
+
+def load_private_vault(passphrase):
+    if not passphrase or not VAULT_PATH.exists():
+        return {}
+    try:
+        vault_obj = json.loads(VAULT_PATH.read_text(encoding="utf-8"))
+        raw = _aes256_gcm_decrypt(vault_obj, passphrase)
+        data = json.loads(raw.decode("utf-8"))
+        return data.get("articles") or {}
+    except Exception as e:
+        print(f"[WARN] Could not decrypt existing private full-text vault ({e}); starting fresh vault.", file=sys.stderr)
+        return {}
+
+
+def save_private_vault(fulltext_map, passphrase, updated_at_cst):
+    payload_bytes = json.dumps(
+        {"updated_at_cst": updated_at_cst, "articles": fulltext_map},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    encrypted = _aes256_gcm_encrypt(payload_bytes, passphrase)
+    VAULT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(VAULT_PATH, "w", encoding="utf-8") as f:
+        json.dump(encrypted, f, ensure_ascii=False, indent=2)
+    print(f"[OK] Wrote encrypted private full-text vault {VAULT_PATH} ({len(fulltext_map)} articles, {VAULT_PATH.stat().st_size} bytes)")
+
+
+def load_existing_cache(passphrase=""):
     cache = {}
     for path in (ARCHIVE_PATH, OUT_PATH):
         if not path.exists():
@@ -1932,9 +2030,20 @@ def load_existing_cache():
             old = json.loads(path.read_text(encoding="utf-8"))
             for a in old.get("articles", []):
                 if a.get("id") and a.get("tldr") and (a.get("lang") == "zh" or a.get("title_zh") != a.get("title_en")):
-                    cache[a["id"]] = a
+                    cache[a["id"]] = dict(a)
         except Exception:
             continue
+    # Restore previously translated full texts from encrypted private vault so incremental cache stays 0-token
+    if passphrase:
+        vault_map = load_private_vault(passphrase)
+        if vault_map:
+            restored = 0
+            for aid, ft in vault_map.items():
+                if aid in cache and ft and len(ft) >= 160:
+                    cache[aid]["full_text_zh"] = ft
+                    cache[aid]["has_full_text"] = True
+                    restored += 1
+            print(f"[INFO] Decrypted private vault into incremental cache: {restored}/{len(vault_map)} full articles")
     return cache
 
 
@@ -2026,9 +2135,17 @@ def main():
     now_cst = datetime.datetime.now(CST)
     print(f"[INFO] Starting World Pulse v3 update at {now_cst.strftime('%Y-%m-%d %H:%M:%S CST')}")
 
+    reader_passphrase = (os.environ.get("READER_PASSPHRASE") or "").strip()
+    public_fulltext = (os.environ.get("PUBLIC_FULLTEXT") or "").strip().lower() in ("1", "true", "yes")
+    want_fulltext = bool(reader_passphrase) or public_fulltext
+    mode_desc = "dual-view (compliant public summary + AES-256 private vault)" if reader_passphrase else (
+        "public-fulltext (self-hosted private repo)" if public_fulltext else "compliant-summary-only (public)"
+    )
+    print(f"[INFO] Compliance mode: {mode_desc}")
+
     prev_briefing_articles = load_json_articles(OUT_PATH)
     prev_archive_articles = load_json_articles(ARCHIVE_PATH)
-    existing_cache = load_existing_cache()
+    existing_cache = load_existing_cache(reader_passphrase)
     articles, active_sources, total_sources = fetch_all_news(per_cat=10)
     print(f"[INFO] Fetched {len(articles)} live authoritative articles from {active_sources}/{total_sources} feeds")
 
@@ -2036,8 +2153,9 @@ def main():
     print(f"[INFO] Fetched {len(signal_articles)} unverified early signals from {active_sig_sources}/{total_sig_sources} sources")
     articles.extend(signal_articles)
 
-    full_fetched = fetch_full_texts(articles, existing_cache)
-    print(f"[INFO] Fetched unabridged source text for {full_fetched}/{len(articles)} articles")
+    if want_fulltext:
+        full_fetched = fetch_full_texts(articles, existing_cache)
+        print(f"[INFO] Fetched unabridged source text for {full_fetched}/{len(articles)} articles")
 
     markets = fetch_markets()
     print(f"[INFO] Fetched {len(markets)} market quotes")
@@ -2053,10 +2171,10 @@ def main():
     cfg = detect_llm_config()
     exec_summary = None
     if cfg:
-        print(f"[INFO] Running free AI deep Chinese analysis + unabridged translation via {cfg['provider']} ({cfg['model']})...")
-        exec_summary = enrich_articles_with_ai(articles, cfg, existing_cache)
+        print(f"[INFO] Running free AI deep Chinese analysis via {cfg['provider']} ({cfg['model']})...")
+        exec_summary = enrich_articles_with_ai(articles, cfg, existing_cache, want_fulltext=want_fulltext)
     else:
-        print("[INFO] No LLM API key detected in env; reusing cached Chinese items and preserving full CN/TW texts.")
+        print("[INFO] No LLM API key detected in env; reusing cached Chinese items.")
         for a in articles:
             prev = existing_cache.get(a["id"])
             if prev and prev.get("fact_detail"):
@@ -2072,11 +2190,11 @@ def main():
                 a["context_impact"] = ""
                 a["outlook_prediction"] = ""
                 a["terms"] = []
-            # For native Chinese feeds, always preserve the full unabridged article text even without an LLM key
-            raw = (a.get("full_text_raw") or "").strip()
-            if a.get("lang") == "zh" and len(raw) >= 120 and len(raw) > len(a.get("full_text_zh") or ""):
-                a["full_text_zh"] = raw
-                a["has_full_text"] = True
+            if want_fulltext:
+                raw = (a.get("full_text_raw") or "").strip()
+                if a.get("lang") == "zh" and len(raw) >= 120 and len(raw) > len(a.get("full_text_zh") or ""):
+                    a["full_text_zh"] = sanitize_article_text(raw)
+                    a["has_full_text"] = True
 
     for a in articles:
         a["title_zh"] = clean_title(a.get("title_zh") or a.get("title_en"))
@@ -2096,6 +2214,30 @@ def main():
         f"archive(2d-{ARCHIVE_RETENTION_DAYS}d)={len(archive_articles)}"
     )
 
+    updated_str = now_cst.strftime("%m-%d %H:%M CST")
+
+    # Separate private unabridged full texts into AES-256-GCM vault and keep public JSONs 100% summary-compliant
+    if reader_passphrase:
+        vault_map = {}
+        prev_vault = load_private_vault(reader_passphrase)
+        for pool in (active_articles, archive_articles):
+            for a in pool:
+                aid = a.get("id")
+                ft = (a.get("full_text_zh") or "").strip()
+                if not ft and aid in prev_vault:
+                    ft = (prev_vault.get(aid) or "").strip()
+                if aid and len(ft) >= 160:
+                    vault_map[aid] = sanitize_article_text(ft)
+                # Strip plaintext full text from public JSON outputs
+                a.pop("full_text_zh", None)
+                a.pop("has_full_text", None)
+        save_private_vault(vault_map, reader_passphrase, updated_str)
+    elif not public_fulltext:
+        for pool in (active_articles, archive_articles):
+            for a in pool:
+                a.pop("full_text_zh", None)
+                a.pop("has_full_text", None)
+
     if not exec_summary:
         exec_summary = {
             "headline": f"全球、两岸与游戏速览 · {now_cst.strftime('%m月%d日')}",
@@ -2109,7 +2251,7 @@ def main():
 
     payload = {
         "date_cst": now_cst.strftime("%Y-%m-%d"),
-        "updated_at_cst": now_cst.strftime("%m-%d %H:%M CST"),
+        "updated_at_cst": updated_str,
         "market_updated_cst": f"{now_cst.strftime('%m-%d %H:%M')} 快照",
         "source_count": active_sources,
         "total_configured_sources": total_sources,
@@ -2119,6 +2261,7 @@ def main():
         "archive_retention_days": ARCHIVE_RETENTION_DAYS,
         "archive_count": len(archive_articles),
         "ai_enabled": bool(cfg),
+        "private_vault_enabled": bool(reader_passphrase),
         "executive_summary": exec_summary,
         "markets": markets,
         "earth_snapshot": earth_snapshot,
@@ -2128,7 +2271,7 @@ def main():
     archive_payload = {
         "retention_days": ARCHIVE_RETENTION_DAYS,
         "active_window_hours": ACTIVE_WINDOW_HOURS,
-        "updated_at_cst": now_cst.strftime("%m-%d %H:%M CST"),
+        "updated_at_cst": updated_str,
         "total": len(archive_articles),
         "articles": archive_articles,
     }
