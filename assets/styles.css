@@ -1332,8 +1332,26 @@ html.is-standalone .sticky-nav-wrap {
 .reader-prose {
   margin: 0;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.82;
   color: var(--text-primary);
+}
+.reader-prose-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.reader-prose-p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.88;
+  color: var(--text-primary);
+  letter-spacing: 0.008em;
+}
+.reader-short-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 .reader-block-muted {
   padding: 12px 14px;

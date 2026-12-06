@@ -171,9 +171,16 @@ GEO_KEYWORDS = [
 ]
 
 
+def _encode_url(url):
+    parts = urllib.parse.urlsplit((url or "").strip())
+    path = urllib.parse.quote(urllib.parse.unquote(parts.path), safe="/:@!$&'()*+,;=-._~")
+    query = urllib.parse.quote(urllib.parse.unquote(parts.query), safe="=&/:@!$()*+,;=-._~")
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, ""))
+
+
 def http_get(url, timeout=11, accept="application/rss+xml, application/xml, text/xml, */*"):
     req = urllib.request.Request(
-        url,
+        _encode_url(url),
         headers={
             "User-Agent": USER_AGENT,
             "Accept": accept,
@@ -181,6 +188,74 @@ def http_get(url, timeout=11, accept="application/rss+xml, application/xml, text
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
+
+
+_BOILERPLATE_PHRASES = (
+    "cookie", "subscribe", "sign up for", "all rights reserved", "javascript",
+    "newsletter", "read more:", "related:", "follow us on", "copyright ©",
+    "privacy policy", "terms of service", "enable cookies", "ad blocker",
+    "隐私政策", "免责声明", "版权所有", "未经授权禁止转载", "责任编辑", "本网站所刊载信息",
+    "扫描二维码", "点击下载", "关注微信公众号", "相关新闻", "延伸阅读", "更多新闻",
+)
+
+
+def html_to_paragraphs(raw_html):
+    """Convert HTML fragment to clean multi-paragraph plain text without abridging."""
+    if not raw_html:
+        return ""
+    cleaned = re.sub(r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+    ps = []
+    for m in re.finditer(r"<(?:p|li|blockquote|h2|h3)[^>]*>(.*?)</(?:p|li|blockquote|h2|h3)>", cleaned, re.S | re.I):
+        t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
+        t = re.sub(r"\s+", " ", t).strip()
+        if len(t) < 16:
+            continue
+        low = t.lower()
+        if any(bad in low for bad in _BOILERPLATE_PHRASES):
+            continue
+        if ps and ps[-1] == t:
+            continue
+        ps.append(t)
+    if not ps:
+        plain = html.unescape(re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.I))
+        plain = re.sub(r"<[^>]+>", " ", plain)
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in plain.splitlines()]
+        ps = [ln for ln in lines if len(ln) >= 16 and not any(b in ln.lower() for b in _BOILERPLATE_PHRASES)]
+    return "\n\n".join(ps)[:12000]
+
+
+def extract_full_article_from_html(raw_bytes):
+    """Extract full multi-paragraph article text from an article HTML page."""
+    text = None
+    for enc in ("utf-8", "gb18030"):
+        try:
+            text = raw_bytes.decode(enc)
+            break
+        except Exception:
+            continue
+    if text is None:
+        text = raw_bytes.decode("utf-8", "ignore")
+
+    body = re.sub(r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+    containers = []
+    for pat in (
+        r"<article[^>]*>(.*?)</article>",
+        r'<div[^>]+class="[^"]*(?:left_zw|article[-_ ]?body|article[-_ ]?content|entry[-_ ]?content|post[-_ ]?content|story[-_ ]?body|main[-_ ]?content|rich[-_ ]?text|caas-body|paragraph|content_desc|art_content|gnn-content)[^"]*"[^>]*>(.*?)</div>',
+        r"<main[^>]*>(.*?)</main>",
+    ):
+        for m in re.finditer(pat, body, re.S | re.I):
+            containers.append(m.group(1))
+
+    best = ""
+    for c in containers:
+        cand = html_to_paragraphs(c)
+        if len(cand) > len(best):
+            best = cand
+    if len(best) < 220:
+        cand_all = html_to_paragraphs(body)
+        if len(cand_all) > len(best):
+            best = cand_all
+    return best[:12000]
 
 
 def http_post_json(url, payload, headers=None, timeout=65):
@@ -279,6 +354,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
         title = ""
         link = ""
         desc = ""
+        full_html = ""
         pub = ""
         for child in entry:
             tag = local_tag(child.tag)
@@ -292,8 +368,14 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
                         link = href.strip()
                 elif not link and child.text:
                     link = child.text.strip()
-            elif tag in ("description", "summary", "content") and not desc:
-                desc = strip_html(child.text or "")
+            elif tag == "encoded" and (child.text or "").strip():
+                full_html = child.text or ""
+            elif tag in ("description", "summary", "content"):
+                raw_c = child.text or ""
+                if len(raw_c) > len(full_html):
+                    full_html = raw_c
+                if not desc:
+                    desc = strip_html(raw_c)
             elif tag in ("pubDate", "published", "updated") and not pub:
                 pub = (child.text or "").strip()
 
@@ -308,6 +390,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
         aid = hashlib.md5(f"{source_name}:{title}".encode("utf-8")).hexdigest()[:12]
         region_zh, lat, lon = infer_geo(f"{title} {desc}", category, origin_tag)
         pub_dt = parse_pub_datetime(pub)
+        rss_full = html_to_paragraphs(full_html)
         items.append(
             {
                 "id": aid,
@@ -325,6 +408,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
                 "lon": lon,
                 "title_en": title,
                 "summary_en": desc[:520],
+                "full_text_raw": rss_full if len(rss_full) >= len(desc) else desc,
                 "is_unverified": False,
                 "signal_type": "official",
                 "signal_label": "",
@@ -925,6 +1009,50 @@ def fetch_all_signals(per_cat=4):
     return selected, len(active_signal_sources), total_sig_sources
 
 
+def _fetch_one_fulltext(article):
+    """Fetch complete article text from its source URL when RSS only provided a short blurb."""
+    url = article.get("url") or ""
+    existing = (article.get("full_text_raw") or article.get("summary_en") or "").strip()
+    # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS) or articles already carrying full text
+    if not url or any(h in url for h in ("t.me/", "bsky.app/", "polymarket.com/", "ioda.inetintel", "earthquake.usgs.gov")):
+        return existing
+    if len(existing) >= 650:
+        return existing
+    try:
+        raw_bytes = http_get(url, timeout=9, accept="text/html,application/xhtml+xml,*/*")[:450000]
+        extracted = extract_full_article_from_html(raw_bytes)
+        if len(extracted) > len(existing) + 80:
+            return extracted
+    except Exception:
+        pass
+    return existing
+
+
+def fetch_full_texts(articles, existing_cache=None):
+    """Concurrently enrich articles with complete unabridged source text (skipping cached full translations)."""
+    existing_cache = existing_cache or {}
+    targets = []
+    for a in articles:
+        prev = existing_cache.get(a["id"])
+        if prev and prev.get("has_full_text") and len(prev.get("full_text_zh") or "") >= 280:
+            a["full_text_zh"] = prev["full_text_zh"]
+            a["has_full_text"] = True
+            continue
+        targets.append(a)
+
+    if not targets:
+        return 0
+
+    fetched_ok = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+        results = list(ex.map(_fetch_one_fulltext, targets))
+    for a, full_txt in zip(targets, results):
+        a["full_text_raw"] = full_txt
+        if len(full_txt) >= 260:
+            fetched_ok += 1
+    return fetched_ok
+
+
 def fetch_markets():
     quotes = []
     for name, symbol, decimals in MARKET_SYMBOLS:
@@ -1082,6 +1210,99 @@ def call_llm_json(prompt, cfg):
     return json.loads(match.group(1) if match else cleaned)
 
 
+def call_llm_text(system_prompt, user_prompt, cfg, max_tokens=4096):
+    """Plain-text LLM call for full-article unabridged translation (no JSON escaping failures)."""
+    if cfg["provider"] == "gemini":
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{urllib.parse.quote(cfg['model'])}:generateContent?key={urllib.parse.quote(cfg['api_key'])}"
+        )
+        body = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"parts": [{"text": user_prompt}]}],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
+        }
+        res = http_post_json(url, body, timeout=90)
+        return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+    url = f"{cfg['base_url']}/chat/completions"
+    body = {
+        "model": cfg["model"],
+        "temperature": 0.2,
+        "max_tokens": max_tokens,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+    res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=90)
+    return res["choices"][0]["message"]["content"].strip()
+
+
+def _split_paragraphs_for_translation(text, max_chars=2800):
+    paras = [p.strip() for p in re.split(r"\n{2,}", text or "") if p.strip()]
+    chunks = []
+    cur = []
+    cur_len = 0
+    for p in paras:
+        if cur and cur_len + len(p) + 2 > max_chars:
+            chunks.append("\n\n".join(cur))
+            cur = [p]
+            cur_len = len(p)
+        else:
+            cur.append(p)
+            cur_len += len(p) + 2
+    if cur:
+        chunks.append("\n\n".join(cur))
+    return chunks
+
+
+def translate_full_article_to_zh(article, cfg):
+    """Translate or convert an entire article into unabridged Simplified Chinese paragraphs."""
+    raw = (article.get("full_text_raw") or article.get("summary_en") or "").strip()
+    if not raw:
+        return ""
+    origin = article.get("origin_tag") or ""
+    lang = article.get("lang") or "en"
+    # Mainland Simplified Chinese sources are already complete Simplified Chinese — zero abridgment, zero tokens!
+    if origin == "国内" and lang == "zh":
+        return raw
+
+    if not cfg:
+        # Without an LLM key locally, preserve full Chinese/TW source text verbatim instead of abridging
+        return raw if lang == "zh" else ""
+
+    is_trad_zh = lang == "zh"
+    sys_prompt = (
+        "你是资深专业新闻翻译编辑。请将输入的完整新闻正文逐段忠实处理为自然流畅的简体中文。"
+        "【铁律】严禁缩写、严禁概括、严禁省略任何段落、细节、数据、人名或引语！"
+        "保留原文自然分段（段落间空一行），直接输出完整中文正文，不要输出标题、开场白、说明文字或结尾总结。"
+    )
+    chunks = _split_paragraphs_for_translation(raw, max_chars=2800)
+    translated_parts = []
+    for ci, ch in enumerate(chunks):
+        if is_trad_zh:
+            user_prompt = (
+                "请将以下繁体中文新闻正文【逐段完整】转换为自然准确的简体中文（仅做简繁转换与必要标点/用语微调，严禁删减或改写缩写任何内容）：\n\n"
+                + ch
+            )
+        else:
+            unv_note = (
+                "注意：此稿件属于未经官方核实的前哨风声/传闻/盘口信息，请严格忠实直译原意，切勿把传闻夸大为官方定论。\n\n"
+                if article.get("is_unverified")
+                else ""
+            )
+            user_prompt = (
+                f"{unv_note}请将以下英文新闻正文【逐段完整】翻译为自然地道的简体中文（严禁缩写、严禁跳过任何一段，保留原有段落换行）：\n\n"
+                + ch
+            )
+        part = call_llm_text(sys_prompt, user_prompt, cfg, max_tokens=4096)
+        if part:
+            translated_parts.append(part.strip())
+        if ci + 1 < len(chunks):
+            time.sleep(0.5)
+    return "\n\n".join(translated_parts).strip()
+
+
 def _build_article_prompt(chunk):
     slim_input = [
         {
@@ -1093,7 +1314,7 @@ def _build_article_prompt(chunk):
             "unverified": bool(a.get("is_unverified")),
             "signal_label": a.get("signal_label", ""),
             "title": a["title_en"],
-            "summary": a["summary_en"],
+            "summary": (a.get("full_text_raw") or a["summary_en"])[:900],
         }
         for a in chunk
     ]
@@ -1147,7 +1368,7 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
     for a in articles:
         prev = existing_cache.get(a["id"])
         if prev and prev.get("fact_detail") and prev.get("context_impact") and prev.get("tldr"):
-            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "context_impact", "outlook_prediction", "terms"):
+            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text", "context_impact", "outlook_prediction", "terms"):
                 if prev.get(k):
                     a[k] = prev[k]
             reused_count += 1
@@ -1195,6 +1416,44 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None):
             a["context_impact"] = ""
             a["outlook_prediction"] = ""
             a["terms"] = []
+
+    # Step B: Unabridged full-article Chinese translation (reuses cached full_text_zh at 0 tokens)
+    full_done = 0
+    full_ai_calls = 0
+    MAX_FULLTEXT_CALLS = 45
+    # Prioritize official articles & featured items when backfilling many full articles in one run
+    ordered_for_full = sorted(articles, key=lambda x: (not x.get("is_unverified"), bool(x.get("featured")), x.get("published_ts", 0)), reverse=True)
+    for a in ordered_for_full:
+        raw = (a.get("full_text_raw") or "").strip()
+        # Mainland Chinese sources: preserve full original text directly (0 tokens, 0 abridgment)
+        if a.get("origin_tag") == "国内" and a.get("lang") == "zh" and len(raw) >= 120:
+            a["full_text_zh"] = raw
+            a["has_full_text"] = True
+            full_done += 1
+            continue
+        # Already has a solid full translation in cache
+        if a.get("has_full_text") and len(a.get("full_text_zh") or "") >= 280:
+            full_done += 1
+            continue
+        # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass if already translated
+        if len(raw) < 280:
+            if not a.get("full_text_zh"):
+                a["full_text_zh"] = a.get("fact_detail") or raw
+                a["has_full_text"] = len(a["full_text_zh"]) >= 120
+            continue
+        if full_ai_calls >= MAX_FULLTEXT_CALLS:
+            continue
+        try:
+            zh_full = translate_full_article_to_zh(a, cfg)
+            if zh_full and len(zh_full) >= 160:
+                a["full_text_zh"] = zh_full
+                a["has_full_text"] = True
+                full_done += 1
+                full_ai_calls += 1
+                time.sleep(0.6)
+        except Exception as e:
+            print(f"[WARN] Full-text translation failed ({a['id']} {a['source']}): {e}", file=sys.stderr)
+    print(f"[INFO] Unabridged full-text articles ready: {full_done}/{len(articles)} (new AI full translations={full_ai_calls})")
 
     try:
         official_only = [a for a in articles if not a.get("is_unverified")]
@@ -1298,7 +1557,12 @@ def is_same_story(a, b):
 def cluster_duplicate_stories(articles):
     """Merge the same event reported by several outlets into one card with 'also reported by' links."""
     def richness(x):
-        return (len(x.get("fact_detail") or "") + 40 * len(x.get("terms") or []) + (60 if x.get("context_impact") else 0))
+        return (
+            len(x.get("full_text_zh") or "") * 2
+            + len(x.get("fact_detail") or "")
+            + 40 * len(x.get("terms") or [])
+            + (60 if x.get("context_impact") else 0)
+        )
 
     clusters = []
     for a in articles:
@@ -1454,6 +1718,9 @@ def main():
     print(f"[INFO] Fetched {len(signal_articles)} unverified early signals from {active_sig_sources}/{total_sig_sources} sources")
     articles.extend(signal_articles)
 
+    full_fetched = fetch_full_texts(articles, existing_cache)
+    print(f"[INFO] Fetched unabridged source text for {full_fetched}/{len(articles)} articles")
+
     markets = fetch_markets()
     print(f"[INFO] Fetched {len(markets)} market quotes")
 
@@ -1467,14 +1734,14 @@ def main():
     cfg = detect_llm_config()
     exec_summary = None
     if cfg:
-        print(f"[INFO] Running free AI deep Chinese analysis via {cfg['provider']} ({cfg['model']})...")
+        print(f"[INFO] Running free AI deep Chinese analysis + unabridged translation via {cfg['provider']} ({cfg['model']})...")
         exec_summary = enrich_articles_with_ai(articles, cfg, existing_cache)
     else:
-        print("[INFO] No LLM API key detected in env; reusing cached Chinese items and native CN/TW feeds.")
+        print("[INFO] No LLM API key detected in env; reusing cached Chinese items and preserving full CN/TW texts.")
         for a in articles:
             prev = existing_cache.get(a["id"])
             if prev and prev.get("fact_detail"):
-                for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "context_impact", "outlook_prediction", "terms"):
+                for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text", "context_impact", "outlook_prediction", "terms"):
                     if prev.get(k):
                         a[k] = prev[k]
                 if not a.get("tldr"):
@@ -1486,9 +1753,15 @@ def main():
                 a["context_impact"] = ""
                 a["outlook_prediction"] = ""
                 a["terms"] = []
+            # For native Chinese feeds, always preserve the full unabridged article text even without an LLM key
+            raw = (a.get("full_text_raw") or "").strip()
+            if a.get("lang") == "zh" and len(raw) >= 120 and len(raw) > len(a.get("full_text_zh") or ""):
+                a["full_text_zh"] = raw
+                a["has_full_text"] = True
 
     for a in articles:
         a["title_zh"] = clean_title(a.get("title_zh") or a.get("title_en"))
+        a.pop("full_text_raw", None)
     before = len(articles)
     articles = cluster_duplicate_stories(articles)
     assign_featured(articles)

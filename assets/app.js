@@ -74,6 +74,8 @@
       title_zh: a.title_zh || a.title_en || '',
       tldr: a.tldr || '',
       fact_detail: a.fact_detail || a.summary_en || '',
+      full_text_zh: a.full_text_zh || '',
+      has_full_text: Boolean(a.has_full_text),
       context_impact: a.context_impact || '',
       outlook_prediction: a.outlook_prediction || '',
       terms: Array.isArray(a.terms) ? a.terms : [],
@@ -867,6 +869,31 @@
       `
       : '';
 
+    const rawFullBody = (a.full_text_zh || a.fact_detail || a.summary_en || '').trim();
+    const isFullArticle = Boolean(a.full_text_zh && a.full_text_zh.trim().length >= 220);
+    const bodyCharCount = rawFullBody.replace(/\s+/g, '').length;
+    const paras = rawFullBody.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    const bodyHtml = paras
+      .map((p, pIdx) => {
+        // Keep highlighting tasteful across long multi-paragraph articles (max 2 highlights per early paragraph)
+        const maxHi = pIdx < 4 ? 2 : pIdx < 8 ? 1 : 0;
+        const inner = maxHi > 0 ? explainer.highlightText(p, a.id, maxHi) : escapeHtml(p);
+        return `<p class="reader-prose-p">${inner}</p>`;
+      })
+      .join('');
+
+    const bodySecTitle = a.is_unverified
+      ? (isFullArticle ? `风声全文（未经证实 · 约 ${bodyCharCount} 字）` : '风声内容（未经证实）')
+      : isFullArticle
+      ? (a.origin_tag === '国内'
+          ? `完整原文 · 约 ${bodyCharCount} 字`
+          : `完整中文译文 · 约 ${bodyCharCount} 字`)
+      : '报道正文';
+
+    const shortSourceNote = !isFullArticle && !a.is_unverified
+      ? `<div class="reader-short-note">注：该媒体当前仅开放导语或设访问限制，可点击右下角「阅读原文」查看站点原页。</div>`
+      : '';
+
     body.dataset.articleId = a.id;
     body.innerHTML = `
       <h2 class="reader-article-title" id="reader-title">${escapeHtml(a.title_zh || a.title_en)}</h2>
@@ -874,8 +901,9 @@
       ${unverifiedBannerHtml}
 
       <div class="reader-section">
-        <div class="reader-sec-label">${a.is_unverified ? '风声内容（未经证实）' : '事实经过'}</div>
-        <p class="reader-prose">${explainer.highlightText(a.fact_detail || a.summary_en || '', a.id, 3)}</p>
+        <div class="reader-sec-label">${bodySecTitle}</div>
+        <div class="reader-prose-body">${bodyHtml}</div>
+        ${shortSourceNote}
       </div>
 
       ${contextHtml}
