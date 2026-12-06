@@ -164,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=16', { updateViaCache: 'none' })
+      .register('./sw.js?v=17', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
@@ -923,7 +923,16 @@
         .replace(/-->/g, '')
         .split(/\n+/)
         .map((p) => p.replace(/^(?:关闭窗口|關閉視窗)\s*/, '').trim())
-        .filter((p) => p && !(/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/.test(p) && p.length <= 28));
+        .filter((p) => {
+          if (!p) return false;
+          if (/^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}/.test(p) && p.length <= 28) return false;
+          if ((p.match(/\|/g) || []).length >= 5) return false;
+          if (/^>?\s*https?:\/\/\S+$/.test(p)) return false;
+          if (p.includes('【铁律】') || p.includes('严禁省略任何段落')) return false;
+          return true;
+        });
+
+      const formatInlineBold = (htmlStr) => htmlStr.replace(/\*\*([^*\n]{1,40})\*\*/g, '<strong>$1</strong>');
 
       const blocks = [];
       let listBuf = [];
@@ -933,7 +942,7 @@
         if (!listBuf.length) return;
         blocks.push(
           `<ul class="reader-list">${listBuf
-            .map((li) => `<li>${explainer.highlightText(li, article.id, 1)}</li>`)
+            .map((li) => `<li>${formatInlineBold(explainer.highlightText(li, article.id, 1))}</li>`)
             .join('')}</ul>`
         );
         listBuf = [];
@@ -941,10 +950,10 @@
 
       for (let i = 0; i < cleanedLines.length; i++) {
         const ln = cleanedLines[i];
-        // Explicit Markdown heading
-        if (/^#{2,4}\s+/.test(ln)) {
+        // Explicit Markdown heading or standalone **Bold Subheading**
+        if (/^#{2,4}\s+/.test(ln) || (/^\*\*[^*]{2,40}\*\*$/.test(ln) && !/[。！？.!?]$/.test(ln.slice(2, -2)))) {
           flushList();
-          const hTxt = ln.replace(/^#{2,4}\s+/, '').trim();
+          const hTxt = ln.replace(/^#{2,4}\s+/, '').replace(/^\*\*|\*\*$/g, '').trim();
           blocks.push(`<h3 class="reader-h3">${escapeHtml(hTxt)}</h3>`);
           continue;
         }
@@ -959,7 +968,7 @@
         if (/^>\s+/.test(ln)) {
           flushList();
           const qTxt = ln.replace(/^>\s+/, '').trim();
-          blocks.push(`<blockquote class="reader-quote">${explainer.highlightText(qTxt, article.id, 1)}</blockquote>`);
+          blocks.push(`<blockquote class="reader-quote">${formatInlineBold(explainer.highlightText(qTxt, article.id, 1))}</blockquote>`);
           continue;
         }
         // List item
@@ -972,7 +981,7 @@
         for (const sp of subParas) {
           const isLead = bodyParaCount === 0 && cleanedLines.length >= 4 && sp.length >= 24 && sp.length <= 130;
           const maxHi = bodyParaCount < 4 ? 2 : bodyParaCount < 8 ? 1 : 0;
-          const inner = maxHi > 0 ? explainer.highlightText(sp, article.id, maxHi) : escapeHtml(sp);
+          const inner = formatInlineBold(maxHi > 0 ? explainer.highlightText(sp, article.id, maxHi) : escapeHtml(sp));
           blocks.push(`<p class="reader-prose-p ${isLead ? 'reader-lead' : ''}">${inner}</p>`);
           bodyParaCount++;
         }

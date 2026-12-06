@@ -15,6 +15,7 @@ import datetime
 import email.utils
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -213,9 +214,38 @@ _TAIL_STOP_PATTERNS = (
 )
 
 
+class _SafeTextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "br":
+            self.parts.append(" ")
+
+
+def _strip_tags_safe(raw):
+    """Strip HTML tags with stdlib HTMLParser so escaped '<'/'>' inside attributes never leak href fragments."""
+    if not raw:
+        return ""
+    no_comments = re.sub(r"<!--[\s\S]*?-->", " ", raw)
+    parser = _SafeTextExtractor()
+    try:
+        parser.feed(no_comments)
+        parser.close()
+        txt = "".join(parser.parts)
+    except Exception:
+        txt = html.unescape(re.sub(r"<[^>]+>", " ", no_comments))
+    # Extra defensive sweep in case a site shipped broken unclosed tag attributes
+    txt = re.sub(r'\[\d[\d,]*\s*(?:articles?|篇文章)\]\s*"?\s*href="[^"]*"[^>]*>', "", txt, flags=re.I)
+    return txt
+
+
 def _clean_paragraph_text(raw):
-    t = html.unescape(re.sub(r"<!--[\s\S]*?-->", " ", raw or ""))
-    t = re.sub(r"<[^>]+>", "", t)
+    t = _strip_tags_safe(raw)
     t = t.replace("-->", "").replace("<!--", "")
     t = re.sub(r"^(?:关闭窗口|關閉視窗)\s*", "", t)
     t = re.sub(r"\s+", " ", t).strip()
@@ -266,6 +296,12 @@ def html_to_paragraphs(raw_html, title_hint=""):
         # Stop at comments / next-article promo tail
         if len(ps) >= 2 and any(re.search(pat, t, re.I) for pat in _TAIL_STOP_PATTERNS):
             break
+        # Drop site navigation bars packed with '|' separators (e.g. ChinaNews province bar "各地 安徽|北京|...")
+        if t.count("|") >= 5 or t.startswith("各地 "):
+            continue
+        # Drop bare URL-only embed quotes (e.g. Twitter embed "> https://t.co/...")
+        if re.match(r"^https?://\S+$", t) or re.match(r"^https?://\S+\s+\d{4}", t):
+            continue
         # Drop standalone timestamp lines or pure UI labels
         if re.match(r"^\d{4}[-/年]\d{1,2}[-/月]\d{1,2}", t) and len(t) <= 28:
             continue
@@ -1485,7 +1521,17 @@ def translate_full_article_to_zh(article, cfg):
             )
         part = call_llm_text(sys_prompt, user_prompt, cfg, max_tokens=4096)
         if part:
-            translated_parts.append(part.strip())
+            # Strip any accidental prompt echo from free models on very short inputs
+            cleaned_paras = []
+            for seg in re.split(r"\n{2,}", part.strip()):
+                s = seg.strip()
+                if not s:
+                    continue
+                if any(echo in s for echo in ("【铁律】", "严禁缩写", "严禁省略任何段落", "不要输出文章总标题")):
+                    continue
+                cleaned_paras.append(s)
+            if cleaned_paras:
+                translated_parts.append("\n\n".join(cleaned_paras))
         if ci + 1 < len(chunks):
             time.sleep(0.3)
     return "\n\n".join(translated_parts).strip()
