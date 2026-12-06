@@ -1073,10 +1073,13 @@ def fetch_markets():
 
 
 def fetch_earth_snapshot():
-    snapshot = {"wildfires": [], "volcanoes": [], "storms": [], "earthquakes": []}
+    snapshot = {"wildfires": [], "volcanoes": [], "storms": [], "floods": [], "earthquakes": []}
+    now_dt = datetime.datetime.now(datetime.timezone.utc)
+
+    # 1. NASA EONET (Wildfires, Severe Storms, Volcanoes)
     try:
         eonet = json.loads(
-            http_get("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=65", timeout=14).decode("utf-8")
+            http_get("https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=90", timeout=14, accept="application/json, */*").decode("utf-8")
         )
         for ev in eonet.get("events", []):
             cats = [c.get("id") for c in ev.get("categories", [])]
@@ -1093,26 +1096,106 @@ def fetch_earth_snapshot():
                 "lon": round(float(coords[0]), 2),
                 "lat": round(float(coords[1]), 2),
                 "date": (geoms[-1].get("date") or "")[:10],
+                "source": "NASA EONET",
             }
             if "wildfires" in cats:
                 # Filter out routine US Forest Service prescribed/controlled burns (not disasters)
                 if "prescribed" in low_title or "controlled burn" in low_title or re.search(r"\brx\b", low_title):
                     continue
-                snapshot["wildfires"].append(item)
+                if len(snapshot["wildfires"]) < 24:
+                    snapshot["wildfires"].append(item)
             elif "volcanoes" in cats:
-                snapshot["volcanoes"].append(item)
+                if len(snapshot["volcanoes"]) < 10:
+                    snapshot["volcanoes"].append(item)
             elif "severeStorms" in cats:
                 snapshot["storms"].append(item)
     except Exception as e:
         print(f"[WARN] NASA EONET fetch failed: {e}", file=sys.stderr)
 
+    # 2. GDACS (UN/EU Global Disaster Alert: Typhoons/Tropical Cyclones, Floods, Volcanoes)
+    try:
+        gdacs_url = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC,FL,VO&alertlevel=Green;Orange;Red"
+        gdacs = json.loads(http_get(gdacs_url, timeout=14, accept="application/json, */*").decode("utf-8", "ignore"))
+        alert_rank = {"Red": 3, "Orange": 2, "Green": 1}
+        alert_zh = {"Red": "红警", "Orange": "橙警", "Green": "监测"}
+        seen_storm = {s["title"].lower()[:24] for s in snapshot["storms"]}
+        seen_volc = {v["title"].lower()[:20] for v in snapshot["volcanoes"]}
+        flood_candidates = []
+        storm_candidates = []
+
+        for feat in gdacs.get("features", []):
+            props = feat.get("properties") or {}
+            coords = (feat.get("geometry") or {}).get("coordinates") or []
+            if len(coords) < 2 or not isinstance(coords[0], (int, float)):
+                continue
+            etype = props.get("eventtype")
+            lvl = props.get("alertlevel") or "Green"
+            name = re.sub(r"\s+", " ", (props.get("name") or "").strip())
+            country = (props.get("country") or "").strip()
+            from_date = (props.get("fromdate") or "")[:10]
+            to_date = (props.get("todate") or from_date)[:10]
+
+            # Keep recent events (last 25 days) or high-alert active events
+            age_days = 0
+            try:
+                ref_dt = datetime.datetime.strptime(to_date or from_date, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+                age_days = (now_dt - ref_dt).days
+            except Exception:
+                age_days = 0
+            max_age = 60 if etype == "VO" else 25
+            if age_days > max_age and lvl == "Green":
+                continue
+
+            badge = alert_zh.get(lvl, "监测")
+            label = f"[{badge}] {name}" + (f" ({country})" if country and country.lower() not in name.lower() else "")
+            item = {
+                "title": label,
+                "alert": lvl,
+                "lon": round(float(coords[0]), 2),
+                "lat": round(float(coords[1]), 2),
+                "date": from_date,
+                "source": "GDACS",
+            }
+            if etype == "TC":
+                key = name.lower()[:24]
+                if key not in seen_storm:
+                    seen_storm.add(key)
+                    storm_candidates.append((alert_rank.get(lvl, 1), to_date, item))
+            elif etype == "FL":
+                flood_candidates.append((alert_rank.get(lvl, 1), to_date, item))
+            elif etype == "VO":
+                key = name.lower()[:20]
+                if key not in seen_volc and len(snapshot["volcanoes"]) < 10:
+                    seen_volc.add(key)
+                    snapshot["volcanoes"].append(item)
+
+        storm_candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        for _, _, it in storm_candidates:
+            if len(snapshot["storms"]) >= 12:
+                break
+            snapshot["storms"].append(it)
+
+        flood_candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        seen_fl_country = set()
+        for _, _, it in flood_candidates:
+            ck = it["title"].split("in ")[-1][:18].lower()
+            if ck in seen_fl_country and it.get("alert") == "Green":
+                continue
+            seen_fl_country.add(ck)
+            snapshot["floods"].append(it)
+            if len(snapshot["floods"]) >= 14:
+                break
+    except Exception as e:
+        print(f"[WARN] GDACS fetch failed: {e}", file=sys.stderr)
+
+    # 3. USGS M4.5+ Earthquakes (past 24h)
     try:
         usgs = json.loads(
             http_get(
-                "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", timeout=14
+                "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", timeout=14, accept="application/json, */*"
             ).decode("utf-8")
         )
-        for f in usgs.get("features", [])[:35]:
+        for f in usgs.get("features", [])[:25]:
             coords = f.get("geometry", {}).get("coordinates", [])
             props = f.get("properties", {})
             if len(coords) >= 2:
@@ -1122,6 +1205,7 @@ def fetch_earth_snapshot():
                         "mag": props.get("mag"),
                         "lon": round(float(coords[0]), 2),
                         "lat": round(float(coords[1]), 2),
+                        "source": "USGS",
                     }
                 )
     except Exception as e:
@@ -1728,7 +1812,8 @@ def main():
     print(
         f"[INFO] Earth snapshot: fires={len(earth_snapshot['wildfires'])}, "
         f"volcanoes={len(earth_snapshot['volcanoes'])}, "
-        f"storms={len(earth_snapshot['storms'])}, quakes={len(earth_snapshot['earthquakes'])}"
+        f"storms={len(earth_snapshot['storms'])}, floods={len(earth_snapshot['floods'])}, "
+        f"quakes={len(earth_snapshot['earthquakes'])}"
     )
 
     cfg = detect_llm_config()

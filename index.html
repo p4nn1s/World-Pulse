@@ -220,13 +220,44 @@
         </div>
         <div class="globe-stage-box">
           <canvas id="globe-canvas"></canvas>
+          <div class="globe-hint-pill">双指捏合 / 滚轮放大 · 点击圆点看详情</div>
+          <div class="globe-zoom-controls" aria-label="地球缩放控制">
+            <button class="globe-zoom-btn" id="btn-globe-zoom-in" title="放大" aria-label="放大">＋</button>
+            <span class="globe-zoom-readout" id="globe-zoom-readout">1.0×</span>
+            <button class="globe-zoom-btn" id="btn-globe-zoom-out" title="缩小" aria-label="缩小">－</button>
+            <button class="globe-zoom-btn globe-zoom-reset" id="btn-globe-reset" title="重置视角" aria-label="重置视角">↺</button>
+          </div>
           <div class="globe-pin-popup hidden" id="globe-pin-popup"></div>
         </div>
-        <div class="layer-pills" id="layer-pills">
-          <button class="layer-pill active" data-layer="news"><span class="dot dot-news"></span>情报点 <span id="cnt-news">0</span></button>
-          <button class="layer-pill active" data-layer="wildfires"><span class="dot dot-fire"></span>自然野火 <span id="cnt-fires">0</span></button>
-          <button class="layer-pill active" data-layer="storms"><span class="dot dot-storm"></span>风暴 <span id="cnt-storms">0</span></button>
-          <button class="layer-pill active" data-layer="earthquakes"><span class="dot dot-quake"></span>地震 <span id="cnt-quakes">0</span></button>
+
+        <!-- Clear Color Legend for News Dots (clickable to filter by category) -->
+        <div class="globe-legend-box">
+          <div class="globe-legend-header">
+            <span class="globe-legend-title">情报圆点颜色（轻点可单选筛选）</span>
+            <span class="globe-legend-sub">虚圈 = 未证实前哨</span>
+          </div>
+          <div class="news-cat-legend" id="globe-cat-legend">
+            <button class="cat-legend-chip" data-news-cat="military"><span class="gdot gdot-military"></span>军事</button>
+            <button class="cat-legend-chip" data-news-cat="politics"><span class="gdot gdot-politics"></span>政治</button>
+            <button class="cat-legend-chip" data-news-cat="finance"><span class="gdot gdot-finance"></span>金融</button>
+            <button class="cat-legend-chip" data-news-cat="gaming"><span class="gdot gdot-gaming"></span>游戏</button>
+            <button class="cat-legend-chip" data-news-cat="entertainment"><span class="gdot gdot-entertainment"></span>科娱</button>
+          </div>
+        </div>
+
+        <!-- Distinct-Shape Disaster & Layer Toggles -->
+        <div class="globe-legend-box">
+          <div class="globe-legend-header">
+            <span class="globe-legend-title">实时灾害与图层开关（不同形状区分）</span>
+          </div>
+          <div class="layer-pills" id="layer-pills">
+            <button class="layer-pill active" data-layer="news"><span class="sym-dot">●</span>情报 <span id="cnt-news">0</span></button>
+            <button class="layer-pill active" data-layer="earthquakes"><span class="sym-quake">◎</span>地震 <span id="cnt-quakes">0</span></button>
+            <button class="layer-pill active" data-layer="storms"><span class="sym-storm">◌</span>台风/风暴 <span id="cnt-storms">0</span></button>
+            <button class="layer-pill active" data-layer="wildfires"><span class="sym-fire">▲</span>野火 <span id="cnt-fires">0</span></button>
+            <button class="layer-pill active" data-layer="floods"><span class="sym-flood">▼</span>洪水 <span id="cnt-floods">0</span></button>
+            <button class="layer-pill active" data-layer="volcanoes"><span class="sym-volc">◆</span>火山 <span id="cnt-volcanoes">0</span></button>
+          </div>
         </div>
       </div>
     </div>

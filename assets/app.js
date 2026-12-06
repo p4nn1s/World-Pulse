@@ -1144,7 +1144,23 @@
   function bindGlobeSheet() {
     const backdrop = document.getElementById('globe-backdrop');
     const popup = document.getElementById('globe-pin-popup');
+    const zoomReadout = document.getElementById('globe-zoom-readout');
     let latestIss = null;
+    let activeNewsCatFilter = null;
+
+    const PIN_TAG_META = {
+      military: { label: '● 军事情报', color: '#ef5350' },
+      politics: { label: '● 政治情报', color: '#5b9bff' },
+      finance: { label: '● 金融情报', color: '#e6c25a' },
+      gaming: { label: '● 游戏情报', color: '#3dd68c' },
+      entertainment: { label: '● 科娱情报', color: '#c084fc' },
+      earthquakes: { label: '◎ 地震监测', color: '#ff3d9a' },
+      storms: { label: '◌ 台风 / 强风暴', color: '#22d3ee' },
+      wildfires: { label: '▲ 自然野火', color: '#ff6b2b' },
+      floods: { label: '▼ 洪水预警', color: '#38bdf8' },
+      volcanoes: { label: '◆ 火山喷发', color: '#ff2e4c' },
+      iss: { label: '✦ 国际空间站', color: '#67e8f9' },
+    };
 
     async function ensureGlobe() {
       if (state.globeInitialized) {
@@ -1156,23 +1172,41 @@
       if (typeof TacticalGlobe !== 'function' || !canvas) return;
 
       state.globe = new TacticalGlobe(canvas, {
+        onZoomChange: (z) => {
+          if (zoomReadout) zoomReadout.textContent = `${z.toFixed(1)}×`;
+        },
         onMarkerTap: (pin) => {
           if (!pin) {
             popup.classList.add('hidden');
             return;
           }
           popup.classList.remove('hidden');
+          const tagMeta = PIN_TAG_META[pin.layer === 'news' ? pin.category : pin.layer] || { label: '全球事件', color: '#cbd5e1' };
+          const subRight = pin.isUnverified
+            ? '未证实前哨'
+            : pin.subtitle || (pin.date ? `${pin.source || ''} · ${pin.date}`.replace(/^ · /, '') : (pin.source || ''));
+
           if (pin.layer === 'news' && pin.articleId) {
             popup.innerHTML = `
+              <div class="globe-pin-tag-row">
+                <span class="globe-pin-tag" style="color:${tagMeta.color}">${escapeHtml(tagMeta.label)}</span>
+                <span class="globe-pin-sub">${escapeHtml(subRight)}</span>
+              </div>
               <div class="globe-pin-title">${escapeHtml(pin.title)}</div>
-              <button class="globe-pin-btn" id="btn-globe-read-art">打开深度解读</button>
+              <button class="globe-pin-btn" id="btn-globe-read-art">打开完整中文解读</button>
             `;
             document.getElementById('btn-globe-read-art')?.addEventListener('click', () => {
               closeSheet(backdrop);
               openReaderById(pin.articleId);
             });
           } else {
-            popup.innerHTML = `<div class="globe-pin-title">${escapeHtml(pin.title)}</div>`;
+            popup.innerHTML = `
+              <div class="globe-pin-tag-row">
+                <span class="globe-pin-tag" style="color:${tagMeta.color}">${escapeHtml(tagMeta.label)}</span>
+                <span class="globe-pin-sub">${escapeHtml(subRight)}</span>
+              </div>
+              <div class="globe-pin-title">${escapeHtml(pin.title)}</div>
+            `;
           }
         },
       });
@@ -1181,22 +1215,64 @@
       const newsPins = (state.briefing.articles || []).map((a) => ({
         layer: 'news',
         category: a.category,
+        isUnverified: Boolean(a.is_unverified),
+        source: a.source,
         lat: a.lat,
         lon: a.lon,
         title: `${a.region_zh} · ${a.title_zh || a.title_en}`,
         articleId: a.id,
       }));
-      const firePins = (snap.wildfires || []).map((w) => ({ layer: 'wildfires', lat: w.lat, lon: w.lon, title: `自然野火 · ${w.title}` }));
-      const stormPins = (snap.storms || []).map((s) => ({ layer: 'storms', lat: s.lat, lon: s.lon, title: `风暴 · ${s.title}` }));
-      const quakePins = (snap.earthquakes || []).map((q) => ({ layer: 'earthquakes', lat: q.lat, lon: q.lon, title: `地震 · ${q.title}` }));
+      const quakePins = (snap.earthquakes || []).map((q) => ({
+        layer: 'earthquakes',
+        mag: q.mag,
+        source: q.source || 'USGS',
+        lat: q.lat,
+        lon: q.lon,
+        title: q.title,
+      }));
+      const stormPins = (snap.storms || []).map((s) => ({
+        layer: 'storms',
+        date: s.date,
+        source: s.source || 'GDACS',
+        lat: s.lat,
+        lon: s.lon,
+        title: s.title,
+      }));
+      const firePins = (snap.wildfires || []).map((w) => ({
+        layer: 'wildfires',
+        date: w.date,
+        source: w.source || 'NASA EONET',
+        lat: w.lat,
+        lon: w.lon,
+        title: w.title,
+      }));
+      const floodPins = (snap.floods || []).map((fl) => ({
+        layer: 'floods',
+        date: fl.date,
+        source: fl.source || 'GDACS',
+        lat: fl.lat,
+        lon: fl.lon,
+        title: fl.title,
+      }));
+      const volcPins = (snap.volcanoes || []).map((v) => ({
+        layer: 'volcanoes',
+        date: v.date,
+        source: v.source || 'GDACS',
+        lat: v.lat,
+        lon: v.lon,
+        title: v.title,
+      }));
 
-      document.getElementById('cnt-news').textContent = newsPins.length;
-      document.getElementById('cnt-fires').textContent = firePins.length;
-      document.getElementById('cnt-storms').textContent = stormPins.length;
-      document.getElementById('cnt-quakes').textContent = quakePins.length;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('cnt-news', newsPins.length);
+      setText('cnt-quakes', quakePins.length);
+      setText('cnt-storms', stormPins.length);
+      setText('cnt-fires', firePins.length);
+      setText('cnt-floods', floodPins.length);
+      setText('cnt-volcanoes', volcPins.length);
 
-      state.globe.setVisibleLayers(new Set(['news', 'wildfires', 'storms', 'earthquakes']));
-      state.globe.setMarkers([...newsPins, ...firePins, ...stormPins, ...quakePins]);
+      state.globe.setVisibleLayers(new Set(['news', 'earthquakes', 'storms', 'wildfires', 'floods', 'volcanoes']));
+      state.globe.setMarkers([...newsPins, ...quakePins, ...stormPins, ...firePins, ...floodPins, ...volcPins]);
       fetchISS();
       state.issTimer = setInterval(fetchISS, 12000);
     }
@@ -1227,7 +1303,36 @@
       if (e.target === backdrop) closeSheet(backdrop);
     });
     document.getElementById('btn-locate-iss')?.addEventListener('click', () => {
-      if (latestIss) state.globe?.flyTo(latestIss.lat, latestIss.lon);
+      if (latestIss) state.globe?.flyTo(latestIss.lat, latestIss.lon, 1.8);
+    });
+    document.getElementById('btn-globe-zoom-in')?.addEventListener('click', () => state.globe?.zoomIn());
+    document.getElementById('btn-globe-zoom-out')?.addEventListener('click', () => state.globe?.zoomOut());
+    document.getElementById('btn-globe-reset')?.addEventListener('click', () => {
+      activeNewsCatFilter = null;
+      document.querySelectorAll('#globe-cat-legend .cat-legend-chip').forEach((c) => c.classList.remove('active'));
+      state.globe?.setActiveNewsCategory(null);
+      state.globe?.resetView();
+    });
+
+    document.querySelectorAll('#globe-cat-legend .cat-legend-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const cat = chip.dataset.newsCat;
+        if (activeNewsCatFilter === cat) {
+          activeNewsCatFilter = null;
+          chip.classList.remove('active');
+        } else {
+          activeNewsCatFilter = cat;
+          document.querySelectorAll('#globe-cat-legend .cat-legend-chip').forEach((c) =>
+            c.classList.toggle('active', c === chip)
+          );
+          // Ensure news layer is enabled when user clicks a news category filter
+          const newsPill = document.querySelector('#layer-pills .layer-pill[data-layer="news"]');
+          if (newsPill && !newsPill.classList.contains('active')) {
+            newsPill.click();
+          }
+        }
+        state.globe?.setActiveNewsCategory(activeNewsCatFilter);
+      });
     });
 
     document.querySelectorAll('#layer-pills .layer-pill').forEach((pill) => {

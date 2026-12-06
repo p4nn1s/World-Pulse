@@ -91,240 +91,480 @@
         "title": "Wildfire Dugger, Cleburne, Alabama",
         "lon": -85.57,
         "lat": 33.88,
-        "date": "2026-11-25"
+        "date": "2026-11-25",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Bagley, Lafayette, Mississippi",
         "lon": -89.41,
         "lat": 34.48,
-        "date": "2026-11-24"
+        "date": "2026-11-24",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Little Ridge, Highland, Virginia",
         "lon": -79.79,
         "lat": 38.31,
-        "date": "2026-11-21"
+        "date": "2026-11-21",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire White Oak Flat, Alleghany, Virginia",
         "lon": -79.86,
         "lat": 37.84,
-        "date": "2026-11-20"
+        "date": "2026-11-20",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
         "lon": -82.8,
         "lat": 36.36,
-        "date": "2026-11-18"
+        "date": "2026-11-18",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Range 47, Forrest, Mississippi",
         "lon": -89.16,
         "lat": 31.1,
-        "date": "2026-11-13"
+        "date": "2026-11-13",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire 201W, Perry, Mississippi",
         "lon": -89.08,
         "lat": 31.12,
-        "date": "2026-11-13"
+        "date": "2026-11-13",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Red Hill, Perry, Mississippi",
         "lon": -89.06,
         "lat": 31.13,
-        "date": "2026-11-12"
+        "date": "2026-11-12",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire FOOT CREEK, Johnson, Wyoming",
         "lon": -106.93,
         "lat": 44.32,
-        "date": "2026-11-05"
+        "date": "2026-11-05",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Wild River, Coos, New Hampshire",
         "lon": -71.03,
         "lat": 44.33,
-        "date": "2026-11-02"
+        "date": "2026-11-02",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire South Tank Trail, Perry, Mississippi",
         "lon": -89.1,
         "lat": 31.09,
-        "date": "2026-10-28"
+        "date": "2026-10-28",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Range  47B, Forrest, Mississippi",
         "lon": -89.16,
         "lat": 31.1,
-        "date": "2026-10-24"
+        "date": "2026-10-24",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire BEE HAVEN (2) (24-06), Hamilton, Florida",
         "lon": -82.86,
         "lat": 30.5,
-        "date": "2026-10-22"
+        "date": "2026-10-22",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Bras, Sanders, Montana",
         "lon": -114.59,
         "lat": 47.28,
-        "date": "2026-10-17"
+        "date": "2026-10-17",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire COOLEY, Mendocino, California",
         "lon": -123.19,
         "lat": 38.82,
-        "date": "2026-10-16"
+        "date": "2026-10-16",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire NORTE, Orange, California",
         "lon": -117.63,
         "lat": 33.48,
-        "date": "2026-10-16"
+        "date": "2026-10-16",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire HENDERSON, San Diego, California",
         "lon": -117.41,
         "lat": 33.34,
-        "date": "2026-10-15"
+        "date": "2026-10-15",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Buckhorn 2, Cassia, Idaho",
         "lon": -114.1,
         "lat": 42.34,
-        "date": "2026-10-10"
+        "date": "2026-10-10",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire PK, Sheridan, Wyoming",
         "lon": -107.22,
         "lat": 44.75,
-        "date": "2026-10-09"
+        "date": "2026-10-09",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire CYRUS, Kern, California",
         "lon": -118.42,
         "lat": 35.7,
-        "date": "2026-10-09"
+        "date": "2026-10-09",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Craig Lake 1, Baraga, Michigan",
         "lon": -88.17,
         "lat": 46.63,
-        "date": "2026-10-08"
+        "date": "2026-10-08",
+        "source": "NASA EONET"
       },
       {
         "title": "Wildfire Jones, Elko, Nevada",
         "lon": -115.21,
         "lat": 41.02,
-        "date": "2026-10-05"
+        "date": "2026-10-05",
+        "source": "NASA EONET"
+      },
+      {
+        "title": "Wildfire BOUQUET, Los Angeles, California",
+        "lon": -118.4,
+        "lat": 34.56,
+        "date": "2026-10-03",
+        "source": "NASA EONET"
+      },
+      {
+        "title": "Wildfire Bull, Washoe, Nevada",
+        "lon": -119.99,
+        "lat": 39.54,
+        "date": "2026-10-02",
+        "source": "NASA EONET"
       }
     ],
-    "volcanoes": [],
+    "volcanoes": [
+      {
+        "title": "[监测] Eruption Mayon (Philippines)",
+        "alert": "Green",
+        "lon": 123.69,
+        "lat": 13.26,
+        "date": "2026-10-30",
+        "source": "GDACS"
+      }
+    ],
     "storms": [
       {
         "title": "Tropical Cyclone Xavier",
         "lon": 169.0,
         "lat": -11.0,
-        "date": "2026-12-05"
+        "date": "2026-12-05",
+        "source": "NASA EONET"
       },
       {
         "title": "Tropical Cyclone Bertrand",
-        "lon": 86.3,
-        "lat": -5.0,
-        "date": "2026-12-05"
+        "lon": 85.5,
+        "lat": -5.2,
+        "date": "2026-12-05",
+        "source": "NASA EONET"
+      },
+      {
+        "title": "[红警] Tropical Cyclone MURASU-26 (India)",
+        "alert": "Red",
+        "lon": 80.2,
+        "lat": 15.8,
+        "date": "2026-11-01",
+        "source": "GDACS"
+      },
+      {
+        "title": "[红警] Tropical Cyclone ARNAB-26 (India)",
+        "alert": "Red",
+        "lon": 81.8,
+        "lat": 16.4,
+        "date": "2026-10-26",
+        "source": "GDACS"
+      },
+      {
+        "title": "[红警] Tropical Cyclone CHAMPI-26 (Philippines, Guam, Northern Mariana Islands, Japan, China, South Korea)",
+        "alert": "Red",
+        "lon": 127.4,
+        "lat": 31.2,
+        "date": "2026-10-14",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Tropical Cyclone XAVIER-26 (Solomon Islands)",
+        "alert": "Green",
+        "lon": 169.0,
+        "lat": -11.0,
+        "date": "2026-12-03",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Tropical Cyclone 03-20262027-27",
+        "alert": "Green",
+        "lon": 78.29,
+        "lat": -9.35,
+        "date": "2026-11-24",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Tropical Cyclone AKVAN-26 (India)",
+        "alert": "Green",
+        "lon": 84.7,
+        "lat": 17.2,
+        "date": "2026-11-16",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Tropical Cyclone PENA-26",
+        "alert": "Green",
+        "lon": -173.4,
+        "lat": 9.8,
+        "date": "2026-11-06",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Tropical Cyclone CEMPAKA-26 (Japan)",
+        "alert": "Green",
+        "lon": 154.1,
+        "lat": 30.2,
+        "date": "2026-11-06",
+        "source": "GDACS"
+      }
+    ],
+    "floods": [
+      {
+        "title": "[监测] Flood in Indonesia",
+        "alert": "Green",
+        "lon": 103.92,
+        "lat": -4.57,
+        "date": "2026-12-07",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Türkiye",
+        "alert": "Green",
+        "lon": 35.95,
+        "lat": 36.21,
+        "date": "2026-11-16",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Iraq",
+        "alert": "Green",
+        "lon": 44.4,
+        "lat": 35.47,
+        "date": "2026-12-02",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in United States",
+        "alert": "Green",
+        "lon": -111.95,
+        "lat": 33.83,
+        "date": "2026-11-17",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Paraguay",
+        "alert": "Green",
+        "lon": -57.63,
+        "lat": -25.28,
+        "date": "2026-11-27",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Argentina",
+        "alert": "Green",
+        "lon": -68.14,
+        "lat": -38.83,
+        "date": "2026-11-26",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Mexico",
+        "alert": "Green",
+        "lon": -98.87,
+        "lat": 19.21,
+        "date": "2026-11-30",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Peru",
+        "alert": "Green",
+        "lon": -76.83,
+        "lat": -7.0,
+        "date": "2026-10-26",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Philippines",
+        "alert": "Green",
+        "lon": 121.12,
+        "lat": 14.55,
+        "date": "2026-11-29",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Lebanon",
+        "alert": "Green",
+        "lon": 35.87,
+        "lat": 34.45,
+        "date": "2026-11-29",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Thailand",
+        "alert": "Green",
+        "lon": 98.86,
+        "lat": 8.53,
+        "date": "2026-11-22",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Malaysia",
+        "alert": "Green",
+        "lon": 101.25,
+        "lat": 3.33,
+        "date": "2026-10-15",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Vietnam",
+        "alert": "Green",
+        "lon": 108.64,
+        "lat": 14.02,
+        "date": "2026-11-27",
+        "source": "GDACS"
+      },
+      {
+        "title": "[监测] Flood in Colombia",
+        "alert": "Green",
+        "lon": -72.83,
+        "lat": 5.63,
+        "date": "2026-11-18",
+        "source": "GDACS"
       }
     ],
     "earthquakes": [
       {
+        "title": "M4.7 88 km NW of Campo Verde, Peru",
+        "mag": 4.7,
+        "lon": -75.46,
+        "lat": -8.01,
+        "source": "USGS"
+      },
+      {
         "title": "M4.6 103 km NNE of Tatsugō, Japan",
         "mag": 4.6,
         "lon": 129.99,
-        "lat": 29.31
+        "lat": 29.31,
+        "source": "USGS"
       },
       {
         "title": "M4.8 south of the Kermadec Islands",
         "mag": 4.8,
         "lon": -178.24,
-        "lat": -32.32
+        "lat": -32.32,
+        "source": "USGS"
       },
       {
         "title": "M4.5 83 km SSE of Mil’kovo, Russia",
         "mag": 4.5,
         "lon": 159.27,
-        "lat": 54.05
+        "lat": 54.05,
+        "source": "USGS"
       },
       {
         "title": "M4.9 96 km SE of Ozernovskiy, Russia",
         "mag": 4.9,
         "lon": 157.58,
-        "lat": 50.96
+        "lat": 50.96,
+        "source": "USGS"
       },
       {
         "title": "M4.8 237 km SSE of Sarangani, Philippines",
         "mag": 4.8,
         "lon": 126.27,
-        "lat": 3.42
+        "lat": 3.42,
+        "source": "USGS"
       },
       {
         "title": "M4.6 55 km NNE of Tocopilla, Chile",
         "mag": 4.6,
         "lon": -70.07,
-        "lat": -21.61
+        "lat": -21.61,
+        "source": "USGS"
       },
       {
         "title": "M4.7 40 km SSE of San Mateo del Mar, Mexico",
         "mag": 4.7,
         "lon": -94.86,
-        "lat": 15.86
+        "lat": 15.86,
+        "source": "USGS"
       },
       {
         "title": "M4.7 South Sandwich Islands region",
         "mag": 4.7,
         "lon": -26.13,
-        "lat": -58.02
+        "lat": -58.02,
+        "source": "USGS"
       },
       {
         "title": "M4.5 23 km W of Palora, Ecuador",
         "mag": 4.5,
         "lon": -78.17,
-        "lat": -1.72
+        "lat": -1.72,
+        "source": "USGS"
       },
       {
         "title": "M4.5 237 km WSW of Adak, Alaska",
         "mag": 4.5,
         "lon": 180.0,
-        "lat": 51.47
+        "lat": 51.47,
+        "source": "USGS"
       },
       {
         "title": "M4.5 131 km S of Severo-Kuril’sk, Russia",
         "mag": 4.5,
         "lon": 156.1,
-        "lat": 49.49
+        "lat": 49.49,
+        "source": "USGS"
       },
       {
         "title": "M6.1 southern East Pacific Rise",
         "mag": 6.1,
         "lon": -124.37,
-        "lat": -56.09
+        "lat": -56.09,
+        "source": "USGS"
       },
       {
         "title": "M4.9 77 km ESE of Pangai, Tonga",
         "mag": 4.9,
         "lon": -173.72,
-        "lat": -20.17
+        "lat": -20.17,
+        "source": "USGS"
       },
       {
         "title": "M4.7 232 km E of Lospalos, Timor Leste",
         "mag": 4.7,
         "lon": 129.09,
-        "lat": -8.21
-      },
-      {
-        "title": "M4.5 77 km SSW of Severo-Kuril’sk, Russia",
-        "mag": 4.5,
-        "lon": 155.9,
-        "lat": 49.99
+        "lat": -8.21,
+        "source": "USGS"
       }
     ]
   },

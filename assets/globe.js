@@ -1,26 +1,44 @@
 /**
  * Self-contained 60fps Orthographic 3D Tactical Globe on HTML5 Canvas
- * Zero CDN dependencies — smooth touch drag, inertia, live ISS & pulsing event pins
+ * - Smooth pinch-to-zoom (touch) + mouse wheel zoom + programmatic zoomIn/zoomOut/reset
+ * - Deterministic golden-angle anti-clumping spiral for co-located pins
+ * - Crisp, compact markers with distinct shapes & non-colliding colors per layer/category
+ * - Live ISS telemetry & optional per-category news filtering
  */
 class TacticalGlobe {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.onMarkerTap = options.onMarkerTap || (() => {});
+    this.onZoomChange = options.onZoomChange || (() => {});
 
-    // Center view over East Asia / Eurasia initially (like user's screenshot)
-    this.rotLon = 104;
-    this.rotLat = 26;
+    // Center view over East Asia / Eurasia initially
+    this.defaultRotLon = 104;
+    this.defaultRotLat = 26;
+    this.rotLon = this.defaultRotLon;
+    this.rotLat = this.defaultRotLat;
     this.velLon = 0;
     this.velLat = 0;
     this.targetRot = null;
 
+    // Zoom state (1.0x .. 3.2x)
+    this.minZoom = 1.0;
+    this.maxZoom = 3.2;
+    this.zoom = 1.0;
+    this.targetZoom = 1.0;
+    this._lastReportedZoom = '1.0';
+
     this.landPolygons = [];
     this.markers = [];
-    this.visibleLayers = new Set(['news', 'wildfires', 'earthquakes']);
+    this.visibleLayers = new Set(['news', 'earthquakes', 'storms', 'wildfires', 'floods', 'volcanoes']);
+    this.activeNewsCategory = null; // null = all categories
+    this.selectedMarker = null;
     this.issPos = null;
 
     this.isDragging = false;
+    this.isPinching = false;
+    this.pinchStartDist = 0;
+    this.pinchStartZoom = 1.0;
     this.dragMoved = false;
     this.lastX = 0;
     this.lastY = 0;
@@ -28,22 +46,44 @@ class TacticalGlobe {
     this.projectedMarkers = [];
 
     this.labels = [
-      { name: '中国', lat: 35.5, lon: 104.0 },
-      { name: '俄罗斯', lat: 61.5, lon: 96.0 },
-      { name: '美国', lat: 39.5, lon: -98.5 },
-      { name: '欧洲', lat: 50.5, lon: 12.0 },
-      { name: '乌克兰', lat: 49.0, lon: 31.5 },
-      { name: '中东', lat: 28.5, lon: 44.5 },
-      { name: '印度', lat: 21.5, lon: 79.0 },
-      { name: '日本', lat: 36.2, lon: 138.2 },
-      { name: '韩国', lat: 36.5, lon: 127.8 },
-      { name: '东南亚', lat: 13.0, lon: 104.5 },
-      { name: '澳大利亚', lat: -25.2, lon: 134.0 },
-      { name: '伊朗', lat: 32.4, lon: 53.6 },
-      { name: '英国', lat: 54.0, lon: -2.0 },
-      { name: '巴西', lat: -14.2, lon: -51.9 },
-      { name: '非洲', lat: 5.0, lon: 20.0 }
+      { name: '中国', lat: 35.5, lon: 104.0, minZ: 1.0 },
+      { name: '台湾', lat: 23.8, lon: 121.0, minZ: 1.35 },
+      { name: '俄罗斯', lat: 61.5, lon: 96.0, minZ: 1.0 },
+      { name: '美国', lat: 39.5, lon: -98.5, minZ: 1.0 },
+      { name: '欧洲', lat: 50.5, lon: 12.0, minZ: 1.0 },
+      { name: '乌克兰', lat: 49.0, lon: 31.5, minZ: 1.1 },
+      { name: '中东', lat: 28.5, lon: 44.5, minZ: 1.0 },
+      { name: '霍尔木兹', lat: 26.6, lon: 56.3, minZ: 1.65 },
+      { name: '红海', lat: 20.0, lon: 38.5, minZ: 1.55 },
+      { name: '印度', lat: 21.5, lon: 79.0, minZ: 1.0 },
+      { name: '日本', lat: 36.2, lon: 138.2, minZ: 1.0 },
+      { name: '韩国', lat: 36.5, lon: 127.8, minZ: 1.35 },
+      { name: '南海', lat: 14.5, lon: 114.5, minZ: 1.45 },
+      { name: '东南亚', lat: 13.0, lon: 103.5, minZ: 1.0 },
+      { name: '澳大利亚', lat: -25.2, lon: 134.0, minZ: 1.0 },
+      { name: '伊朗', lat: 32.4, lon: 53.6, minZ: 1.2 },
+      { name: '英国', lat: 54.0, lon: -2.0, minZ: 1.2 },
+      { name: '法国', lat: 46.8, lon: 2.4, minZ: 1.55 },
+      { name: '巴西', lat: -14.2, lon: -51.9, minZ: 1.0 },
+      { name: '非洲', lat: 5.0, lon: 20.0, minZ: 1.0 }
     ];
+
+    // Distinct, non-colliding palette:
+    // News (solid dots) vs Disasters (unique geometric symbols & distinct hues)
+    this.newsColors = {
+      military: '#ef5350',      // Crimson red
+      politics: '#5b9bff',      // Cobalt blue
+      finance: '#e6c25a',       // Warm gold
+      gaming: '#3dd68c',        // Emerald green
+      entertainment: '#c084fc', // Lavender purple
+    };
+    this.disasterColors = {
+      earthquakes: '#ff3d9a',   // Magenta seismic ripple rings (never yellow!)
+      storms: '#22d3ee',        // Electric cyan typhoon spiral
+      wildfires: '#ff6b2b',     // Vivid flame orange triangle
+      floods: '#38bdf8',        // Ocean blue inverted droplet triangle
+      volcanoes: '#ff2e4c',     // Lava crimson diamond
+    };
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -73,23 +113,83 @@ class TacticalGlobe {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.cx = this.width / 2;
     this.cy = this.height / 2;
-    this.radius = Math.min(this.width, this.height) * 0.44;
+    this.baseRadius = Math.min(this.width, this.height) * 0.44;
+    this.radius = this.baseRadius * this.zoom;
+  }
+
+  /**
+   * Spread co-located or tightly clustered markers along a tiny golden-angle spiral
+   * so overlapping country-centroid pins never fuse into one unclickable blob.
+   */
+  spreadOverlappingMarkers(markers) {
+    const goldenAngle = 2.399963229728653; // ~137.508 deg
+    const buckets = new Map();
+    const out = markers.map((m) => ({ ...m, _dispLat: m.lat, _dispLon: m.lon }));
+
+    for (const m of out) {
+      if (typeof m.lat !== 'number' || typeof m.lon !== 'number') continue;
+      // Group markers within ~1.5 deg grid cells
+      const key = `${Math.round(m.lat / 1.5)}_${Math.round(m.lon / 1.5)}`;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(m);
+    }
+
+    for (const list of buckets.values()) {
+      if (list.length <= 1) continue;
+      for (let i = 0; i < list.length; i++) {
+        if (i === 0) continue;
+        const m = list[i];
+        const angle = i * goldenAngle;
+        const stepDeg = 1.15 * Math.sqrt(i); // compact 1.1°..3.4° cluster
+        const cosLat = Math.max(0.35, Math.cos((m.lat * Math.PI) / 180));
+        m._dispLat = Math.max(-80, Math.min(80, m.lat + Math.sin(angle) * stepDeg));
+        m._dispLon = m.lon + (Math.cos(angle) * stepDeg) / cosLat;
+      }
+    }
+    return out;
   }
 
   setMarkers(markers) {
-    this.markers = markers;
+    this.markers = this.spreadOverlappingMarkers(markers || []);
   }
 
   setVisibleLayers(layerSet) {
     this.visibleLayers = new Set(layerSet);
   }
 
+  setActiveNewsCategory(catOrNull) {
+    this.activeNewsCategory = catOrNull || null;
+  }
+
   setISS(lat, lon) {
     this.issPos = { lat, lon };
   }
 
-  flyTo(lat, lon) {
+  setZoom(nextZoom) {
+    this.targetZoom = Math.max(this.minZoom, Math.min(this.maxZoom, nextZoom));
+    this.lastInteractTime = performance.now();
+  }
+
+  zoomIn() {
+    this.setZoom(this.targetZoom * 1.35);
+  }
+
+  zoomOut() {
+    this.setZoom(this.targetZoom / 1.35);
+  }
+
+  resetView() {
+    this.targetZoom = 1.0;
+    this.selectedMarker = null;
+    this.onMarkerTap(null);
+    this.flyTo(this.defaultRotLat, this.defaultRotLon);
+  }
+
+  flyTo(lat, lon, optionalZoom = null) {
     this.targetRot = { lat: Math.max(-68, Math.min(68, lat)), lon };
+    if (typeof optionalZoom === 'number') {
+      this.targetZoom = Math.max(this.minZoom, Math.min(this.maxZoom, optionalZoom));
+    }
     this.velLon = 0;
     this.velLat = 0;
     this.lastInteractTime = performance.now();
@@ -102,10 +202,26 @@ class TacticalGlobe {
       }
       return { x: e.clientX, y: e.clientY };
     };
+    const getPinchDist = (touches) => {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    };
 
     const onDown = (e) => {
+      if (e.touches && e.touches.length === 2) {
+        this.isPinching = true;
+        this.isDragging = false;
+        this.dragMoved = true;
+        this.pinchStartDist = Math.max(10, getPinchDist(e.touches));
+        this.pinchStartZoom = this.targetZoom;
+        this.targetRot = null;
+        this.lastInteractTime = performance.now();
+        return;
+      }
       const { x, y } = getXY(e);
       this.isDragging = true;
+      this.isPinching = false;
       this.dragMoved = false;
       this.lastX = x;
       this.lastY = y;
@@ -116,22 +232,44 @@ class TacticalGlobe {
     };
 
     const onMove = (e) => {
+      if (e.touches && e.touches.length === 2) {
+        if (!this.isPinching) {
+          this.isPinching = true;
+          this.isDragging = false;
+          this.pinchStartDist = Math.max(10, getPinchDist(e.touches));
+          this.pinchStartZoom = this.targetZoom;
+        }
+        e.preventDefault();
+        const dist = getPinchDist(e.touches);
+        const ratio = dist / this.pinchStartDist;
+        this.targetZoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.pinchStartZoom * ratio));
+        this.dragMoved = true;
+        this.lastInteractTime = performance.now();
+        return;
+      }
       if (!this.isDragging) return;
       const { x, y } = getXY(e);
       const dx = x - this.lastX;
       const dy = y - this.lastY;
-      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) this.dragMoved = true;
-      const sensitivity = 0.34;
+      if (Math.abs(dx) > 2.5 || Math.abs(dy) > 2.5) this.dragMoved = true;
+      // Scale drag sensitivity inversely with zoom so zoomed inspection feels steady
+      const sensitivity = 0.34 / Math.max(1, this.zoom);
       this.rotLon -= dx * sensitivity;
-      this.rotLat = Math.max(-72, Math.min(72, this.rotLat + dy * sensitivity));
-      this.velLon = -dx * sensitivity * 0.65;
-      this.velLat = dy * sensitivity * 0.45;
+      this.rotLat = Math.max(-74, Math.min(74, this.rotLat + dy * sensitivity));
+      this.velLon = -dx * sensitivity * 0.6;
+      this.velLat = dy * sensitivity * 0.4;
       this.lastX = x;
       this.lastY = y;
       this.lastInteractTime = performance.now();
     };
 
     const onUp = (e) => {
+      if (this.isPinching) {
+        if (!e.touches || e.touches.length < 2) {
+          this.isPinching = false;
+        }
+        return;
+      }
       if (!this.isDragging) return;
       this.isDragging = false;
       if (!this.dragMoved) {
@@ -141,18 +279,25 @@ class TacticalGlobe {
       }
     };
 
+    const onWheel = (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+      this.setZoom(this.targetZoom * factor);
+    };
+
     this.canvas.addEventListener('mousedown', onDown);
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
 
     this.canvas.addEventListener('touchstart', onDown, { passive: true });
-    this.canvas.addEventListener('touchmove', onMove, { passive: true });
+    this.canvas.addEventListener('touchmove', onMove, { passive: false });
     this.canvas.addEventListener('touchend', onUp, { passive: true });
+    this.canvas.addEventListener('wheel', onWheel, { passive: false });
   }
 
   handleTap(x, y) {
     let best = null;
-    let bestDist = 26;
+    let bestDist = 18;
     for (const pm of this.projectedMarkers) {
       const d = Math.hypot(pm.x - x, pm.y - y);
       if (d < bestDist) {
@@ -160,9 +305,8 @@ class TacticalGlobe {
         best = pm.marker;
       }
     }
-    if (best) {
-      this.onMarkerTap(best);
-    }
+    this.selectedMarker = best;
+    this.onMarkerTap(best);
   }
 
   project(lat, lon) {
@@ -186,10 +330,10 @@ class TacticalGlobe {
 
   drawGraticule(ctx) {
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.65;
+    const step = this.zoom > 1.7 ? 15 : 30;
 
-    // Parallels
-    for (let lat = -60; lat <= 60; lat += 30) {
+    for (let lat = -60; lat <= 60; lat += step) {
       ctx.beginPath();
       let started = false;
       for (let lon = -180; lon <= 180; lon += 6) {
@@ -204,8 +348,7 @@ class TacticalGlobe {
       ctx.stroke();
     }
 
-    // Meridians
-    for (let lon = -180; lon < 180; lon += 30) {
+    for (let lon = -180; lon < 180; lon += step) {
       ctx.beginPath();
       let started = false;
       for (let lat = -84; lat <= 84; lat += 6) {
@@ -264,57 +407,187 @@ class TacticalGlobe {
   }
 
   drawLabels(ctx) {
-    ctx.font = '500 10.5px -apple-system, "PingFang SC", sans-serif';
+    const fontSize = this.zoom > 1.8 ? 11 : 10;
+    ctx.font = `500 ${fontSize}px -apple-system, "PingFang SC", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     for (const lb of this.labels) {
+      if (this.zoom < (lb.minZ || 1.0)) continue;
       const p = this.project(lb.lat, lb.lon);
-      if (p.z > 0.24) {
-        const alpha = Math.min(0.82, (p.z - 0.2) * 1.35);
+      if (p.z > 0.24 && p.x > -20 && p.x < this.width + 20 && p.y > -20 && p.y < this.height + 20) {
+        const alpha = Math.min(0.76, (p.z - 0.2) * 1.3);
         ctx.fillStyle = `rgba(203, 213, 225, ${alpha.toFixed(2)})`;
         ctx.fillText(lb.name, p.x, p.y);
       }
     }
   }
 
-  drawMarkers(ctx, now) {
-    this.projectedMarkers = [];
-    const pulse = (Math.sin(now / 420) + 1) / 2;
+  _drawDisasterPin(ctx, layer, x, y, pulse, marker) {
+    const color = this.disasterColors[layer] || '#ffffff';
 
-    const colorMap = {
-      military: '#f43f5e',
-      politics: '#38bdf8',
-      finance: '#10b981',
-      entertainment: '#a78bfa',
-      wildfires: '#fb923c',
-      volcanoes: '#ef4444',
-      storms: '#38bdf8',
-      earthquakes: '#eab308'
-    };
+    if (layer === 'earthquakes') {
+      // Magenta seismic ripple concentric rings — unmistakable from any yellow/gold news dot
+      const mag = Number(marker.mag || 4.8);
+      const rCore = mag >= 6.0 ? 3.2 : 2.3;
+      const rWave = rCore + 2.4 + pulse * (mag >= 5.5 ? 4.8 : 3.2);
 
-    for (const m of this.markers) {
-      const layerKey = m.layer === 'news' ? 'news' : m.layer;
-      if (!this.visibleLayers.has(layerKey)) continue;
-      if (typeof m.lat !== 'number' || typeof m.lon !== 'number') continue;
-
-      const p = this.project(m.lat, m.lon);
-      if (p.z <= 0.06) continue;
-
-      const color = colorMap[m.category || m.layer] || '#fbbf24';
-      const baseR = m.layer === 'news' ? 4.3 : 3.2;
-
-      // Glow ring
       ctx.beginPath();
-      ctx.arc(p.x, p.y, baseR + 3 + pulse * 3.8, 0, Math.PI * 2);
-      ctx.fillStyle = color + '33';
-      ctx.fill();
+      ctx.arc(x, y, rWave, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 61, 154, ${(0.68 - pulse * 0.45).toFixed(2)})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
 
-      // Core dot
       ctx.beginPath();
-      ctx.arc(p.x, p.y, baseR, 0, Math.PI * 2);
+      ctx.arc(x, y, rCore + 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 61, 154, 0.55)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(x, y, rCore, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.fill();
+      return;
+    }
+
+    if (layer === 'storms') {
+      // Electric cyan cyclone eye + dual spiral arms
+      const spin = (performance.now() / 700) % (Math.PI * 2);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(spin);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.arc(0, 0, 4.6, 0.2, Math.PI * 0.85);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 4.6, Math.PI + 0.2, Math.PI * 1.85);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.9, 0, Math.PI * 2);
+      ctx.fillStyle = '#e0faff';
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    if (layer === 'wildfires') {
+      // Vivid flame orange upward triangle ▲
+      const s = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s * 0.92, y + s * 0.78);
+      ctx.lineTo(x - s * 0.92, y + s * 0.78);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#091122';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      return;
+    }
+
+    if (layer === 'floods') {
+      // Ocean blue downward droplet triangle ▼
+      const s = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(x, y + s);
+      ctx.lineTo(x + s * 0.9, y - s * 0.75);
+      ctx.lineTo(x - s * 0.9, y - s * 0.75);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#091122';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      return;
+    }
+
+    if (layer === 'volcanoes') {
+      // Lava crimson diamond with hot white center ◆
+      const s = 4.4;
+      ctx.beginPath();
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s * 0.85, y);
+      ctx.lineTo(x, y + s);
+      ctx.lineTo(x - s * 0.85, y);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+    }
+  }
+
+  drawMarkers(ctx, now) {
+    this.projectedMarkers = [];
+    const pulse = (Math.sin(now / 450) + 1) / 2;
+    // Slightly compact pins at 1x, crisp & clear when zoomed in
+    const newsR = this.zoom > 1.8 ? 3.2 : 2.75;
+
+    // Draw news pins first, then disasters on top so natural events aren't buried
+    const ordered = [
+      ...this.markers.filter((m) => m.layer === 'news'),
+      ...this.markers.filter((m) => m.layer !== 'news'),
+    ];
+
+    for (const m of ordered) {
+      const layerKey = m.layer === 'news' ? 'news' : m.layer;
+      if (!this.visibleLayers.has(layerKey)) continue;
+      if (layerKey === 'news' && this.activeNewsCategory && m.category !== this.activeNewsCategory) continue;
+
+      const lat = typeof m._dispLat === 'number' ? m._dispLat : m.lat;
+      const lon = typeof m._dispLon === 'number' ? m._dispLon : m.lon;
+      if (typeof lat !== 'number' || typeof lon !== 'number') continue;
+
+      const p = this.project(lat, lon);
+      if (p.z <= 0.06) continue;
+      if (p.x < -12 || p.x > this.width + 12 || p.y < -12 || p.y > this.height + 12) continue;
+
+      if (layerKey === 'news') {
+        const color = this.newsColors[m.category] || '#94a3b8';
+
+        // Subtle soft halo (tight, never a giant overlapping blob)
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, newsR + 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = color + '2b';
+        ctx.fill();
+
+        // Unverified early-signal subtle amber dashed ring
+        if (m.isUnverified) {
+          ctx.save();
+          ctx.setLineDash([2, 2]);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, newsR + 2.6, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(216, 155, 86, 0.8)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Crisp core dot with dark hairline rim so adjacent dots stay distinct
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, newsR, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(8, 14, 28, 0.85)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      } else {
+        this._drawDisasterPin(ctx, layerKey, p.x, p.y, pulse, m);
+      }
+
+      // Highlight ring for currently tapped pin
+      if (this.selectedMarker && this.selectedMarker === m) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 7.5 + pulse * 1.5, 0, Math.PI * 2);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
 
       this.projectedMarkers.push({ x: p.x, y: p.y, marker: m });
     }
@@ -322,21 +595,22 @@ class TacticalGlobe {
     // Draw Live ISS marker on top
     if (this.issPos) {
       const p = this.project(this.issPos.lat, this.issPos.lon);
-      if (p.z > 0.02) {
+      if (p.z > 0.02 && p.x > -20 && p.x < this.width + 20 && p.y > -20 && p.y < this.height + 20) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 8 + pulse * 5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
-        ctx.lineWidth = 1.4;
+        ctx.arc(p.x, p.y, 7 + pulse * 3.5, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(103, 232, 249, 0.55)';
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
 
-        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#67e8f9';
-        ctx.fillText('ISS', p.x, p.y - 12);
+        ctx.fillText('ISS', p.x, p.y - 10);
 
         this.projectedMarkers.push({
           x: p.x,
@@ -355,6 +629,20 @@ class TacticalGlobe {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.width, this.height);
 
+    // Smooth zoom interpolation
+    if (Math.abs(this.targetZoom - this.zoom) > 0.002) {
+      this.zoom += (this.targetZoom - this.zoom) * 0.18;
+      this.radius = this.baseRadius * this.zoom;
+      const zStr = this.zoom.toFixed(1);
+      if (zStr !== this._lastReportedZoom) {
+        this._lastReportedZoom = zStr;
+        this.onZoomChange(this.zoom);
+      }
+    } else if (this.zoom !== this.targetZoom) {
+      this.zoom = this.targetZoom;
+      this.radius = this.baseRadius * this.zoom;
+    }
+
     // Smooth flyTo interpolation
     if (this.targetRot) {
       let dLon = ((this.targetRot.lon - this.rotLon + 540) % 360) - 180;
@@ -364,15 +652,15 @@ class TacticalGlobe {
       if (Math.abs(dLon) < 0.25 && Math.abs(dLat) < 0.25) {
         this.targetRot = null;
       }
-    } else if (!this.isDragging) {
+    } else if (!this.isDragging && !this.isPinching) {
       this.rotLon += this.velLon;
-      this.rotLat = Math.max(-72, Math.min(72, this.rotLat + this.velLat));
+      this.rotLat = Math.max(-74, Math.min(74, this.rotLat + this.velLat));
       this.velLon *= 0.92;
       this.velLat *= 0.92;
 
-      // Subtle slow spin after idle
-      if (now - this.lastInteractTime > 5500) {
-        this.rotLon += 0.045;
+      // Subtle slow spin after idle — pause automatically when user zoomed in to inspect details
+      if (this.zoom <= 1.15 && now - this.lastInteractTime > 5500) {
+        this.rotLon += 0.04;
       }
     }
 
