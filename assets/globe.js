@@ -30,7 +30,8 @@ class TacticalGlobe {
 
     this.landPolygons = [];
     this.markers = [];
-    this.visibleLayers = new Set(['news', 'earthquakes', 'storms', 'wildfires', 'floods', 'volcanoes']);
+    // Clean uncluttered default layers: news + earthquakes + storms (wildfires/floods/volcanoes on demand)
+    this.visibleLayers = new Set(['news', 'earthquakes', 'storms']);
     this.activeNewsCategory = null; // null = all categories
     this.selectedMarker = null;
     this.issPos = null;
@@ -68,22 +69,37 @@ class TacticalGlobe {
       { name: '非洲', lat: 5.0, lon: 20.0, minZ: 1.0 }
     ];
 
-    // Distinct, non-colliding palette:
-    // News (solid dots) vs Disasters (unique geometric symbols & distinct hues)
-    this.newsColors = {
-      military: '#ef5350',      // Crimson red
-      politics: '#5b9bff',      // Cobalt blue
-      finance: '#e6c25a',       // Warm gold
-      gaming: '#3dd68c',        // Emerald green
-      entertainment: '#c084fc', // Lavender purple
+    // Editorial theme-matched palettes (Dark warm-slate & Light warm-parchment)
+    this.darkNewsColors = {
+      military: '#cf7d72',
+      politics: '#8fa0d4',
+      finance: '#c4a96e',
+      gaming: '#74bc9f',
+      entertainment: '#b392c4',
     };
-    this.disasterColors = {
-      earthquakes: '#ff3d9a',   // Magenta seismic ripple rings (never yellow!)
-      storms: '#22d3ee',        // Electric cyan typhoon spiral
-      wildfires: '#ff6b2b',     // Vivid flame orange triangle
-      floods: '#38bdf8',        // Ocean blue inverted droplet triangle
-      volcanoes: '#ff2e4c',     // Lava crimson diamond
+    this.lightNewsColors = {
+      military: '#b0564b',
+      politics: '#4c629c',
+      finance: '#967730',
+      gaming: '#2e8465',
+      entertainment: '#7f5794',
     };
+    this.darkDisasterColors = {
+      earthquakes: '#d87488',
+      storms: '#67a7be',
+      wildfires: '#d88a52',
+      floods: '#6a9fd6',
+      volcanoes: '#cf6358',
+    };
+    this.lightDisasterColors = {
+      earthquakes: '#a6495d',
+      storms: '#2f748c',
+      wildfires: '#b86228',
+      floods: '#376ea8',
+      volcanoes: '#b2443a',
+    };
+    this.newsColors = this.darkNewsColors;
+    this.disasterColors = this.darkDisasterColors;
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -328,8 +344,12 @@ class TacticalGlobe {
     return { x, y, z };
   }
 
+  isLight() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
+  }
+
   drawGraticule(ctx) {
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.strokeStyle = this.isLight() ? 'rgba(36, 33, 36, 0.07)' : 'rgba(236, 234, 231, 0.055)';
     ctx.lineWidth = 0.65;
     const step = this.zoom > 1.7 ? 15 : 30;
 
@@ -370,8 +390,9 @@ class TacticalGlobe {
     ctx.arc(this.cx, this.cy, this.radius, 0, Math.PI * 2);
     ctx.clip();
 
-    ctx.fillStyle = 'rgba(20, 40, 74, 0.88)';
-    ctx.strokeStyle = 'rgba(96, 165, 250, 0.32)';
+    const light = this.isLight();
+    ctx.fillStyle = light ? 'rgba(210, 202, 187, 0.94)' : 'rgba(42, 46, 58, 0.92)';
+    ctx.strokeStyle = light ? 'rgba(92, 86, 82, 0.42)' : 'rgba(186, 184, 194, 0.26)';
     ctx.lineWidth = 0.85;
 
     const R = this.radius;
@@ -476,35 +497,40 @@ class TacticalGlobe {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
+    const light = this.isLight();
     for (const lb of this.labels) {
       if (this.zoom < (lb.minZ || 1.0)) continue;
       const p = this.project(lb.lat, lb.lon);
       if (p.z > 0.24 && p.x > -20 && p.x < this.width + 20 && p.y > -20 && p.y < this.height + 20) {
         const alpha = Math.min(0.76, (p.z - 0.2) * 1.3);
-        ctx.fillStyle = `rgba(203, 213, 225, ${alpha.toFixed(2)})`;
+        ctx.fillStyle = light
+          ? `rgba(48, 44, 48, ${alpha.toFixed(2)})`
+          : `rgba(222, 220, 216, ${alpha.toFixed(2)})`;
         ctx.fillText(lb.name, p.x, p.y);
       }
     }
   }
 
   _drawDisasterPin(ctx, layer, x, y, pulse, marker) {
-    const color = this.disasterColors[layer] || '#ffffff';
+    const light = this.isLight();
+    const color = (light ? this.lightDisasterColors : this.darkDisasterColors)[layer] || '#ffffff';
+    const rimColor = light ? 'rgba(252, 251, 249, 0.92)' : 'rgba(14, 16, 22, 0.88)';
 
     if (layer === 'earthquakes') {
-      // Magenta seismic ripple concentric rings — unmistakable from any yellow/gold news dot
       const mag = Number(marker.mag || 4.8);
       const rCore = mag >= 6.0 ? 3.2 : 2.3;
       const rWave = rCore + 2.4 + pulse * (mag >= 5.5 ? 4.8 : 3.2);
+      const rgb = light ? '166, 73, 93' : '216, 116, 136';
 
       ctx.beginPath();
       ctx.arc(x, y, rWave, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 61, 154, ${(0.68 - pulse * 0.45).toFixed(2)})`;
-      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = `rgba(${rgb}, ${(0.62 - pulse * 0.42).toFixed(2)})`;
+      ctx.lineWidth = 1.2;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(x, y, rCore + 1.5, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255, 61, 154, 0.55)';
+      ctx.strokeStyle = `rgba(${rgb}, 0.5)`;
       ctx.lineWidth = 0.9;
       ctx.stroke();
 
@@ -516,7 +542,6 @@ class TacticalGlobe {
     }
 
     if (layer === 'storms') {
-      // Electric cyan cyclone eye + dual spiral arms
       const spin = (performance.now() / 700) % (Math.PI * 2);
       ctx.save();
       ctx.translate(x, y);
@@ -531,14 +556,13 @@ class TacticalGlobe {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(0, 0, 1.9, 0, Math.PI * 2);
-      ctx.fillStyle = '#e0faff';
+      ctx.fillStyle = light ? '#faf8f4' : '#e6eff2';
       ctx.fill();
       ctx.restore();
       return;
     }
 
     if (layer === 'wildfires') {
-      // Vivid flame orange upward triangle ▲
       const s = 3.8;
       ctx.beginPath();
       ctx.moveTo(x, y - s);
@@ -547,14 +571,13 @@ class TacticalGlobe {
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#091122';
+      ctx.strokeStyle = rimColor;
       ctx.lineWidth = 0.85;
       ctx.stroke();
       return;
     }
 
     if (layer === 'floods') {
-      // Ocean blue downward droplet triangle ▼
       const s = 3.8;
       ctx.beginPath();
       ctx.moveTo(x, y + s);
@@ -563,14 +586,13 @@ class TacticalGlobe {
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#091122';
+      ctx.strokeStyle = rimColor;
       ctx.lineWidth = 0.85;
       ctx.stroke();
       return;
     }
 
     if (layer === 'volcanoes') {
-      // Lava crimson diamond with hot white center ◆
       const s = 4.4;
       ctx.beginPath();
       ctx.moveTo(x, y - s);
@@ -580,8 +602,8 @@ class TacticalGlobe {
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 0.75;
+      ctx.strokeStyle = rimColor;
+      ctx.lineWidth = 0.85;
       ctx.stroke();
     }
   }
@@ -612,43 +634,41 @@ class TacticalGlobe {
       if (p.x < -12 || p.x > this.width + 12 || p.y < -12 || p.y > this.height + 12) continue;
 
       if (layerKey === 'news') {
-        const color = this.newsColors[m.category] || '#94a3b8';
+        const light = this.isLight();
+        const palette = light ? this.lightNewsColors : this.darkNewsColors;
+        const color = palette[m.category] || '#94a3b8';
 
-        // Subtle soft halo (tight, never a giant overlapping blob)
         ctx.beginPath();
         ctx.arc(p.x, p.y, newsR + 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = color + '2b';
+        ctx.fillStyle = color + (light ? '33' : '2b');
         ctx.fill();
 
-        // Unverified early-signal subtle amber dashed ring
         if (m.isUnverified) {
           ctx.save();
           ctx.setLineDash([2, 2]);
           ctx.beginPath();
           ctx.arc(p.x, p.y, newsR + 2.6, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(216, 155, 86, 0.8)';
+          ctx.strokeStyle = light ? 'rgba(168, 100, 22, 0.82)' : 'rgba(216, 155, 86, 0.82)';
           ctx.lineWidth = 0.9;
           ctx.stroke();
           ctx.restore();
         }
 
-        // Crisp core dot with dark hairline rim so adjacent dots stay distinct
         ctx.beginPath();
         ctx.arc(p.x, p.y, newsR, 0, Math.PI * 2);
         ctx.fillStyle = color;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(8, 14, 28, 0.85)';
+        ctx.strokeStyle = light ? 'rgba(252, 251, 249, 0.92)' : 'rgba(14, 16, 22, 0.85)';
         ctx.lineWidth = 0.8;
         ctx.stroke();
       } else {
         this._drawDisasterPin(ctx, layerKey, p.x, p.y, pulse, m);
       }
 
-      // Highlight ring for currently tapped pin
       if (this.selectedMarker && this.selectedMarker === m) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 7.5 + pulse * 1.5, 0, Math.PI * 2);
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = this.isLight() ? '#222022' : '#eceae7';
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
@@ -656,24 +676,24 @@ class TacticalGlobe {
       this.projectedMarkers.push({ x: p.x, y: p.y, marker: m });
     }
 
-    // Draw Live ISS marker on top
     if (this.issPos) {
+      const light = this.isLight();
       const p = this.project(this.issPos.lat, this.issPos.lon);
       if (p.z > 0.02 && p.x > -20 && p.x < this.width + 20 && p.y > -20 && p.y < this.height + 20) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 7 + pulse * 3.5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(103, 232, 249, 0.55)';
+        ctx.strokeStyle = light ? 'rgba(140, 100, 46, 0.55)' : 'rgba(214, 182, 132, 0.58)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = light ? '#8c642e' : '#eceae7';
         ctx.fill();
 
         ctx.font = '700 9px ui-monospace, monospace';
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#67e8f9';
+        ctx.fillStyle = light ? '#8c642e' : '#d6b684';
         ctx.fillText('ISS', p.x, p.y - 10);
 
         this.projectedMarkers.push({
@@ -691,6 +711,7 @@ class TacticalGlobe {
 
   render(now) {
     const ctx = this.ctx;
+    const light = this.isLight();
     ctx.clearRect(0, 0, this.width, this.height);
 
     // Smooth zoom interpolation
@@ -722,41 +743,52 @@ class TacticalGlobe {
       this.velLon *= 0.92;
       this.velLat *= 0.92;
 
-      // Subtle slow spin after idle — pause automatically when user zoomed in to inspect details
       if (this.zoom <= 1.15 && now - this.lastInteractTime > 5500) {
         this.rotLon += 0.04;
       }
     }
 
-    // Outer atmosphere halo
+    // Outer atmosphere halo (restrained editorial rose/amber aura)
     const halo = ctx.createRadialGradient(
       this.cx, this.cy, this.radius * 0.88,
       this.cx, this.cy, this.radius * 1.15
     );
-    halo.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
-    halo.addColorStop(0.6, 'rgba(30, 64, 175, 0.08)');
-    halo.addColorStop(1, 'rgba(5, 9, 20, 0)');
+    if (light) {
+      halo.addColorStop(0, 'rgba(166, 73, 93, 0.10)');
+      halo.addColorStop(0.6, 'rgba(140, 100, 46, 0.045)');
+      halo.addColorStop(1, 'rgba(245, 243, 239, 0)');
+    } else {
+      halo.addColorStop(0, 'rgba(216, 116, 136, 0.12)');
+      halo.addColorStop(0.6, 'rgba(143, 160, 212, 0.05)');
+      halo.addColorStop(1, 'rgba(15, 16, 20, 0)');
+    }
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(this.cx, this.cy, this.radius * 1.15, 0, Math.PI * 2);
     ctx.fill();
 
-    // Ocean sphere
+    // Ocean sphere (warm slate in dark mode, warm parchment in light mode)
     const sphereGrad = ctx.createRadialGradient(
       this.cx - this.radius * 0.3, this.cy - this.radius * 0.3, this.radius * 0.1,
       this.cx, this.cy, this.radius
     );
-    sphereGrad.addColorStop(0, '#10284c');
-    sphereGrad.addColorStop(0.65, '#09172e');
-    sphereGrad.addColorStop(1, '#050d1d');
+    if (light) {
+      sphereGrad.addColorStop(0, '#f3efe6');
+      sphereGrad.addColorStop(0.68, '#e8e1d3');
+      sphereGrad.addColorStop(1, '#dcd3c2');
+    } else {
+      sphereGrad.addColorStop(0, '#1f232e');
+      sphereGrad.addColorStop(0.65, '#151821');
+      sphereGrad.addColorStop(1, '#0e1017');
+    }
     ctx.fillStyle = sphereGrad;
     ctx.beginPath();
     ctx.arc(this.cx, this.cy, this.radius, 0, Math.PI * 2);
     ctx.fill();
 
     // Sphere rim
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = light ? 'rgba(92, 86, 82, 0.28)' : 'rgba(214, 182, 132, 0.22)';
+    ctx.lineWidth = 1.15;
     ctx.stroke();
 
     this.drawGraticule(ctx);

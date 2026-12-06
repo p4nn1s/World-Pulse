@@ -12,34 +12,34 @@
   "ai_enabled": true,
   "private_vault_enabled": true,
   "executive_summary": {
-    "headline": "美军少校枪决 美股迈向连续",
-    "overview": "美军前少校因枪击案被处决，美国股市实施新交易规则，台经济部讨论晶片出口管制。",
+    "headline": "美股启动 23/5 连续交易 · 芯片管制与太空安全升温",
+    "overview": "美股交易所迈向近全天候交易，美军公布太空反导与胡德堡案最新进展，台湾方面正研议扩大高阶芯片出口管制。",
     "threads": [
       {
         "tag": "军事地缘",
-        "text": "美军前少校哈桑因2009年胡德堡枪击案被枪决，引发美军内部安全审查。",
+        "text": "美军以枪决处决 2009 年胡德堡枪击案凶手哈桑；美国太平洋司令部确认关注中国太空反导试验动向。",
         "article_id": "b14bfe2191f3"
       },
       {
-        "tag": "资本芯片",
-        "text": "美国股市实施23/5交易规则，迈向连续交易市场，提高市场效率。",
+        "tag": "资本市场",
+        "text": "纳斯达克与纽交所 Arca 启动每周 5 天、每天 23 小时交易机制，美股加速向连续交易演进。",
         "article_id": "c12da1e7d2f6"
       },
       {
-        "tag": "国内台湾",
-        "text": "台經濟部研議擴大高階晶片出口管制，应对全球供应链紧张。",
+        "tag": "两岸芯片",
+        "text": "台湾经济部门表示正依据台美贸易承诺研议扩大高阶芯片出口管制配套，并与半导体厂商持续沟通。",
         "article_id": "a1eba18bc445"
       },
       {
-        "tag": "游戏科技",
-        "text": "OpenAI和Anthropic加强加密攻擊预防，应对量子计算机时代数据安全挑战。",
+        "tag": "科技安全",
+        "text": "OpenAI 与 Anthropic 罕见联合声明加快密码学升级，回应前沿 AI 带来的加密安全风险。",
         "article_id": "f050377d55a4"
       }
     ],
     "watchpoints": [
-      "美军太空军地面系统整合完成，Anduril、Raft 与 Snowflake 项目关键节点。",
-      "台灣經濟部晶片出口管制政策正式实施，关注政策影响。",
-      "中国太空反导试验后续发展，美军太平洋司令表态可能引发区域紧张。"
+      "五角大楼「九头蛇计划」选定 Anduril、Raft 与 Snowflake 开发原型，跟踪太空军地面架构整合进度。",
+      "台湾高阶芯片出口管制配套仍处研议阶段，观察后续细则对 AI 服务器供应链与台股的影响。",
+      "比特币大幅波动与美股 23/5 夜间时段流动性表现，检验全球风险资产偏好变化。"
     ]
   },
   "markets": [
@@ -47,325 +47,454 @@
       "name": "标普500",
       "symbol": "^GSPC",
       "price": "7,297.07",
-      "change_pct": -0.01
+      "change_pct": -0.01,
+      "sparkline": [
+        7344.73,
+        7404.2,
+        7401.26,
+        7405.98,
+        7297.07
+      ]
     },
     {
       "name": "纳斯达克",
       "symbol": "^IXIC",
       "price": "24,186.78",
-      "change_pct": 0.24
+      "change_pct": 0.24,
+      "sparkline": [
+        24479.21,
+        24800.05,
+        24689.01,
+        24773.02,
+        24186.78
+      ]
     },
     {
       "name": "现货黄金",
       "symbol": "GC=F",
       "price": "3,783.3",
-      "change_pct": 4.29
+      "change_pct": 4.29,
+      "sparkline": [
+        3627.7,
+        3679.5,
+        3770.9,
+        3783.3
+      ]
     },
     {
       "name": "WTI原油",
       "symbol": "CL=F",
       "price": "83.15",
-      "change_pct": -3.77
+      "change_pct": -3.77,
+      "sparkline": [
+        86.41,
+        86.99,
+        84.36,
+        83.15
+      ]
     },
     {
       "name": "美元指数",
       "symbol": "DX-Y.NYB",
       "price": "104.94",
-      "change_pct": 0.21
+      "change_pct": 0.21,
+      "sparkline": [
+        104.72,
+        104.84,
+        105.04,
+        104.9,
+        104.94
+      ]
     },
     {
       "name": "比特币",
       "symbol": "BTC-USD",
-      "price": "46,798",
-      "change_pct": -20.5
+      "price": "46,516",
+      "change_pct": -20.98,
+      "sparkline": [
+        58867.99,
+        52760.89,
+        45358.29,
+        43018.34,
+        46515.98
+      ]
     },
     {
       "name": "美元/人民币",
       "symbol": "CNY=X",
       "price": "6.6548",
-      "change_pct": -0.14
+      "change_pct": -0.14,
+      "sparkline": [
+        6.664,
+        6.664,
+        6.6633,
+        6.6606,
+        6.66,
+        6.6548
+      ]
     }
   ],
   "earth_snapshot": {
-    "wildfires": [
+    "wildfires": [],
+    "volcanoes": [
       {
-        "title": "Wildfire Dugger, Cleburne, Alabama",
-        "lon": -85.57,
-        "lat": 33.88,
-        "date": "2026-11-25",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Bagley, Lafayette, Mississippi",
-        "lon": -89.41,
-        "lat": 34.48,
-        "date": "2026-11-24",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Little Ridge, Highland, Virginia",
-        "lon": -79.79,
-        "lat": 38.31,
-        "date": "2026-11-21",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire White Oak Flat, Alleghany, Virginia",
-        "lon": -79.86,
-        "lat": 37.84,
-        "date": "2026-11-20",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Greene - Caney Creek Lane, Greene, Tennessee",
-        "lon": -82.8,
-        "lat": 36.36,
-        "date": "2026-11-18",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Range 47, Forrest, Mississippi",
-        "lon": -89.16,
-        "lat": 31.1,
-        "date": "2026-11-13",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire 201W, Perry, Mississippi",
-        "lon": -89.08,
-        "lat": 31.12,
-        "date": "2026-11-13",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Red Hill, Perry, Mississippi",
-        "lon": -89.06,
-        "lat": 31.13,
-        "date": "2026-11-12",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire FOOT CREEK, Johnson, Wyoming",
-        "lon": -106.93,
-        "lat": 44.32,
-        "date": "2026-11-05",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Wild River, Coos, New Hampshire",
-        "lon": -71.03,
-        "lat": 44.33,
-        "date": "2026-11-02",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire South Tank Trail, Perry, Mississippi",
-        "lon": -89.1,
-        "lat": 31.09,
-        "date": "2026-10-28",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Range  47B, Forrest, Mississippi",
-        "lon": -89.16,
-        "lat": 31.1,
-        "date": "2026-10-24",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire BEE HAVEN (2) (24-06), Hamilton, Florida",
-        "lon": -82.86,
-        "lat": 30.5,
-        "date": "2026-10-22",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Bras, Sanders, Montana",
-        "lon": -114.59,
-        "lat": 47.28,
-        "date": "2026-10-17",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire COOLEY, Mendocino, California",
-        "lon": -123.19,
-        "lat": 38.82,
-        "date": "2026-10-16",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire NORTE, Orange, California",
-        "lon": -117.63,
-        "lat": 33.48,
-        "date": "2026-10-16",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire HENDERSON, San Diego, California",
-        "lon": -117.41,
-        "lat": 33.34,
-        "date": "2026-10-15",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Buckhorn 2, Cassia, Idaho",
-        "lon": -114.1,
-        "lat": 42.34,
-        "date": "2026-10-10",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire PK, Sheridan, Wyoming",
-        "lon": -107.22,
-        "lat": 44.75,
-        "date": "2026-10-09",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire CYRUS, Kern, California",
-        "lon": -118.42,
-        "lat": 35.7,
-        "date": "2026-10-09",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Craig Lake 1, Baraga, Michigan",
-        "lon": -88.17,
-        "lat": 46.63,
-        "date": "2026-10-08",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Jones, Elko, Nevada",
-        "lon": -115.21,
-        "lat": 41.02,
-        "date": "2026-10-05",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire BOUQUET, Los Angeles, California",
-        "lon": -118.4,
-        "lat": 34.56,
-        "date": "2026-10-03",
-        "source": "NASA EONET"
-      },
-      {
-        "title": "Wildfire Bull, Washoe, Nevada",
-        "lon": -119.99,
-        "lat": 39.54,
-        "date": "2026-10-02",
-        "source": "NASA EONET"
+        "title": "[监测] 火山活动 · Eruption Mayon (Philippines)",
+        "title_zh": "[监测] 火山活动 · Eruption Mayon (Philippines)",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 123.69,
+        "lat": 13.26,
+        "date": "2026-10-30",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1000153&episodeid=1&eventtype=VO"
       }
     ],
-    "volcanoes": [],
     "storms": [
       {
         "title": "Tropical Cyclone Xavier",
         "lon": 169.0,
         "lat": -11.0,
         "date": "2026-12-05",
-        "source": "NASA EONET"
+        "source": "NASA EONET",
+        "url": "https://www.metoc.navy.mil/jtwc/products/sh0627.tcw",
+        "title_zh": "强风暴 · Tropical Cyclone Xavier"
       },
       {
         "title": "Tropical Cyclone Bertrand",
         "lon": 84.2,
         "lat": -5.1,
         "date": "2026-12-06",
-        "source": "NASA EONET"
+        "source": "NASA EONET",
+        "url": "https://www.metoc.navy.mil/jtwc/products/sh0527.tcw",
+        "title_zh": "强风暴 · Tropical Cyclone Bertrand"
+      },
+      {
+        "title": "[红警] 台风/气旋 · Tropical Cyclone MURASU-26 (India)",
+        "title_zh": "[红警] 台风/气旋 · Tropical Cyclone MURASU-26 (India)",
+        "alert": "Red",
+        "alert_zh": "红警",
+        "lon": 80.2,
+        "lat": 15.8,
+        "date": "2026-11-01",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001346&episodeid=10&eventtype=TC"
+      },
+      {
+        "title": "[红警] 台风/气旋 · Tropical Cyclone ARNAB-26 (India)",
+        "title_zh": "[红警] 台风/气旋 · Tropical Cyclone ARNAB-26 (India)",
+        "alert": "Red",
+        "alert_zh": "红警",
+        "lon": 81.8,
+        "lat": 16.4,
+        "date": "2026-10-26",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001345&episodeid=10&eventtype=TC"
+      },
+      {
+        "title": "[红警] 台风/气旋 · Tropical Cyclone CHAMPI-26 (Philippines, Guam, Northern Mariana Islands, Japan, China, South Korea)",
+        "title_zh": "[红警] 台风/气旋 · Tropical Cyclone CHAMPI-26 (Philippines, Guam, Northern Mariana Islands, Japan, China, South Korea)",
+        "alert": "Red",
+        "alert_zh": "红警",
+        "lon": 127.4,
+        "lat": 31.2,
+        "date": "2026-10-14",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001338&episodeid=46&eventtype=TC"
+      },
+      {
+        "title": "[监测] 台风/气旋 · Tropical Cyclone XAVIER-26 (Solomon Islands)",
+        "title_zh": "[监测] 台风/气旋 · Tropical Cyclone XAVIER-26 (Solomon Islands)",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 169.0,
+        "lat": -11.0,
+        "date": "2026-12-03",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001354&episodeid=4&eventtype=TC"
+      },
+      {
+        "title": "[监测] 台风/气旋 · Tropical Cyclone 03-20262027-27",
+        "title_zh": "[监测] 台风/气旋 · Tropical Cyclone 03-20262027-27",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 78.29,
+        "lat": -9.35,
+        "date": "2026-11-24",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001352&episodeid=1&eventtype=TC"
+      },
+      {
+        "title": "[监测] 台风/气旋 · Tropical Cyclone AKVAN-26 (India)",
+        "title_zh": "[监测] 台风/气旋 · Tropical Cyclone AKVAN-26 (India)",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 84.7,
+        "lat": 17.2,
+        "date": "2026-11-16",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1001351&episodeid=13&eventtype=TC"
       }
     ],
-    "floods": [],
+    "floods": [
+      {
+        "title": "[监测] 洪水预警 · Flood in Indonesia",
+        "title_zh": "[监测] 洪水预警 · Flood in Indonesia",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 103.92,
+        "lat": -4.57,
+        "date": "2026-12-07",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104310&episodeid=1&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in United States",
+        "title_zh": "[监测] 洪水预警 · Flood in United States",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": -84.39,
+        "lat": 33.75,
+        "date": "2026-11-17",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=8&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Türkiye",
+        "title_zh": "[监测] 洪水预警 · Flood in Türkiye",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 35.95,
+        "lat": 36.21,
+        "date": "2026-11-16",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104292&episodeid=4&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Iraq",
+        "title_zh": "[监测] 洪水预警 · Flood in Iraq",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 44.4,
+        "lat": 35.47,
+        "date": "2026-12-02",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104314&episodeid=1&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Paraguay",
+        "title_zh": "[监测] 洪水预警 · Flood in Paraguay",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": -57.63,
+        "lat": -25.28,
+        "date": "2026-11-27",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104311&episodeid=2&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Argentina",
+        "title_zh": "[监测] 洪水预警 · Flood in Argentina",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": -68.14,
+        "lat": -38.83,
+        "date": "2026-11-26",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104305&episodeid=2&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Mexico",
+        "title_zh": "[监测] 洪水预警 · Flood in Mexico",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": -98.87,
+        "lat": 19.21,
+        "date": "2026-11-30",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104313&episodeid=1&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Peru",
+        "title_zh": "[监测] 洪水预警 · Flood in Peru",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": -76.83,
+        "lat": -7.0,
+        "date": "2026-10-26",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=15&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Philippines",
+        "title_zh": "[监测] 洪水预警 · Flood in Philippines",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 121.12,
+        "lat": 14.55,
+        "date": "2026-11-29",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104312&episodeid=2&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Lebanon",
+        "title_zh": "[监测] 洪水预警 · Flood in Lebanon",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 35.87,
+        "lat": 34.45,
+        "date": "2026-11-29",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104308&episodeid=1&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Thailand",
+        "title_zh": "[监测] 洪水预警 · Flood in Thailand",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 98.86,
+        "lat": 8.53,
+        "date": "2026-11-22",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104297&episodeid=5&eventtype=FL"
+      },
+      {
+        "title": "[监测] 洪水预警 · Flood in Malaysia",
+        "title_zh": "[监测] 洪水预警 · Flood in Malaysia",
+        "alert": "Green",
+        "alert_zh": "监测",
+        "lon": 101.25,
+        "lat": 3.33,
+        "date": "2026-10-15",
+        "source": "GDACS",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1104239&episodeid=7&eventtype=FL"
+      }
+    ],
     "earthquakes": [
       {
+        "title": "M4.7 Antarctic Peninsula",
+        "title_zh": "4.7 级地震 · Antarctic Peninsula",
+        "mag": 4.7,
+        "lon": -62.04,
+        "lat": -64.82,
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4m"
+      },
+      {
         "title": "M4.6 52 km NNW of Pante Makasar, Timor Leste",
+        "title_zh": "4.6 级地震 · 52 km NNW of Pante Makasar, Timor Leste",
         "mag": 4.6,
         "lon": 124.14,
         "lat": -8.79,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug40"
       },
       {
         "title": "M5.2 249 km ESE of Tadine, New Caledonia",
+        "title_zh": "5.2 级地震 · 249 km ESE of Tadine, New Caledonia",
         "mag": 5.2,
         "lon": 170.24,
         "lat": -22.02,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3n"
       },
       {
         "title": "M5.6 D'Entrecasteaux Islands region",
+        "title_zh": "5.6 级地震 · D'Entrecasteaux Islands region",
         "mag": 5.6,
         "lon": 154.18,
         "lat": -9.89,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j"
       },
       {
         "title": "M4.9 D'Entrecasteaux Islands region",
+        "title_zh": "4.9 级地震 · D'Entrecasteaux Islands region",
         "mag": 4.9,
         "lon": 154.16,
         "lat": -10.09,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3i"
       },
       {
         "title": "M4.8 D'Entrecasteaux Islands region",
+        "title_zh": "4.8 级地震 · D'Entrecasteaux Islands region",
         "mag": 4.8,
         "lon": 154.47,
         "lat": -9.71,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3f"
       },
       {
         "title": "M4.8 Fiji region",
+        "title_zh": "4.8 级地震 · Fiji region",
         "mag": 4.8,
         "lon": -179.81,
         "lat": -21.8,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3a"
       },
       {
         "title": "M4.6 293 km SW of Gizo, Solomon Islands",
+        "title_zh": "4.6 级地震 · 293 km SW of Gizo, Solomon Islands",
         "mag": 4.6,
         "lon": 154.84,
         "lat": -9.86,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug36"
       },
       {
         "title": "M4.5 101 km N of Baukau, Timor Leste",
+        "title_zh": "4.5 级地震 · 101 km N of Baukau, Timor Leste",
         "mag": 4.5,
         "lon": 126.42,
         "lat": -7.56,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p"
       },
       {
         "title": "M5.6 108 km NNE of Bangkalan, Indonesia",
+        "title_zh": "5.6 级地震 · 108 km NNE of Bangkalan, Indonesia",
         "mag": 5.6,
         "lon": 113.08,
         "lat": -6.13,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q"
       },
       {
         "title": "M4.5 92 km SW of Modisi, Indonesia",
+        "title_zh": "4.5 级地震 · 92 km SW of Modisi, Indonesia",
         "mag": 4.5,
         "lon": 123.75,
         "lat": -0.02,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08"
       },
       {
         "title": "M4.7 88 km NW of Campo Verde, Peru",
+        "title_zh": "4.7 级地震 · 88 km NW of Campo Verde, Peru",
         "mag": 4.7,
         "lon": -75.46,
         "lat": -8.01,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug04"
       },
       {
         "title": "M4.6 103 km NNE of Tatsugō, Japan",
+        "title_zh": "4.6 级地震 · 103 km NNE of Tatsugō, Japan",
         "mag": 4.6,
         "lon": 129.99,
         "lat": 29.31,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzl"
       },
       {
         "title": "M4.8 south of the Kermadec Islands",
+        "title_zh": "4.8 级地震 · south of the Kermadec Islands",
         "mag": 4.8,
         "lon": -178.24,
         "lat": -32.32,
-        "source": "USGS"
+        "source": "USGS",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufz5"
       }
     ]
   },
@@ -382,8 +511,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796531972,
       "region_zh": "全球",
-      "lat": 34.0,
-      "lon": 42.0,
+      "lat": 29.85,
+      "lon": -97.32,
       "title_en": "Nidal Hasan executed by firing squad at Fort Hood",
       "summary_en": "Nidal Hasan, a former U.S. Army major who killed 13 people and injured 32 others during a mass shooting at Fort Hood, Texas, in 2009, was executed by a firing squad made up of 14 U.S. soldiers at 1:17 p.m. CST on Dec. 5.",
       "is_unverified": false,
@@ -424,8 +553,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796534870,
       "region_zh": "美国",
-      "lat": 38.3,
-      "lon": -78.2,
+      "lat": 39.08,
+      "lon": -78.11,
       "title_en": "What Trump, Hegseth and Vought said at Reagan, plus a check in on VC funding",
       "summary_en": "Breaking Defense’s Aaron Mehta and Ashley Roque find the common threads between speeches from President Donald Trump, Defense Secretary Pete Hegseth and OMB director Russ Vought.",
       "is_unverified": false,
@@ -435,17 +564,9 @@
       "title_zh": "特朗普、赫格塞特和沃特在里根国防论坛上的发言及风险投资讨论",
       "tldr": "里根国防论坛闭幕，特朗普等讨论国防预算与风险投资。",
       "fact_detail": "2026年里根国防论坛闭幕，特朗普、赫格塞特和沃特等人在论坛上发表了关键演讲，并讨论了行业动态。",
-      "context_impact": "论坛讨论了美国国防预算和风险投资，反映了美国国防政策的最新趋势。",
-      "outlook_prediction": "未来几周，美国国防预算的分配和风险投资的流向将成为关注焦点。",
-      "terms": [
-        {
-          "term": "risk investment",
-          "category": "金融",
-          "summary": "风险投资",
-          "analogy": "就像赌博，投资于有高风险但可能带来高回报的项目。",
-          "impact": "此词用于描述国防领域的投资情况。"
-        }
-      ]
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": []
     },
     {
       "id": "28872c9b7ea4",
@@ -459,8 +580,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796421221,
       "region_zh": "霍尔木兹海峡",
-      "lat": 26.3,
-      "lon": 56.5,
+      "lat": 31.91,
+      "lon": 54.51,
       "title_en": "Nearly A Third Of Ships Sailing Through ‘Tehran Tollbooth’ Aren’t Linked to Iran",
       "summary_en": "Approximately a third of the ships using the Iran-specified route through the Strait of Hormuz are not Iranian-linked vessels, Lloyd’s List Intelligence experts said Thursday during a weekly webinar. The approximately 30 percent of ships using the Iran-specified route shows that companies and ships are willing to accept Tehran’s system, now under the direction of the Persian Gulf Strait Authority, which often requires ships to provide information and sometimes payment, Lloyd’s List Intelligence Maritime Intelligenc",
       "is_unverified": false,
@@ -494,10 +615,10 @@
       "published_date": "2026-12-06",
       "published_ts": 1796512285,
       "region_zh": "中国大陆",
-      "lat": 36.79,
-      "lon": 102.82,
+      "lat": 36.81,
+      "lon": 104.11,
       "title_en": "China’s Mysterious Trimaran Is An Ultra-Modular Uncrewed Arsenal Ship",
-      "summary_en": "The bizarre naval vessel that was spotted in a shipyard in Shanghai is all about stuffing as many containerized weapons and sensors onboard as possible. The post China’s Mysterious Trimaran Is An Ultra-Modular Uncrewed Arsenal Ship appeared first on TWZ .",
+      "summary_en": "The bizarre naval vessel that was spotted in a shipyard in Shanghai is all about stuffing as many containerized weapons and sensors onboard as possible.",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
@@ -507,15 +628,7 @@
       "fact_detail": "中国江南造船厂的一艘神秘三体船被卫星照片捕捉，被证实为一艘隐形无人战舰，专门用于搭载模块化、集装箱化的载荷。",
       "context_impact": "这艘战舰的出现可能标志着中国海军无人作战能力的发展。",
       "outlook_prediction": "未来几周，中国海军的无人作战能力将成为观察重点，关注其技术发展和应用。",
-      "terms": [
-        {
-          "term": "uncrewed warship",
-          "category": "军事",
-          "summary": "无人战舰",
-          "analogy": "就像无人驾驶的汽车，但用于海上。",
-          "impact": "此词用于描述中国新型战舰的类型。"
-        }
-      ]
+      "terms": []
     },
     {
       "id": "2f72806adaf7",
@@ -529,8 +642,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796423812,
       "region_zh": "美国 / 太空军",
-      "lat": 38.8,
-      "lon": -77.1,
+      "lat": 38.48,
+      "lon": -78.08,
       "title_en": "DIU picks three companies for ‘Project Hydra,’ to connect Space Force ground systems",
       "summary_en": "Anduril, Raft, and Snowflake will develop software prototypes to link the Space Force’s fragmented ground architecture.",
       "is_unverified": false,
@@ -571,8 +684,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796428702,
       "region_zh": "伊朗 / 霍尔木兹海峡",
-      "lat": 26.56,
-      "lon": 56.25,
+      "lat": 31.72,
+      "lon": 54.57,
       "title_en": "US F-16 goes down near Iran, pilot rescued by drone boat",
       "summary_en": "The aircraft was reportedly taking part in a mission near the contested waterway when it went down.",
       "is_unverified": false,
@@ -613,8 +726,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796522728,
       "region_zh": "美国",
-      "lat": 34.0,
-      "lon": 42.0,
+      "lat": 37.86,
+      "lon": -76.91,
       "title_en": "GOP will have to take ‘piecemeal’ approach on scaling $1.5T budget mountain: Calvert",
       "summary_en": "To fully fund defense priorities leftover from the reconciliation request, “we’re going to have to make the arguments for other buckets of money down the road,” said Rep. Ken Calvert, R-Calif.",
       "is_unverified": false,
@@ -624,17 +737,9 @@
       "title_zh": "共和党将不得不采取分阶段方法应对1.5万亿美元预算挑战：卡尔弗特",
       "tldr": "共和党面临1.5万亿美元预算挑战，将分阶段推进。",
       "fact_detail": "美国共和党面临通过3500亿美元追加国防资金的可能性降低，共和党高层表示将分阶段推进国防预算。",
-      "context_impact": "这反映了美国国防预算的紧张局势。",
-      "outlook_prediction": "未来几周，美国国防预算的分配和实施将成为关注焦点。",
-      "terms": [
-        {
-          "term": "budget reconciliation",
-          "category": "金融",
-          "summary": "预算协调",
-          "analogy": "就像家庭预算，需要协调各方利益。",
-          "impact": "此词用于描述美国国防预算的审批过程。"
-        }
-      ]
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": []
     },
     {
       "id": "5852cb650d57",
@@ -648,8 +753,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796412687,
       "region_zh": "南海 / 西太平洋",
-      "lat": 16.5,
-      "lon": 115.8,
+      "lat": 16.34,
+      "lon": 116.26,
       "title_en": "USNI News Western Pacific Pulse: Dec. 4, 2026",
       "summary_en": "The following is a summary of major ship movements and exercises in the Western Pacific over the last week. In the South China Sea Aircraft carrier USS George Washington (CVN-73) and embarked Carrier Air Wing (CVW-5) were operating in the South China Sea as of Thursday. George Washington (CVN-73) and destroyer escorts USS John Finn (DDG-113), USS Milius (DDG-69) and USS Higgins (DDG-76) sailed through the Singapore Strait on Sunday to enter the South China Sea, USNI News reported. All four ships are homeported in J",
       "is_unverified": false,
@@ -690,10 +795,10 @@
       "published_date": "2026-12-06",
       "published_ts": 1796503981,
       "region_zh": "国际",
-      "lat": 34.63,
-      "lon": 103.12,
+      "lat": 35.33,
+      "lon": 105.4,
       "title_en": "New Details On China’s Orbital Missile Interceptor Test From America’s Top Commander In The Pacific",
-      "summary_en": "Adm. Sam Paparo, commander of U.S. Pacific Command, said he was \"surprised by the brazenness of China's employment of a weapon from space.\" The post New Details On China’s Orbital Missile Interceptor Test From America’s Top Commander In The Pacific appeared first on TWZ .",
+      "summary_en": "Adm. Sam Paparo, commander of U.S. Pacific Command, said he was \"surprised by the brazenness of China's employment of a weapon from space.\"",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
@@ -725,8 +830,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796409300,
       "region_zh": "国际",
-      "lat": 34.0,
-      "lon": 42.0,
+      "lat": 37.6,
+      "lon": -76.79,
       "title_en": "FBI cyber chief urges firms to prep for quantum-resistant encryption",
       "summary_en": "Leatherman said cyberattacks seem to have dipped after a crackdown on a group that breached the bureau earlier this year.",
       "is_unverified": false,
@@ -757,7 +862,7 @@
     },
     {
       "id": "4aa0a3cc23ba",
-      "category": "politics",
+      "category": "entertainment",
       "source": "中新网要闻",
       "source_tier": "中国新闻网",
       "origin_tag": "国内",
@@ -767,8 +872,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796570990,
       "region_zh": "中国大陆",
-      "lat": 35.31,
-      "lon": 103.39,
+      "lat": 35.41,
+      "lon": 104.11,
       "title_en": "WCBA：山西18分胜广东 不败战绩领跑积分榜",
       "summary_en": "中新社太原12月6日电 (记者 胡健)2026-2027赛季中国女子篮球联赛(WCBA)常规赛第9轮，山西队6日晚在太原主场以91:73战胜广东奥普特队，迎来九连胜，继续以不败战绩领跑积分榜。",
       "is_unverified": false,
@@ -787,20 +892,6 @@
           "summary": "中国女子篮球联赛",
           "analogy": "就像女子篮球的奥运会",
           "impact": "是衡量中国女子篮球水平的重要赛事"
-        },
-        {
-          "term": "外援",
-          "category": "体育",
-          "summary": "来自国外的球员",
-          "analogy": "就像请来的外援教练一样，能带来新的技术和战术",
-          "impact": "对球队实力有显著提升作用"
-        },
-        {
-          "term": "积分榜",
-          "category": "体育",
-          "summary": "根据比赛成绩排列的排名表",
-          "analogy": "就像学生的成绩单",
-          "impact": "直接影响球队晋级和荣誉"
         }
       ]
     },
@@ -816,8 +907,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796568211,
       "region_zh": "台湾",
-      "lat": 23.8,
-      "lon": 120.9,
+      "lat": 24.37,
+      "lon": 120.15,
       "title_en": "13處投開票所票數相同 江啟臣、何欣純都要求說明",
       "summary_en": "（中央社記者趙麗妍台中6日電）國民黨立委江啟臣與民進黨台中市長當選人何欣純在選舉中有13處投開票所票數相同，中市選委會今天說，藍綠都有監票員，票開出來就是如此。江啟臣晚間要求中選會說明，何欣純則呼籲中市選委會回應。",
       "is_unverified": false,
@@ -825,7 +916,7 @@
       "signal_label": "",
       "featured": true,
       "title_zh": "13處投開票所票數相同 江啟臣、何欣純都要求說明",
-      "tldr": "（中央社記者趙麗妍台中6日電）國民黨立委江啟臣與民進黨台中市長當選人何欣純在選舉中有13處投開票所票數相同，中市選委會今天說，藍綠都有監票員，票開出來就是如此。江啟臣晚間",
+      "tldr": "國民黨立委江啟臣與民進黨台中市長當選人何欣純在選舉中有13處投開票所票數相同，中市選委會今天說，藍綠都有監票員…",
       "fact_detail": "（中央社記者趙麗妍台中6日電）國民黨立委江啟臣與民進黨台中市長當選人何欣純在選舉中有13處投開票所票數相同，中市選委會今天說，藍綠都有監票員，票開出來就是如此。江啟臣晚間要求中選會說明，何欣純則呼籲中市選委會回應。",
       "context_impact": "",
       "outlook_prediction": "",
@@ -843,8 +934,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796569776,
       "region_zh": "美国",
-      "lat": 38.85,
-      "lon": -76.97,
+      "lat": 39.47,
+      "lon": -75.92,
       "title_en": "美司法部長：無證據顯示輝達或黃仁勳涉及犯罪",
       "summary_en": "（中央社華盛頓6日綜合外電報導）美國司法部長布蘭希（Todd Blanche）今天表示，司法部沒有任何證據顯示晶片大廠輝達（Nvidia）或其執行長黃仁勳涉及犯罪。",
       "is_unverified": false,
@@ -856,15 +947,7 @@
       "fact_detail": "美国司法部长布兰希表示，司法部无证据显示晶片大厂辉达或其CEO黄仁勋涉及犯罪，并称正在调查可能违反出口法规的企业，辉达已协助调查。",
       "context_impact": "此声明可能影响辉达及其CEO的声誉，以及美国对出口法规的执行。",
       "outlook_prediction": "未来可能关注辉达在调查中的合作态度及其对出口法规的影响。",
-      "terms": [
-        {
-          "term": "出口法规",
-          "category": "法律",
-          "summary": "指国家为控制出口特定商品或技术而制定的法律。",
-          "analogy": "就像出国旅行需要遵守签证规定一样。",
-          "impact": "此法规影响企业跨国业务，对辉达等企业至关重要。"
-        }
-      ]
+      "terms": []
     },
     {
       "id": "16524f323829",
@@ -878,28 +961,20 @@
       "published_date": "2026-12-06",
       "published_ts": 1796540847,
       "region_zh": "美国纽约",
-      "lat": 46.2,
-      "lon": 6.1,
+      "lat": 41.57,
+      "lon": -73.59,
       "title_en": "華裔廚師在紐約地鐵遭毆打後身亡 數千民眾遊行悼念",
       "summary_en": "紐約數千人5日走上街頭，悼念遇襲身亡的華裔廚師梁傑財（Liang Jiecai；音譯），並要求當局為其伸張正義、遏制暴力行為。",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
-      "featured": false,
+      "featured": true,
       "title_zh": "纽约华裔厨师遭袭身亡，数千民众游行悼念",
       "tldr": "纽约华裔厨师遭暴力袭击后身亡，民众游行要求伸张正义。",
       "fact_detail": "纽约华裔厨师梁杰财在地铁遭多名青少年殴打，不幸身亡。数千民众游行悼念，要求当局严惩凶手。",
       "context_impact": "此事件引发社会对暴力犯罪和仇恨犯罪的关注，纽约市议会呼吁展开仇恨犯罪调查。",
       "outlook_prediction": "警方可能对涉案青少年提出更严重的指控，社会对仇恨犯罪和暴力行为的关注可能持续增加。",
-      "terms": [
-        {
-          "term": "仇恨犯罪",
-          "category": "法律",
-          "summary": "指基于种族、宗教、国籍等歧视动机的犯罪行为。",
-          "analogy": "就像因为别人是黑人就打他，这是不对的。",
-          "impact": "此事件中，如果被认定为仇恨犯罪，将加重涉案者的法律责任。"
-        }
-      ]
+      "terms": []
     },
     {
       "id": "4f9466e546a0",
@@ -913,8 +988,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796571240,
       "region_zh": "欧洲",
-      "lat": 50.83,
-      "lon": 2.86,
+      "lat": 52.79,
+      "lon": 13.37,
       "title_en": "德外长时隔一年再访华：老问题 新挑战？",
       "summary_en": "德国外长瓦德富尔时隔一年再次访华，稀土供应与俄乌战争再度成为核心议题，与此同时，欧盟正酝酿出台应对中欧贸易失衡的新工具。柏林此行能取得多大进展？",
       "is_unverified": false,
@@ -925,7 +1000,7 @@
       "tldr": "德国外长访华，讨论稀土供应与俄乌战争角色。",
       "fact_detail": "德国外长瓦德富尔访华，与王毅外长举行中德外交与安全战略对话，讨论稀土供应和俄乌战争中的中国角色。",
       "context_impact": "中德贸易关系紧张，稀土供应成为关键议题，欧盟贸易安全措施提案即将公布。",
-      "outlook_prediction": "中德关系未来可能受欧盟贸易政策影响，稀土供应链安全值得关注。",
+      "outlook_prediction": "",
       "terms": [
         {
           "term": "稀土",
@@ -955,8 +1030,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796554278,
       "region_zh": "澳大利亚悉尼",
-      "lat": -24.78,
-      "lon": 133.98,
+      "lat": -33.07,
+      "lon": 150.51,
       "title_en": "Crowds gather on Bondi Beach to mark anniversary of mass shooting",
       "summary_en": "Thousands gathered in Sydney to commemorate a year since a deadly mass shooting at a Hanukkah celebration.",
       "is_unverified": false,
@@ -990,8 +1065,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796573206,
       "region_zh": "中东",
-      "lat": 30.68,
-      "lon": 34.18,
+      "lat": 31.12,
+      "lon": 34.84,
       "title_en": "Jerusalem Daily: Eisenkot poised to announce government",
       "summary_en": "Gadi Eisenkot seeks to replace Benjamin Netanyahu, but still needs Knesset support to begin governing.",
       "is_unverified": false,
@@ -1032,8 +1107,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796573235,
       "region_zh": "国际",
-      "lat": 46.2,
-      "lon": 6.1,
+      "lat": 9.16,
+      "lon": 21.57,
       "title_en": "Gambia calm as citizens await presidential election marble count",
       "summary_en": "Gambians await the result of the country's presidential election as votes are counted in the nation's unique marble-and-drum system. The outcome will determine whether frontrunner and incumbent President Adama Barrow can secure a third term. His appointment in 2017 ended dictator Yahya Jammeh’s 22-year rule.",
       "is_unverified": false,
@@ -1057,7 +1132,7 @@
     },
     {
       "id": "7f59912597f6",
-      "category": "politics",
+      "category": "entertainment",
       "source": "中新网要闻",
       "source_tier": "中国新闻网",
       "origin_tag": "国内",
@@ -1067,19 +1142,19 @@
       "published_date": "2026-12-06",
       "published_ts": 1796570964,
       "region_zh": "中国大陆",
-      "lat": 34.55,
-      "lon": 104.77,
+      "lat": 34.94,
+      "lon": 103.51,
       "title_en": "CBA常规赛第10轮：辽宁队逆转广东赢下“辽粤大战”",
       "summary_en": "中新社沈阳12月6日电 (记者 韩宏)2026-2027赛季中国男子篮球职业联赛(CBA)常规赛第10轮，辽宁队6日晚主场迎战广东队，以81:74战胜广东队，迎来常规赛第二阶段首个主场胜利。",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
-      "featured": false,
+      "featured": true,
       "title_zh": "CBA常规赛辽宁逆转广东，付豪表现抢眼",
       "tldr": "CBA常规赛辽宁逆转广东，付豪发挥出色。",
       "fact_detail": "CBA常规赛第10轮，辽宁队主场以81:74逆转广东队，付豪得到16分10篮板3助攻2抢断。",
       "context_impact": "辽宁队逆转胜利，付豪成为比赛关键球员。",
-      "outlook_prediction": "辽宁队表现强劲，未来比赛值得关注。",
+      "outlook_prediction": "",
       "terms": [
         {
           "term": "CBA",
@@ -1109,8 +1184,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796567667,
       "region_zh": "巴西",
-      "lat": 35.72,
-      "lon": 103.63,
+      "lat": 37.0,
+      "lon": 103.72,
       "title_en": "当中国式直播带货走进巴西",
       "summary_en": "中新网圣保罗12月6日电(记者林春茵)5日至6日在巴西圣保罗举行的巴西首届华人电商生态展上，直播，无处不在。",
       "is_unverified": false,
@@ -1158,8 +1233,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796572800,
       "region_zh": "中国大陆",
-      "lat": 35.51,
-      "lon": 103.66,
+      "lat": 35.83,
+      "lon": 103.15,
       "title_en": "从License-in到共同开发：一家美国药企眼中的中国创新药",
       "summary_en": "梅建平、陈剑：对中国创新药行业而言，角色变化的意义也正在于此：从引进一项产品，到参与一项研发；从承担区域市场功能，到与全球伙伴共同面对科学和开发的不确定性。",
       "is_unverified": false,
@@ -1207,8 +1282,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796560617,
       "region_zh": "台湾",
-      "lat": 23.23,
-      "lon": 119.4,
+      "lat": 22.92,
+      "lon": 122.31,
       "title_en": "經濟部：研議擴大高階晶片等出口管制配套作法",
       "summary_en": "（中央社記者趙敏雅台北6日電）輝達（NVIDIA）執行長黃仁勳近期赴美國國會接受閉門約談及出席公開聽證會，美議員要求加強晶片管控。至於台灣是否加嚴管制，經濟部今天表示，正依據台美對等貿易協定的承諾以及貿易法的授權，研議擴大高階晶片等高科技貨品的出口管制配套作法，並與相關業者溝通。",
       "is_unverified": false,
@@ -1249,8 +1324,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796566773,
       "region_zh": "美国",
-      "lat": 39.03,
-      "lon": -77.69,
+      "lat": 39.52,
+      "lon": -78.5,
       "title_en": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
       "summary_en": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows.",
       "is_unverified": false,
@@ -1298,8 +1373,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796552654,
       "region_zh": "国际",
-      "lat": 40.7,
-      "lon": -74.0,
+      "lat": 37.65,
+      "lon": -78.29,
       "title_en": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
       "summary_en": "They said their researchers separately found weaknesses in some of the cryptography that protects the internet while testing unreleased AI models.",
       "is_unverified": false,
@@ -1340,8 +1415,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796569605,
       "region_zh": "美国 / 就业市场",
-      "lat": 40.75,
-      "lon": -73.98,
+      "lat": 39.55,
+      "lon": -76.49,
       "title_en": "AI is changing the labor market — even if it’s not killing jobs",
       "summary_en": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
       "is_unverified": false,
@@ -1375,8 +1450,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796568217,
       "region_zh": "英国",
-      "lat": 52.7,
-      "lon": -1.18,
+      "lat": 50.77,
+      "lon": -1.51,
       "title_en": "Business secretary warns against laws to slow AI development",
       "summary_en": "Jonathan Reynolds says blocking progress in the sector would see the UK lose access to new models.",
       "is_unverified": false,
@@ -1417,8 +1492,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796555544,
       "region_zh": "中东",
-      "lat": 31.7,
-      "lon": 52.68,
+      "lat": 31.8,
+      "lon": 53.76,
       "title_en": "Trump is running out of time in Iran as Democrats vow to defund his war",
       "summary_en": "Lawmakers in new Congress could force a US withdrawal by blocking funds",
       "is_unverified": false,
@@ -1452,8 +1527,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796563473,
       "region_zh": "中国大陆",
-      "lat": 35.64,
-      "lon": 104.44,
+      "lat": 36.4,
+      "lon": 105.34,
       "title_en": "晶采观察丨开局之年新兴赛道活力涌现 澎湃中国经济持强劲动能",
       "summary_en": "这几天，不少人在等珠海航展开幕，期待飞行表演，等候新装备亮相。这场还未启幕的蓝天盛会，背后是一股正在崛起的新力量，也串联起全年中国经济的清晰脉络。这股力量，就是中国经济的新动能：不再依靠扩张规模、铺大摊子，而是依托技术突破、持续创新与稳固的产业链，培育实实在在的新增量。",
       "is_unverified": false,
@@ -1529,8 +1604,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796468700,
       "region_zh": "中国大陆 / 游戏行业",
-      "lat": 39.9,
-      "lon": 116.4,
+      "lat": 35.67,
+      "lon": 102.7,
       "title_en": "11月版号下发，网易《雾海之下》过审，2026年度中国电竞产业年会召开，Valve宣布取消2月Steam新品节",
       "summary_en": "■ 11月游戏版号下发，网易《雾海之下》过审，B站三七灵犀各有收获 11月30日，国家新闻出版署公布2026年10月国产网络游戏审批信息，同步更新进口网络游戏审批信息及审批变更信息。本月共212款游戏过审，其中国产网络游戏205款，进口网络游戏7款，另有14款游戏进行了版号信息变更。 和10月相比，11月版号供给依然保持高位常态化节奏，环比小幅走高。从品类结构来看，移动端相关产品依然占据绝对主体。11月国产版号里，移动类127款、移动-休闲益智类56款，另有移动+客户端双端、移动+网页双端产品，同时保留少量纯客户端、游戏机专属品类。 截至11月，2026年全年累计版号来到1978款，其中国产1913款、进口65款。 名单内有多款市场关注度较高的产品。国产方面，网易雷火俯视角撤离玩法新作《雾海之下》、B站战棋《三国火凤燎原》受到较多关注；三七互娱、灵犀互娱等厂商也有休闲、模拟类新品获批。进口名单中，牧雅辰《纪念碑谷3》、上海数龙《彩虹岛：经典》等产品入选，兼具长线IP价值与差异化玩法。整体来看，版号供给稳定、品类结构持续丰富，既保留手游基本盘，也持续给双端、主机、休闲创新产品留出空间。 《雾海之下》由网易雷火织屋工作室研发，是",
       "is_unverified": false,
@@ -1564,8 +1639,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796569200,
       "region_zh": "美国",
-      "lat": 40.12,
-      "lon": -75.95,
+      "lat": 38.51,
+      "lon": -77.15,
       "title_en": "这是一期去美国发财的保姆级教程",
       "summary_en": "本期时间轴制作：天行 本期节目不含任何GTA6的剧透，而是围绕着在许多现代写实的警匪题材作品里，警用无线电里那个没什么情绪，专业，清晰的女性声音展开，潜潜介绍一下GTA6里的警察系统是为何改成了如今这个样子的。",
       "is_unverified": false,
@@ -1613,14 +1688,14 @@
       "published_date": "2026-12-06",
       "published_ts": 1796571897,
       "region_zh": "台湾",
-      "lat": 36.14,
-      "lon": 140.36,
+      "lat": 22.86,
+      "lon": 121.26,
       "title_en": "譯者穿越到 RPG 世界？《瘋狂本地化》遊玩影片出爐 同場展出開發中迷你遊戲裝置",
       "summary_en": "由三人獨立遊戲開發團隊「顧名不思義（Misnomer）」打造、以遊戲在地化工作為題材的冒險 RPG《瘋狂本地化（Crazy Localization）》於 2026 G-EIGHT 遊戲展開放試玩，巴哈姆特也特別帶來本作的實機遊玩影片，並於現場訪問到負責遊戲程式設計的日本遊戲開發商 LeonaSoftware ....",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
-      "featured": false,
+      "featured": true,
       "title_zh": "《疯狂本地化》游戏改编成冒险故事，迷你游戏装置亮相",
       "tldr": "游戏《疯狂本地化》改编成冒险故事，同时展出迷你游戏装置。",
       "fact_detail": "台湾巴哈姆特GNN报道，游戏《疯狂本地化》将本地化工作融入异世界冒险，主角是一名翻译，意外卷入拯救世界的任务。同时，相关报道提及指尖大小的互动装置《Thumbylina》在台展出。",
@@ -1648,8 +1723,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796565203,
       "region_zh": "东南亚",
-      "lat": 12.77,
-      "lon": 113.46,
+      "lat": 13.53,
+      "lon": 114.36,
       "title_en": "全球最大盜版動漫網HiAnime主嫌遭越南判刑10年 逾百子站吸金1285萬美元",
       "summary_en": "越南河內人民法院於 2026 年 12 月 2 日對全球規模最大的盜版影音網站 HiAnime 的營運集團作出判決，主嫌 Nguyen Dinh Minh Khoa 因侵犯著作權及洗錢罪，遭判處合計 10 年有期徒刑。",
       "is_unverified": false,
@@ -1760,8 +1835,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796559290,
       "region_zh": "全球游戏圈",
-      "lat": 35.6,
-      "lon": 139.7,
+      "lat": 38.95,
+      "lon": -78.2,
       "title_en": "Rockstar's past is key to understanding GTA 6's present: its message on America is more clear than ever",
       "summary_en": "For the last 10 years, it's been my job to watch what Rockstar has been saying about America. As someone who researches historical video games and their marketing, I'm professionally fascinated with its brand, the way the studio speaks (and until recently, very much doesn't speak) about its games, and how it's been engaging with American culture, past and present, in the process. Read more",
       "is_unverified": false,
@@ -1773,15 +1848,7 @@
       "fact_detail": "文章回顾了Rockstar过去十年对美国的描述，以及其在游戏中的历史书写。",
       "context_impact": "Rockstar的游戏作品常被解读为对美国文化的批判与反思。",
       "outlook_prediction": "未来几周，GTA 6的发布可能引发对游戏与政治文化关系的讨论。",
-      "terms": [
-        {
-          "term": "Grand Theft Auto",
-          "category": "游戏",
-          "summary": "《侠盗猎车手》，一款以犯罪为主题的动作冒险游戏。",
-          "analogy": "就像一本描绘犯罪世界的小说，玩家在游戏中扮演罪犯。",
-          "impact": "GTA系列游戏对游戏产业和流行文化有着深远的影响。"
-        }
-      ]
+      "terms": []
     },
     {
       "id": "1068948efc44",
@@ -1830,8 +1897,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796572924,
       "region_zh": "中国大陆",
-      "lat": 35.15,
-      "lon": 104.17,
+      "lat": 36.11,
+      "lon": 105.58,
       "title_en": "今日大雪：雪纷飞，仲冬始",
       "summary_en": "IT之家 12 月 7 日消息，今天是二十四节气中的第 21 个节气大雪，也是冬季的第 3 个节气，标志着仲冬（即农历十一月）时节的正式开始，气温将更低，白昼也将更短。 ①今日迎来“大雪”节气，标志着仲冬时节正式开始。②此时节， 天气会比“小雪”节气时更冷，下雪的可能性也比“小雪”时更大 。③气温越来越低，水面凝冰，北风卷地，瑞雪将临，万物冬藏。④冬日景象丛生，雾凇挂满枝，片片雪花飘。大雪至，新年也不远了，你期待吗？ 大雪的意思是天气更冷，降雪的可能性比小雪时更大了，并不指降雪量一定很大。天文角度来看，大雪节气，太阳黄经达 255 度。大雪，顾名思义，雪量大。古人云：“大者，盛也，至此而雪盛也”。到了这个时段，雪往往下得大、范围也广。 大雪起源 大雪节气的由来每年公历 12 月 7 日左右，太阳到达黄经 255 度时，即为“大雪”节气。我国古代将“大雪”分为三候：“一候鹖鴠不鸣；二候虎始交；三候荔挺出。”这是说此时因天气寒冷，寒号鸟不再鸣叫了；此时是阴气最盛时期，正所谓盛极而衰，阳气有所萌动，老虎开始有求偶行为；“荔挺”为兰草的一种，也感到阳气的萌动而抽出新芽。《月令七十二候集解》说：“至此而雪盛也。”大雪的意思是天气更冷，",
       "is_unverified": false,
@@ -1872,14 +1939,14 @@
       "published_date": "2026-12-06",
       "published_ts": 1796540405,
       "region_zh": "中国大陆",
-      "lat": 35.8,
-      "lon": 104.2,
+      "lat": 34.71,
+      "lon": 105.46,
       "title_en": "你的音乐年度报告，怎么越来越有 AI 味了？",
-      "summary_en": "音乐会自己说话 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "summary_en": "音乐会自己说话",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
-      "featured": true,
+      "featured": false,
       "title_zh": "音乐年度报告AI化趋势明显，用户反馈两极",
       "tldr": "音乐年度报告AI化趋势明显，用户反馈不一。",
       "fact_detail": "Apple Music和Spotify的年度报告采用AI技术，引发用户对AI在音乐报告中的应用的讨论。",
@@ -1907,14 +1974,14 @@
       "published_date": "2026-12-06",
       "published_ts": 1796541386,
       "region_zh": "中国大陆",
-      "lat": 35.8,
-      "lon": 104.2,
+      "lat": 35.28,
+      "lon": 104.29,
       "title_en": "OhMyShot：开源 CleanShot X 替代，一站式搞定常见需求",
       "summary_en": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
-      "featured": true,
+      "featured": false,
       "title_zh": "开源截图工具OhMyShot发布，替代CleanShot X",
       "tldr": "开源截图工具OhMyShot发布，可替代CleanShot X",
       "fact_detail": "少数派社区推出开源截图工具OhMyShot，旨在替代CleanShot X，提供更优的截图和OCR功能。",
@@ -1997,15 +2064,7 @@
       "fact_detail": "Steam取消原定于2月的Next Fest，导致独立游戏开发者Imagination Port等面临开发、推广和财务困境。",
       "context_impact": "Next Fest是Steam为独立游戏开发者提供展示平台的活动，取消对开发者影响重大。",
       "outlook_prediction": "Steam可能需要重新考虑Next Fest的举办方式，以减轻对开发者的负面影响。",
-      "terms": [
-        {
-          "term": "Early Access",
-          "category": "游戏",
-          "summary": "早期访问，指游戏在正式发布前向玩家开放测试。",
-          "analogy": "就像试吃一样，让玩家先体验游戏。",
-          "impact": "在新闻中，Early Access指Imagination Port的游戏Encave在正式发布前的测试阶段。"
-        }
-      ]
+      "terms": []
     },
     {
       "id": "360c23dd24da",
@@ -2061,8 +2120,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796571345,
       "region_zh": "全球",
-      "lat": 34.1,
-      "lon": -118.2,
+      "lat": 23.84,
+      "lon": 48.08,
       "title_en": "Emotional Verstappen passes Piastri for thrilling win",
       "summary_en": "Red Bull's Max Verstappen drives one of his great races to win a gripping Abu Dhabi Grand Prix, passing four cars in the closing stages.",
       "is_unverified": false,
@@ -2103,8 +2162,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796404860,
       "region_zh": "美国 / NASA 探月",
-      "lat": 28.57,
-      "lon": -80.65,
+      "lat": 39.68,
+      "lon": -76.01,
       "title_en": "Artemis III Crew Inspects Orion",
       "summary_en": "The Artemis III crew smile through a window panel of their Orion spacecraft during a visit to NASA’s Kennedy Space Center in Florida on Tuesday, Nov. 17, 2026.",
       "is_unverified": false,
@@ -2138,8 +2197,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796571857,
       "region_zh": "中国大陆",
-      "lat": 35.8,
-      "lon": 104.2,
+      "lat": 36.4,
+      "lon": 102.94,
       "title_en": "古尔曼：苹果公司正内部讨论为人工智能助手打造应用商店",
       "summary_en": "IT之家 12 月 6 日消息，彭博社记者马克 · 古尔曼今日发布新一期《Power On》，爆料称苹果公司正在进行关于为人工智能助手打造应用商店的内部讨论。其中一种设想是，当用户下载某个 iPhone 应用时，相关的智能助手也会自动安装到用户设备上 —— 就像现在的 iMessage 扩展功能一样。 IT之家从文中获悉，古尔曼提到，与 2007 年苹果为移动计算重新设计软件不同，公司内部似乎没有动力为这个新时代重新设计 iOS。相反，过去几年，苹果一直在现有基于应用的操作系统和界面中叠加人工智能技术和 Siri 助手功能，而非从根本上重新思考其软件以适应新的计算范式。 他认为，苹果有财务上的理由犹豫不决：颠覆应用以支持人工智能代理， 可能会危及其每年超过 200 亿美元 （IT之家注：现汇率约合 1,337.18 亿元人民币） 的 App Store 业务 。此外，苹果每年通过与谷歌的搜索协议赚取约 200 亿美元 （现汇率约合 1,337.18 亿元人民币） ，如果苹果将用户从 Safari 搜索转向用 AI 查询，这一安排将面临更大压力。每家公司损失几十亿美元，可能就是收入增长与股价下跌之间的差距。 还有其他因素。在苹",
       "is_unverified": false,
@@ -2180,10 +2239,10 @@
       "published_date": "2026-12-06",
       "published_ts": 1796514153,
       "region_zh": "中国大陆",
-      "lat": 35.8,
-      "lon": 104.2,
+      "lat": 34.94,
+      "lon": 104.68,
       "title_en": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
-      "summary_en": "人类原本为量子计算时代准备的安全方案，如今也因为 AI 的到来，不得不提前启用。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "summary_en": "人类原本为量子计算时代准备的安全方案，如今也因为 AI 的到来，不得不提前启用。",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
@@ -2222,8 +2281,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796574643,
       "region_zh": "法国",
-      "lat": 46.2,
-      "lon": 6.1,
+      "lat": 49.16,
+      "lon": 1.34,
       "title_en": "Polymarket (34.4%, 24h +3.0%): Next French Presidential Election",
       "summary_en": "Polymarket prediction market alert (unverified market odds): 'Next French Presidential Election'. 24h trading volume: $530K. Highlighted outcome 'David Lisnard' trades at 34.4% implied probability (24h change: +3.0%). Background: The next French presidential election is currently expected to be held around April 2027. This market pertains to the outcome of the next French presidential election, regardless of whether it follows the scheduled end of the current term o",
       "is_unverified": true,
@@ -2248,8 +2307,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796572464,
       "region_zh": "美国",
-      "lat": 38.67,
-      "lon": -78.47,
+      "lat": 39.16,
+      "lon": -75.56,
       "title_en": "The White House has warned Venezuelan opposition leader Maria Corina Machado against interfering with U.S.-negotiated oil deals.",
       "summary_en": "The White House has warned Venezuelan opposition leader Maria Corina Machado against interfering with U.S.-negotiated oil deals. Washington said the agreements are permanent and any attempt to overturn them would trigger a serious dispute. Machado’s adviser said her administration would honor all lawful oil contracts with U.S. companies. Source: Axios",
       "is_unverified": true,
@@ -2283,8 +2342,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796522140,
       "region_zh": "全球",
-      "lat": 34.0,
-      "lon": 42.0,
+      "lat": 39.34,
+      "lon": -76.52,
       "title_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US",
       "summary_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US military personnel at the Fort Hood army base in Texas in 2009, in accordance with Uniform Code of Military Justice and Army Regulations ➡️ Hasan…",
       "is_unverified": true,
@@ -2318,10 +2377,10 @@
       "published_date": "2026-12-06",
       "published_ts": 1796493667,
       "region_zh": "伊朗 / 波斯湾",
-      "lat": 24.84,
-      "lon": 121.38,
+      "lat": 33.23,
+      "lon": 53.94,
       "title_en": "#USA #Iran Iran's Islamic Revolutionary Guard Corps (IRGC) Navy says it captured a U.S.",
-      "summary_en": "#USA #Iran Iran's Islamic Revolutionary Guard Corps (IRGC) Navy says it captured a U.S. Corsair unmanned surface vessel in the Strait of Hormuz, claiming it was used in the rescue of a downed F-16 pilot and estimating its value at more than $1.5 million. Subscribe to @OSINTdefender Chat room",
+      "summary_en": "#USA #Iran Iran's Islamic Revolutionary Guard Corps (IRGC) Navy says it captured a U.S. Corsair unmanned surface vessel in the Strait of Hormuz, claiming it was used in the rescue of a downed F-16 pilot and estimating its value at more than $1.5 million.",
       "is_unverified": true,
       "signal_type": "osint",
       "signal_label": "开源情报 · 待核实",
@@ -2353,8 +2412,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796572390,
       "region_zh": "美国",
-      "lat": 40.04,
-      "lon": -76.34,
+      "lat": 39.21,
+      "lon": -78.29,
       "title_en": "Trump: WE DON’T NEED A LITTLE RATE CUT, WE NEED A GIANT ONE, SO THAT THE MONEY MADE CAN BE USED TO PAY DOWN DEBT, N",
       "summary_en": "Trump: WE DON’T NEED A LITTLE RATE CUT, WE NEED A GIANT ONE, SO THAT THE MONEY MADE CAN BE USED TO PAY DOWN DEBT, NOT MORE AND MORE INTEREST ACCUMULATION. THE FED MUST ACT QUICKLY. TIME IS OF THE ESSENCE!",
       "is_unverified": true,
@@ -2388,8 +2447,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796549622,
       "region_zh": "德国",
-      "lat": 52.89,
-      "lon": 14.57,
+      "lat": 52.37,
+      "lon": 13.64,
       "title_en": "NEW - Franziska Brantner, leader of the Green Party in Germany calls for the population to be made even poorer so t",
       "summary_en": "NEW - Franziska Brantner, leader of the Green Party in Germany calls for the population to be made even poorer so that the climate can finally be saved: \"We must transform our economy so that it operates within planetary boundaries… Only then we can prevent a climate catastrophe… That also means some things must shrink. And that is a good thing!\" Germany's \"energy transition\" has been a complete failure. The expansion of wind and solar power has left the country reliant on electricity imports from its neighbours. O",
       "is_unverified": true,
@@ -2423,10 +2482,10 @@
       "published_date": "2026-12-06",
       "published_ts": 1796540453,
       "region_zh": "中东",
-      "lat": 33.49,
-      "lon": 54.3,
+      "lat": 31.67,
+      "lon": 52.71,
       "title_en": "#ME Foreign ministers from Iran, Saudi Arabia, Türkiye, Pakistan and Egypt, alongside Qatar’s prime minister, urged",
-      "summary_en": "#ME Foreign ministers from Iran, Saudi Arabia, Türkiye, Pakistan and Egypt, alongside Qatar’s prime minister, urged stronger dialogue and diplomatic efforts to ease regional tensions at the Doha Forum on December 6, 2026. A separate meeting of the four-country R4 group—Saudi Arabia, Türkiye, Pakistan and Egypt—backed mediation by Qatar and Pakistan and political solutions to security concerns. Subscribe to @OSINTdefender Chat room",
+      "summary_en": "#ME Foreign ministers from Iran, Saudi Arabia, Türkiye, Pakistan and Egypt, alongside Qatar’s prime minister, urged stronger dialogue and diplomatic efforts to ease regional tensions at the Doha Forum on December 6, 2026. A separate meeting of the four-country R4 group—Saudi Arabia, Türkiye, Pakistan and Egypt—backed mediation by Qatar and Pakistan and political solutions to security concerns.",
       "is_unverified": true,
       "signal_type": "osint",
       "signal_label": "开源情报 · 待核实",
@@ -2493,10 +2552,10 @@
       "published_date": "2026-12-07",
       "published_ts": 1796572800,
       "region_zh": "中国大陆",
-      "lat": 36.58,
-      "lon": 103.6,
+      "lat": 36.11,
+      "lon": 105.1,
       "title_en": "What Happens To S&P Earnings When AI CapEx Stops Growing? Goldman Runs The Numbers...",
-      "summary_en": "What Happens To S&P Earnings When AI CapEx Stops Growing? Goldman Runs The Numbers... The S&P 500 just reported its best quarter of earnings growth in years. The market couldn't care less. Index EPS rose 37% y/y in Q3, an acceleration from 33% in Q2, yet since the October 6 record high the S&P is down 7%. Look under the hood and the split is stark: S&P 500 AI infrastructure stocks have returned -22% over that period, while the rest of the index is up 7% . In other words, the market has quietly decided that 2027 is ",
+      "summary_en": "What Happens To S&P Earnings When AI CapEx Stops Growing? Goldman Runs The Numbers... The S&P 500 just reported its best quarter of earnings growth in years. The market couldn't care less. Index EPS rose 37% y/y in Q3, an acceleration from 33% in Q2, yet since the October 6 record high the S&P is down 7%. Look under the hood and the split is stark: S&P 500 AI infrastructure stocks have returned -22% over that period, while the rest of the index is up 7% . In other words, the market has quietly decided that 2027 is",
       "is_unverified": true,
       "signal_type": "rumor",
       "signal_label": "小道爆料 · 未经证实",
@@ -2528,8 +2587,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796570655,
       "region_zh": "美国",
-      "lat": 37.63,
-      "lon": -77.03,
+      "lat": 40.17,
+      "lon": -76.61,
       "title_en": "JUST IN: 🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\" 🔴 Source: WG News Terminal",
       "summary_en": "JUST IN: 🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\" 🔴 Source: WG News Terminal",
       "is_unverified": true,
@@ -2563,8 +2622,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796491920,
       "region_zh": "美国",
-      "lat": 40.7,
-      "lon": -74.0,
+      "lat": 39.84,
+      "lon": -78.23,
       "title_en": "BREAKING: OpenAI and Anthropic confirm they discovered weaknesses in Internet encryption.",
       "summary_en": "BREAKING: OpenAI and Anthropic confirm they discovered weaknesses in Internet encryption.",
       "is_unverified": true,
@@ -2592,7 +2651,7 @@
       "lat": 35.6,
       "lon": 139.7,
       "title_en": "Should Lucia Take Steroids in GTA 6? VCIA Gym Missions, Explained",
-      "summary_en": "In Chapter Four of GTA 6, Lucia is offered steroids in the gym, but should she take them? Here are both outcomes, explained. The post Should Lucia Take Steroids in GTA 6? VCIA Gym Missions, Explained appeared first on Insider Gaming .",
+      "summary_en": "In Chapter Four of GTA 6, Lucia is offered steroids in the gym, but should she take them? Here are both outcomes, explained.",
       "is_unverified": true,
       "signal_type": "rumor",
       "signal_label": "小道爆料 · 未经证实",
@@ -2624,8 +2683,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796405700,
       "region_zh": "美国",
-      "lat": 35.6,
-      "lon": 139.7,
+      "lat": 38.74,
+      "lon": -76.91,
       "title_en": "SCOOP: EA's new Iron Man game, showcased yesterday, was originally planned to be shown at The Game Awards.",
       "summary_en": "SCOOP: EA's new Iron Man game, showcased yesterday, was originally planned to be shown at The Game Awards. But it was pulled because an unfinished trailer leaked in August https://www.bloomberg.com/news/newsletters/2026-12-04/-iron-man-game-pulled-from-game-awards-after-trailer-leak-game-on?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjQwNTcxMSwiZXhwIjoxNzk3MDEwNTExLCJhcnRpY2xlSWQiOiJUUEo3QjFLR1pBSjkwMCIsImJjb25uZWN0SWQiOiJCMUVBQkI5NjQ2QUM0REZFQTJBRkI",
       "is_unverified": true,
@@ -2659,8 +2718,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796405230,
       "region_zh": "英国",
-      "lat": 35.6,
-      "lon": 139.7,
+      "lat": 52.41,
+      "lon": -1.15,
       "title_en": "GTA 6 Full Sahara Driver secret mission walkthrough",
       "summary_en": "How to become a Sahara Delivery Driver in Grand Theft Auto 6",
       "is_unverified": true,
@@ -2685,8 +2744,8 @@
       "published_date": "2026-12-07",
       "published_ts": 1796574643,
       "region_zh": "美国",
-      "lat": 38.67,
-      "lon": -76.52,
+      "lat": 38.95,
+      "lon": -75.92,
       "title_en": "Polymarket (1.1%, 24h 基本持平): Will the US confirm that aliens exist by...?",
       "summary_en": "Polymarket prediction market alert (unverified market odds): 'Will the US confirm that aliens exist by...?'. 24h trading volume: $546K. Highlighted outcome 'December 31' trades at 1.1% implied probability (24h change: 基本持平). Background: This market will resolve to \"Yes\" if the President of the United States, any member of the Cabinet of the United States, any member of the Joint Chiefs of Staff, or any US federal agency definitively states that extraterrestrial life or tec",
       "is_unverified": true,
@@ -2727,8 +2786,8 @@
       "published_date": "2026-12-06",
       "published_ts": 1796570496,
       "region_zh": "全球科技文娱",
-      "lat": 34.1,
-      "lon": -118.2,
+      "lat": 39.99,
+      "lon": -77.69,
       "title_en": "Apple developing new fake leather material to replace TechWoven: report",
       "summary_en": "Bloomberg’s Mark Gurman today reports that Apple is developing a new material to potentially replace its current lineup of TechWoven iPhone cases and other accessories. The new fake leather material is based on mycelium; fungal fibers found in mushrooms. This material apparently can be made to be a direct leather substitute, rather than TechWoven’s textured nylon-like properties. more…",
       "is_unverified": true,
@@ -2804,8 +2863,8 @@
       "published_date": "2026-12-05",
       "published_ts": 1796422557,
       "region_zh": "大洋洲 / 斐济",
-      "lat": -21.83,
-      "lon": -179.64,
+      "lat": 34.1,
+      "lon": -118.2,
       "title_en": "USGS Significant Earthquake M6.4 detected near Fiji region",
       "summary_en": "Automated geophysical alert from USGS: Magnitude 6.4 earthquake at depth 571.0 km near Fiji region. No immediate tsunami flag. Preliminary automated seismic parameters subject to revision; local damage assessments pending.",
       "is_unverified": true,

@@ -211,6 +211,11 @@ class TermExplainer {
     this.termTitle.textContent = term;
     this.termCategory.textContent = category || '词条解读';
     this.termContent.innerHTML = htmlBody;
+    if (this.btnClose) {
+      const readerOpen = !document.getElementById('reader-backdrop')?.classList.contains('hidden');
+      const glossOpen = !document.getElementById('glossary-backdrop')?.classList.contains('hidden');
+      this.btnClose.textContent = readerOpen ? '← 返回正文' : glossOpen ? '← 返回词库' : '← 返回简报';
+    }
     this.backdrop.classList.remove('hidden');
   }
 
@@ -295,21 +300,23 @@ class TermExplainer {
         '词库外词条',
         `
           <div class="ex-block">
-            <div class="ex-label">尚未收录在内置 245+ 词库中</div>
-            <div class="ex-text">你可以在右上角 <strong>设置</strong> 填入免费的 Gemini / 硅基流动 Key，开启任意生僻词的现场大白话解读；或直接点击下方百科查看：</div>
+            <div class="ex-label">暂未收录于内置离线词库</div>
+            <div class="ex-text">你可以一键检索本站与「${this.escapeHtml(clean)}」相关的全部报道，或直接前往百科查阅背景释义：</div>
           </div>
           <div class="ex-fallback-links">
-            <a class="btn-outline-link" href="${baikeUrl}" target="_blank" rel="noopener noreferrer">百度百科 ↗</a>
+            <button class="btn-primary-sm" id="btn-search-term-onsite">站内搜「${this.escapeHtml(clean)}」</button>
             <a class="btn-outline-link" href="${wikiUrl}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a>
-            <button class="btn-primary-sm" id="btn-jump-settings-inline">配置免费实时划词</button>
+            <a class="btn-outline-link" href="${baikeUrl}" target="_blank" rel="noopener noreferrer">百度百科 ↗</a>
           </div>
         `
       );
-      const jumpBtn = document.getElementById('btn-jump-settings-inline');
-      if (jumpBtn) {
-        jumpBtn.addEventListener('click', () => {
+      const searchBtn = document.getElementById('btn-search-term-onsite');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', () => {
           this.closeModal();
-          document.getElementById('btn-open-settings')?.click();
+          if (typeof window.__wpSearchTerm === 'function') {
+            window.__wpSearchTerm(clean);
+          }
         });
       }
       return;

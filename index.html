@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20" />
+  <link rel="stylesheet" href="./assets/styles.css?v=22" />
 </head>
 <body>
   <!-- Floating Toast & Pull-to-Refresh Indicator -->
@@ -32,8 +32,9 @@
         <button class="icon-btn" id="btn-refresh-data" title="手动刷新最新简报" aria-label="手动刷新">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
-        <button class="icon-btn" id="btn-open-globe" title="全球态势与空间站" aria-label="全球态势地图">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+        <button class="pill-icon-btn pill-globe-btn" id="btn-open-globe" title="全球态势与空间站" aria-label="全球态势地图">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+          <span>态势</span>
         </button>
         <button class="pill-icon-btn" id="btn-open-glossary" title="离线专业词库" aria-label="专业词库">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -49,124 +50,159 @@
       </div>
     </header>
 
-    <!-- Compact Signature Silk-Wave Hero Digest (shows 2 key threads above fold, expands on tap) -->
-    <section class="hero-digest exec-card" id="exec-summary-section">
-      <canvas id="ambient-wave-canvas" aria-hidden="true"></canvas>
-      <div class="hero-digest-inner">
-        <div class="hero-top-row">
-          <span class="hero-kicker" id="exec-date">今日核心脉络</span>
-          <span class="hero-stat-pill" id="hero-source-pill">40 信源</span>
-        </div>
-        <h1 class="hero-headline" id="exec-headline">正在载入全球要闻速览…</h1>
-        <div class="hero-threads readable-area" id="exec-threads-primary"></div>
-        <div class="hero-more-wrap hidden" id="exec-more-wrap">
-          <div class="hero-threads readable-area" id="exec-threads-extra"></div>
-          <div class="hero-wp-block" id="exec-wp-block">
-            <div class="hero-wp-label">未来 1~3 天观察焦点</div>
-            <ul class="hero-watchpoints readable-area" id="exec-watchpoints"></ul>
-          </div>
-        </div>
-        <p class="hero-overview readable-area hidden" id="exec-overview"></p>
-        <div class="hero-footer-row">
-          <button class="hero-expand-btn" id="btn-toggle-hero-more" aria-expanded="false">
-            <span id="hero-more-label">展开其余脉络与观察焦点</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <span class="hero-hint" id="hero-unread-hint"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slim Market Ticker -->
+    <!-- Interactive Market Ticker with 5d Sparklines & Click-to-Filter -->
     <section class="market-section" aria-label="全球主要市场">
       <div class="market-strip" id="market-strip"></div>
+      <div class="market-linked-bar hidden" id="market-linked-bar">
+        <div class="market-linked-info">
+          <span class="market-linked-title" id="market-linked-title"></span>
+          <span class="market-linked-sub" id="market-linked-sub"></span>
+        </div>
+        <button class="active-filter-reset" id="btn-clear-market-filter">退出关联</button>
+      </div>
     </section>
 
-    <!-- Ultra-Slim Single-Row Sticky Nav + On-Demand Filter Drawer -->
-    <div class="sticky-nav-wrap" id="sticky-nav">
-      <div class="sticky-nav-bar">
-        <nav class="category-tabs" id="category-tabs" role="tablist">
-          <button class="cat-tab active" data-cat="featured">推荐</button>
-          <button class="cat-tab" data-cat="military">军事</button>
-          <button class="cat-tab" data-cat="politics">政治</button>
-          <button class="cat-tab" data-cat="finance">金融</button>
-          <button class="cat-tab" data-cat="gaming">游戏</button>
-          <button class="cat-tab" data-cat="entertainment">科娱</button>
-          <button class="cat-tab" data-cat="all">全部</button>
-          <button class="cat-tab" data-cat="history">历史</button>
-          <button class="cat-tab" data-cat="saved">收藏</button>
-        </nav>
-
-        <div class="nav-tools">
-          <button class="nav-tool-btn" id="btn-toggle-tools" title="搜索与地区筛选" aria-label="搜索与筛选" aria-expanded="false">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-            <span class="nav-tool-dot hidden" id="nav-tool-dot"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Per-Category Sub-Tabs: Official Reports vs Unverified Rumors/Signals (hidden on Featured/History/Saved) -->
-      <div class="cat-subtabs hidden" id="cat-subtabs" role="tablist" aria-label="信源类型切换">
-        <button class="sub-tab active" data-subtab="official" id="subtab-official">权威报道</button>
-        <button class="sub-tab sub-tab-signal" data-subtab="rumor" id="subtab-rumor">
-          <span class="signal-dot"></span>
-          <span id="subtab-rumor-label">传闻风声</span>
-        </button>
-      </div>
-
-      <!-- Collapsible Search + Origin Filter Drawer -->
-      <div class="filter-drawer hidden" id="filter-drawer">
-        <div class="toolbar-row">
-          <div class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="search-input" placeholder="搜索关键词、游戏、国家或媒体…" autocomplete="off" />
-            <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="清空搜索">✕</button>
+    <!-- Responsive Two-Column Newsroom Grid (Single Column on Mobile, Split Reader on Desktop >=960px) -->
+    <div class="workspace-grid">
+      <div class="feed-column">
+        <!-- Compact Signature Silk-Wave Hero Digest (streamlined on mobile; full overview on desktop right pane) -->
+        <section class="hero-digest exec-card" id="exec-summary-section">
+          <canvas id="ambient-wave-canvas" aria-hidden="true"></canvas>
+          <div class="hero-digest-inner">
+            <div class="hero-top-row">
+              <span class="hero-kicker" id="exec-date">今日核心脉络</span>
+              <span class="hero-stat-pill" id="hero-source-pill">40 信源</span>
+            </div>
+            <h1 class="hero-headline" id="exec-headline">正在载入全球要闻速览…</h1>
+            <div class="hero-threads readable-area" id="exec-threads-primary"></div>
+            <div class="hero-more-wrap hidden" id="exec-more-wrap">
+              <div class="hero-threads readable-area" id="exec-threads-extra"></div>
+              <div class="hero-wp-block" id="exec-wp-block">
+                <div class="hero-wp-label">未来 1~3 天观察焦点</div>
+                <ul class="hero-watchpoints readable-area" id="exec-watchpoints"></ul>
+              </div>
+            </div>
+            <p class="hero-overview readable-area hidden" id="exec-overview"></p>
+            <div class="hero-footer-row">
+              <button class="hero-expand-btn" id="btn-toggle-hero-more" aria-expanded="false">
+                <span id="hero-more-label">展开其余脉络与观察焦点</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <span class="hero-hint" id="hero-unread-hint"></span>
+            </div>
           </div>
-          <span class="feed-count-meta" id="feed-count-meta"></span>
+        </section>
+
+        <!-- Clean Channel Nav + Always-Reachable Perspective & Library Bar -->
+        <div class="sticky-nav-wrap" id="sticky-nav">
+          <div class="sticky-nav-bar">
+            <nav class="category-tabs" id="category-tabs" role="tablist">
+              <button class="cat-tab active" data-cat="featured">推荐</button>
+              <button class="cat-tab" data-cat="military">军事</button>
+              <button class="cat-tab" data-cat="politics">政治</button>
+              <button class="cat-tab" data-cat="finance">金融</button>
+              <button class="cat-tab" data-cat="gaming">游戏</button>
+              <button class="cat-tab" data-cat="entertainment">科娱</button>
+              <button class="cat-tab" data-cat="all">全部</button>
+            </nav>
+
+            <div class="nav-tools">
+              <button class="nav-tool-btn" id="btn-toggle-tools" title="搜索关键词" aria-label="搜索" aria-expanded="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                <span class="nav-tool-dot hidden" id="nav-tool-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Always-visible Origin Perspectives + Decoupled History/Saved Library Pills -->
+          <div class="utility-strip">
+            <div class="origin-filter-row" id="origin-filter-row" role="group" aria-label="来源地区筛选">
+              <button class="origin-pill active" data-origin="all">全区域</button>
+              <button class="origin-pill" data-origin="国内">国内</button>
+              <button class="origin-pill" data-origin="台湾">台湾</button>
+              <button class="origin-pill" data-origin="华语国际">华语</button>
+              <button class="origin-pill" data-origin="国际">海外</button>
+            </div>
+            <div class="library-pills" role="group" aria-label="个人归档与收藏">
+              <button class="lib-pill" data-cat="history" id="lib-tab-history">历史</button>
+              <button class="lib-pill" data-cat="saved" id="lib-tab-saved">收藏</button>
+            </div>
+          </div>
+
+          <!-- Per-Category Sub-Tabs: Official Reports vs Unverified Rumors/Signals -->
+          <div class="cat-subtabs hidden" id="cat-subtabs" role="tablist" aria-label="信源类型切换">
+            <button class="sub-tab active" data-subtab="official" id="subtab-official">权威报道</button>
+            <button class="sub-tab sub-tab-signal" data-subtab="rumor" id="subtab-rumor">
+              <span class="signal-dot"></span>
+              <span id="subtab-rumor-label">传闻风声</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Search Input Drawer -->
+          <div class="filter-drawer hidden" id="filter-drawer">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="search-input" placeholder="搜索关键词、公司、国家或媒体…" autocomplete="off" />
+                <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="清空搜索">✕</button>
+              </div>
+              <span class="feed-count-meta" id="feed-count-meta"></span>
+            </div>
+          </div>
         </div>
 
-        <div class="origin-filter-row" id="origin-filter-row" role="group" aria-label="来源地区筛选">
-          <button class="origin-pill active" data-origin="all">全区域</button>
-          <button class="origin-pill" data-origin="国内">国内</button>
-          <button class="origin-pill" data-origin="台湾">台湾</button>
-          <button class="origin-pill" data-origin="华语国际">华语国际</button>
-          <button class="origin-pill" data-origin="国际">海外外媒</button>
+        <!-- Active Search Filter Strip -->
+        <div class="active-filter-bar hidden" id="active-filter-bar">
+          <span id="active-filter-text"></span>
+          <button class="active-filter-reset" id="btn-reset-filters">清除筛选</button>
         </div>
+
+        <!-- History Archive Filter Banner -->
+        <section class="history-banner hidden" id="history-banner">
+          <div class="history-banner-top">
+            <span class="history-banner-title">历史归档</span>
+            <span class="history-banner-rule" id="history-rule-text">收录 2 天前至 14 天内简报 · 超期自动清理</span>
+          </div>
+          <div class="history-date-pills" id="history-date-pills"></div>
+        </section>
+
+        <!-- Unverified Rumor/Signal Disclaimer Strip -->
+        <div class="rumor-disclaimer-bar hidden" id="rumor-disclaimer-bar">
+          <span class="rumor-disclaimer-dot"></span>
+          <span>以下为预测市场盘口、开源情报 (OSINT)、社区爆料与监测先兆，早于正规通讯社发出，<strong>均未经官方核实</strong>，仅供参考甄别。</span>
+        </div>
+
+        <!-- Quick-Scan Compact Feed -->
+        <main class="news-feed" id="news-feed"></main>
+
+        <!-- Load More Footer -->
+        <div class="feed-pagination hidden" id="feed-pagination">
+          <button class="load-more-btn" id="btn-load-more">展开更多</button>
+        </div>
+
+        <footer class="app-footer">
+          <div>正规报道来自公开权威一手信源；标有「未经证实 / 待核实」的条目来自预测市场、开源情报及社区爆料，仅供参考甄别。</div>
+        </footer>
       </div>
+
+      <!-- Desktop Permanent Split Reader Pane (visible only on >=960px screens) -->
+      <aside class="desktop-reader-pane" id="desktop-reader-pane" aria-label="深读面板">
+        <div class="desktop-reader-topbar hidden" id="desktop-reader-topbar">
+          <button class="sheet-back-btn" id="btn-desktop-back-digest">← 今日导读</button>
+          <div class="reader-meta-pill" id="desktop-reader-meta"></div>
+          <button class="reader-save-icon-btn" id="btn-desktop-save" title="收藏" aria-label="收藏文章">☆</button>
+        </div>
+        <div class="reader-progress-track" aria-hidden="true">
+          <div class="reader-progress-fill" id="desktop-progress-fill"></div>
+        </div>
+        <div class="desktop-reader-scroll readable-area" id="desktop-reader-body"></div>
+        <div class="reader-footer-bar hidden" id="desktop-reader-footer">
+          <button class="reader-nav-btn" id="btn-desktop-prev">← 上一篇</button>
+          <a class="reader-source-btn" id="btn-desktop-source" href="#" target="_blank" rel="noopener noreferrer">权威原文 ↗</a>
+          <button class="reader-nav-btn" id="btn-desktop-next">下一篇 →</button>
+        </div>
+      </aside>
     </div>
-
-    <!-- Active Filter Indicator Strip (visible only when drawer closed & filter/search active) -->
-    <div class="active-filter-bar hidden" id="active-filter-bar">
-      <span id="active-filter-text"></span>
-      <button class="active-filter-reset" id="btn-reset-filters">清除筛选</button>
-    </div>
-
-    <!-- History Archive Filter Banner (shown only on History tab) -->
-    <section class="history-banner hidden" id="history-banner">
-      <div class="history-banner-top">
-        <span class="history-banner-title">历史归档</span>
-        <span class="history-banner-rule" id="history-rule-text">收录 2 天前至 14 天内简报 · 超期自动清理</span>
-      </div>
-      <div class="history-date-pills" id="history-date-pills"></div>
-    </section>
-
-    <!-- Unverified Rumor/Signal Disclaimer Strip (shown only when viewing Rumor sub-tab) -->
-    <div class="rumor-disclaimer-bar hidden" id="rumor-disclaimer-bar">
-      <span class="rumor-disclaimer-dot"></span>
-      <span>以下为预测市场盘口、开源情报 (OSINT)、社区爆料与监测先兆，早于正规通讯社发出，<strong>均未经官方核实</strong>，仅供参考甄别。</span>
-    </div>
-
-    <!-- Quick-Scan Compact Feed -->
-    <main class="news-feed" id="news-feed"></main>
-
-    <!-- Load More Footer -->
-    <div class="feed-pagination hidden" id="feed-pagination">
-      <button class="load-more-btn" id="btn-load-more">展开更多</button>
-    </div>
-
-    <footer class="app-footer">
-      <div>正规报道来自公开权威一手信源；标有「未经证实 / 待核实」的条目来自预测市场、开源情报及社区爆料，仅供参考甄别。</div>
-    </footer>
   </div>
 
   <!-- Floating Back to Top -->
@@ -212,7 +248,7 @@
       <div class="sheet-drag-zone">
         <div class="sheet-grabber"></div>
         <div class="sheet-header">
-          <button class="sheet-back-btn" id="btn-close-globe" aria-label="返回">← 返回</button>
+          <button class="sheet-back-btn" id="btn-close-globe" aria-label="返回列表">← 返回列表</button>
           <div class="sheet-header-titles">
             <h3 class="sheet-title">全球实时态势</h3>
           </div>
@@ -229,7 +265,7 @@
         </div>
         <div class="globe-stage-box">
           <canvas id="globe-canvas"></canvas>
-          <div class="globe-hint-pill">双指捏合 / 滚轮放大 · 点击圆点看详情</div>
+          <div class="globe-hint-pill">滚轮 / 双指放大 · 点圆点看详情</div>
           <div class="globe-zoom-controls" aria-label="地球缩放控制">
             <button class="globe-zoom-btn" id="btn-globe-zoom-in" title="放大" aria-label="放大">＋</button>
             <span class="globe-zoom-readout" id="globe-zoom-readout">1.0×</span>
@@ -254,18 +290,18 @@
           </div>
         </div>
 
-        <!-- Distinct-Shape Disaster & Layer Toggles -->
+        <!-- Distinct-Shape Disaster & Layer Toggles (clean defaults: news + quakes + storms) -->
         <div class="globe-legend-box">
           <div class="globe-legend-header">
-            <span class="globe-legend-title">实时灾害与图层开关（不同形状区分）</span>
+            <span class="globe-legend-title">实时灾害与图层开关（按需点亮）</span>
           </div>
           <div class="layer-pills" id="layer-pills">
             <button class="layer-pill active" data-layer="news"><span class="sym-dot">●</span>情报 <span id="cnt-news">0</span></button>
             <button class="layer-pill active" data-layer="earthquakes"><span class="sym-quake">◎</span>地震 <span id="cnt-quakes">0</span></button>
             <button class="layer-pill active" data-layer="storms"><span class="sym-storm">◌</span>台风/风暴 <span id="cnt-storms">0</span></button>
-            <button class="layer-pill active" data-layer="wildfires"><span class="sym-fire">▲</span>野火 <span id="cnt-fires">0</span></button>
-            <button class="layer-pill active" data-layer="floods"><span class="sym-flood">▼</span>洪水 <span id="cnt-floods">0</span></button>
-            <button class="layer-pill active" data-layer="volcanoes"><span class="sym-volc">◆</span>火山 <span id="cnt-volcanoes">0</span></button>
+            <button class="layer-pill" data-layer="wildfires"><span class="sym-fire">▲</span>野火 <span id="cnt-fires">0</span></button>
+            <button class="layer-pill" data-layer="floods"><span class="sym-flood">▼</span>洪水 <span id="cnt-floods">0</span></button>
+            <button class="layer-pill" data-layer="volcanoes"><span class="sym-volc">◆</span>火山 <span id="cnt-volcanoes">0</span></button>
           </div>
         </div>
       </div>
@@ -320,51 +356,65 @@
       <div class="sheet-drag-zone">
         <div class="sheet-grabber"></div>
         <div class="sheet-header">
-          <button class="sheet-back-btn" id="btn-close-settings" aria-label="返回">← 返回</button>
+          <button class="sheet-back-btn" id="btn-close-settings" aria-label="返回列表">← 返回列表</button>
           <div class="sheet-header-titles">
-            <h3 class="sheet-title">划词与阅读设置</h3>
+            <h3 class="sheet-title">阅读偏好设置</h3>
           </div>
           <span class="sheet-header-spacer"></span>
         </div>
       </div>
       <div class="sheet-body settings-body">
-        <p class="settings-intro">
-          已内置 <strong>245+</strong> 个军事、政治、金融与科技大白话词条（0 延迟离线秒查）。如需长按查询词库外的生僻词，可绑定任意免费接口（仅存本机）。
-        </p>
-        <label class="form-label">生僻词实时解析</label>
-        <select id="cfg-provider" class="form-control">
-          <option value="none">仅使用内置 245+ 词库（默认 0 配置）</option>
-          <option value="worker">Cloudflare Worker 代理（最安全免费）</option>
-          <option value="gemini">Google Gemini API（免费额度高）</option>
-          <option value="siliconflow">硅基流动 SiliconFlow（国内直连）</option>
-          <option value="openai">自定义 OpenAI 兼容接口</option>
-        </select>
-        <div id="group-worker-url" class="form-group hidden">
-          <label class="form-label">Cloudflare Worker 地址</label>
-          <input id="cfg-worker-url" class="form-control" type="url" placeholder="https://your-worker.workers.dev" />
-        </div>
-        <div id="group-api-base" class="form-group hidden">
-          <label class="form-label">接口 Base URL</label>
-          <input id="cfg-api-base" class="form-control" type="url" placeholder="https://api.siliconflow.cn/v1" />
-        </div>
-        <div id="group-api-model" class="form-group hidden">
-          <label class="form-label">模型名称</label>
-          <input id="cfg-api-model" class="form-control" type="text" placeholder="gemini-2.5-flash" />
-        </div>
-        <div id="group-api-key" class="form-group hidden">
-          <label class="form-label">API Key（仅存本机）</label>
-          <input id="cfg-api-key" class="form-control" type="password" placeholder="粘贴你的免费 Key" />
+        <div class="form-group" style="margin-top:0">
+          <label class="form-label" for="cfg-market-color">行情涨跌配色</label>
+          <select id="cfg-market-color" class="form-control">
+            <option value="cn">红涨绿跌（中文阅读习惯）</option>
+            <option value="us">绿涨红跌（美股/国际习惯）</option>
+          </select>
         </div>
 
-        <div class="settings-divider"></div>
-        <div class="form-group">
-          <label class="form-label" for="cfg-reader-passphrase">私人全文阅读口令（仅限站点所有者）</label>
-          <input id="cfg-reader-passphrase" class="form-control" type="password" placeholder="留空则保持公开合规摘要模式" autocomplete="off" />
-          <div class="settings-hint">仅存本机浏览器，用于本地 AES-256 解密个人完整全文归档；公开访问无需填写。</div>
-        </div>
+        <p class="settings-intro" style="margin-top:12px">
+          已内置 <strong>245+</strong> 个军事、政治、金融与科技大白话词条，阅读时轻点带点状底线的专业词即可 0 延迟秒懂。
+        </p>
+
+        <details class="settings-advanced" id="settings-advanced">
+          <summary class="settings-advanced-summary">高级与站点所有者选项（可选）</summary>
+          <div class="settings-advanced-body">
+            <label class="form-label" for="cfg-provider">生僻词实时 AI 解析接口</label>
+            <select id="cfg-provider" class="form-control">
+              <option value="none">仅使用内置词库 + 百科直达（默认 0 配置）</option>
+              <option value="worker">Cloudflare Worker 代理</option>
+              <option value="gemini">Google Gemini API</option>
+              <option value="siliconflow">硅基流动 SiliconFlow</option>
+              <option value="openai">自定义 OpenAI 兼容接口</option>
+            </select>
+            <div id="group-worker-url" class="form-group hidden">
+              <label class="form-label">Cloudflare Worker 地址</label>
+              <input id="cfg-worker-url" class="form-control" type="url" placeholder="https://your-worker.workers.dev" />
+            </div>
+            <div id="group-api-base" class="form-group hidden">
+              <label class="form-label">接口 Base URL</label>
+              <input id="cfg-api-base" class="form-control" type="url" placeholder="https://api.siliconflow.cn/v1" />
+            </div>
+            <div id="group-api-model" class="form-group hidden">
+              <label class="form-label">模型名称</label>
+              <input id="cfg-api-model" class="form-control" type="text" placeholder="gemini-2.5-flash" />
+            </div>
+            <div id="group-api-key" class="form-group hidden">
+              <label class="form-label">API Key（仅存本机）</label>
+              <input id="cfg-api-key" class="form-control" type="password" placeholder="粘贴你的免费 Key" />
+            </div>
+
+            <div class="settings-divider"></div>
+            <div class="form-group">
+              <label class="form-label" for="cfg-reader-passphrase">私人全文阅读口令（仅限站点所有者）</label>
+              <input id="cfg-reader-passphrase" class="form-control" type="password" placeholder="留空则保持公开摘要模式" autocomplete="off" />
+              <div class="settings-hint">仅存本机浏览器，用于本地 AES-256 解密个人完整全文归档；公开阅读无需填写。</div>
+            </div>
+          </div>
+        </details>
 
         <div class="settings-actions">
-          <button class="btn-primary" id="btn-save-settings">保存配置</button>
+          <button class="btn-primary" id="btn-save-settings">保存偏好</button>
           <button class="btn-ghost" id="btn-clear-cache">清空缓存</button>
         </div>
         <div class="settings-msg" id="settings-msg"></div>
@@ -372,9 +422,9 @@
     </div>
   </div>
 
-  <script src="./assets/wave.js?v=20"></script>
-  <script src="./assets/globe.js?v=20"></script>
-  <script src="./assets/explainer.js?v=20"></script>
-  <script src="./assets/app.js?v=20"></script>
+  <script src="./assets/wave.js?v=22"></script>
+  <script src="./assets/globe.js?v=22"></script>
+  <script src="./assets/explainer.js?v=22"></script>
+  <script src="./assets/app.js?v=22"></script>
 </body>
 </html>

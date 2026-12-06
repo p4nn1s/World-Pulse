@@ -149,30 +149,36 @@ MARKET_SYMBOLS = [
 ]
 
 GEO_KEYWORDS = [
-    (["台湾", "台灣", "台北", "台積電", "台积电", "藍委", "綠委", "賴清德", "盧秀燕", "taiwan", "taipei", "strait"], "台湾", 23.8, 120.9),
-    (["中国", "中國", "北京", "上海", "深圳", "广州", "香港", "杭州", "郑州", "我国", "鸿蒙", "网易", "腾讯", "china", "beijing", "shanghai", "chinese", "pla", "south china sea"], "中国大陆", 35.8, 104.2),
+    (["台湾", "台灣", "台北", "台中", "高雄", "台積電", "台积电", "藍委", "綠委", "賴清德", "盧秀燕", "蔣萬安", "江啟臣", "國軍", "台美", "台股", "taiwan", "taipei", "strait"], "台湾", 23.8, 120.9),
+    (["香港", "hong kong"], "中国香港", 22.3, 114.2),
+    (["南海", "南中国海", "西太平洋", "south china sea", "western pacific", "indo-pacific"], "西太平洋 / 南海", 16.5, 115.0),
+    (["中国", "中國", "北京", "上海", "深圳", "广州", "杭州", "郑州", "成都", "太原", "沈阳", "厦门", "珠海", "我国", "鸿蒙", "网易", "腾讯", "华为", "中科院", "china", "beijing", "shanghai", "chinese", "pla"], "中国大陆", 35.8, 104.2),
     (["乌克兰", "烏克蘭", "基辅", "ukraine", "kyiv", "donbas", "crimea", "zelensky"], "乌克兰 / 东欧", 49.0, 31.5),
-    (["俄罗斯", "俄羅斯", "莫斯科", "普京", "russia", "moscow", "kremlin", "putin"], "俄罗斯", 55.8, 37.6),
-    (["以色列", "加沙", "黎巴嫩", "israel", "gaza", "idf", "tel aviv", "jerusalem", "lebanon", "hezbollah"], "以色列 / 中东", 31.8, 35.2),
-    (["伊朗", "德黑兰", "霍尔木兹", "iran", "tehran", "hormuz", "persian gulf"], "伊朗 / 波斯湾", 32.4, 53.7),
+    (["俄罗斯", "俄羅斯", "莫斯科", "普京", "加里宁格勒", "russia", "moscow", "kremlin", "putin", "kaliningrad"], "俄罗斯", 55.8, 37.6),
+    (["以色列", "加沙", "黎巴嫩", "贝鲁特", "耶路撒冷", "israel", "gaza", "idf", "tel aviv", "jerusalem", "lebanon", "beirut", "hezbollah"], "以色列 / 中东", 31.8, 35.2),
+    (["伊朗", "德黑兰", "霍尔木兹", "波斯湾", "iran", "tehran", "hormuz", "persian gulf"], "伊朗 / 波斯湾", 32.4, 53.7),
     (["胡塞", "也门", "红海", "yemen", "houthi", "red sea", "suez"], "红海 / 也门", 15.5, 42.5),
-    (["沙特", "阿联酋", "阿布扎比", "卡塔尔", "saudi", "riyadh", "uae", "dubai", "qatar", "opec"], "海湾地区", 24.7, 46.7),
+    (["沙特", "阿联酋", "阿布扎比", "卡塔尔", "多哈", "saudi", "riyadh", "uae", "dubai", "qatar", "doha", "opec"], "海湾地区", 24.7, 46.7),
     (["叙利亚", "伊拉克", "syria", "damascus", "iraq", "baghdad"], "叙利亚 / 伊拉克", 33.3, 44.4),
-    (["美国", "美國", "川普", "特朗普", "白宫", "英伟达", "輝達", "美联储", "pentagon", "u.s.", "united states", "washington", "white house", "federal reserve", "wall street", "nasdaq", "trump", "biden", "congress", "hollywood", "nasa"], "美国", 38.9, -77.0),
-    (["欧盟", "歐盟", "北约", "欧洲", "nato", "europe", "brussels", "european"], "欧洲 / 北约", 50.8, 4.3),
-    (["英国", "英國", "伦敦", "uk", "britain", "british", "london", "royal navy"], "英国", 51.5, -0.1),
+    (["纽约", "紐約", "曼哈顿", "布鲁克林", "华尔街", "new york", "manhattan", "brooklyn", "wall street", "nasdaq", "nyse"], "美国纽约", 40.71, -74.01),
+    (["加州", "旧金山", "硅谷", "洛杉矶", "好莱坞", "california", "silicon valley", "san francisco", "los angeles", "hollywood", "simi valley"], "美国加州", 36.8, -120.4),
+    (["德州", "得州", "得克萨斯", "胡德堡", "texas", "fort hood"], "美国得州", 31.1, -97.8),
+    (["美国", "美國", "美军", "美軍", "川普", "特朗普", "白宫", "五角大楼", "华盛顿", "国会", "参议院", "众议院", "共和党", "民主党", "司法部", "美联储", "美股", "英伟达", "輝達", "辉达", "苹果", "微软", "谷歌", "pentagon", "u.s.", "united states", "washington", "white house", "federal reserve", "trump", "biden", "congress", "senate", "gop", "republican", "democrat", "fbi", "cia", "doj", "nasa", "space force", "diu", "nvidia", "openai", "anthropic"], "美国", 38.9, -77.0),
+    (["英国", "英國", "伦敦", "苏格兰", "曼联", "uk", "britain", "british", "london", "scotland", "royal navy", "man utd"], "英国", 51.5, -0.1),
     (["法国", "法國", "巴黎", "马克龙", "france", "paris", "macron"], "法国", 48.9, 2.3),
     (["德国", "德國", "柏林", "germany", "berlin", "bundeswehr"], "德国", 52.5, 13.4),
-    (["日本", "东京", "任天堂", "索尼", "japan", "tokyo", "okinawa"], "日本", 35.7, 139.7),
-    (["韩国", "韓國", "朝鲜", "首尔", "korea", "seoul", "pyongyang"], "朝鲜半岛", 37.6, 127.0),
+    (["阿尔巴尼亚", "塞尔维亚", "希腊", "意大利", "西班牙", "波兰", "albania", "italy", "spain", "poland", "greece"], "欧洲", 44.5, 15.5),
+    (["欧盟", "歐盟", "北约", "欧洲", "nato", "europe", "brussels", "european"], "欧洲 / 北约", 50.8, 4.3),
+    (["日本", "东京", "京都", "冲绳", "日银", "日圆", "任天堂", "索尼", "japan", "tokyo", "kyoto", "okinawa", "boj"], "日本", 35.7, 139.7),
+    (["韩国", "韓國", "朝鲜", "首尔", "平壤", "korea", "seoul", "pyongyang"], "朝鲜半岛", 37.6, 127.0),
     (["印度", "india", "new delhi", "mumbai", "modi"], "印度", 28.6, 77.2),
-    (["巴基斯坦", "阿富汗", "pakistan", "islamabad", "afghanistan", "kabul"], "南亚", 33.7, 73.0),
-    (["澳大利亚", "澳洲", "australia", "canberra", "sydney", "aukus"], "澳大利亚", -25.3, 133.8),
-    (["菲律宾", "越南", "新加坡", "印尼", "philippines", "manila", "vietnam", "singapore", "indonesia", "asean"], "东南亚", 12.8, 114.0),
+    (["巴基斯坦", "阿富汗", "俾路支", "pakistan", "islamabad", "afghanistan", "kabul"], "南亚", 33.7, 73.0),
+    (["悉尼", "墨尔本", "澳大利亚", "澳洲", "australia", "canberra", "sydney", "bondi", "aukus"], "澳大利亚", -33.8, 151.2),
+    (["菲律宾", "越南", "新加坡", "印尼", "泰国", "柬埔寨", "马来西亚", "philippines", "manila", "vietnam", "singapore", "indonesia", "thailand", "asean"], "东南亚", 12.8, 114.0),
     (["加拿大", "canada", "ottawa", "toronto"], "加拿大", 45.4, -75.7),
-    (["巴西", "墨西哥", "阿根廷", "委内瑞拉", "brazil", "mexico", "argentina", "venezuela"], "拉丁美洲", -14.2, -51.9),
-    (["非洲", "肯尼亚", "尼日利亚", "埃及", "南非", "sudan", "africa", "egypt", "nigeria", "south africa", "kenya"], "非洲", 9.0, 21.0),
-    (["北欧", "北极", "挪威", "瑞典", "芬兰", "arctic", "greenland", "norway", "sweden", "finland", "baltic"], "北欧 / 北极圈", 60.5, 15.0),
+    (["巴西", "墨西哥", "阿根廷", "委内瑞拉", "加勒比", "brazil", "mexico", "argentina", "venezuela", "caribbean"], "拉丁美洲", -14.2, -51.9),
+    (["非洲", "肯尼亚", "尼日利亚", "埃及", "南非", "冈比亚", "苏丹", "sudan", "africa", "egypt", "nigeria", "south africa", "kenya", "gambia"], "非洲", 9.0, 21.0),
+    (["北欧", "北极", "挪威", "瑞典", "芬兰", "格陵兰", "arctic", "greenland", "norway", "sweden", "finland", "baltic"], "北欧 / 北极圈", 60.5, 15.0),
 ]
 
 
@@ -196,73 +202,177 @@ def http_get(url, timeout=11, accept="application/rss+xml, application/xml, text
 
 
 _BOILERPLATE_PHRASES = (
-    "cookie", "subscribe", "sign up for", "all rights reserved", "javascript",
-    "newsletter", "read more:", "related:", "follow us on", "copyright ©",
-    "privacy policy", "terms of service", "enable cookies", "ad blocker",
-    "share using native", "copied to clipboard", "opens in new window",
+    "accept cookies", "cookie policy", "cookie settings", "enable cookies", "uses cookies",
+    "subscribe to our", "subscribe now", "sign up for our", "sign up for the", "sign up to our",
+    "all rights reserved", "javascript is disabled", "enable javascript",
+    "our newsletter", "daily newsletter", "weekly newsletter", "read more:", "related:", "follow us on", "copyright ©",
+    "privacy policy", "terms of service", "ad blocker",
+    "share using native", "copied to clipboard", "opens in new window", "opens in a new tab",
     "share on mail", "share on facebook", "share on twitter", "share on x",
     "share on linkedin", "share on whatsapp", "share on reddit", "click to share",
-    "隐私政策", "免责声明", "版权所有", "未经授权禁止转载", "责任编辑", "本网站所刊载信息",
-    "扫描二维码", "点击下载", "关注微信公众号", "相关新闻", "延伸阅读", "更多新闻",
+    "copy url to clipboard", "loading comments", "comments couldn't be loaded", "comments couldn’t be loaded",
+    "隐私政策", "隱私政策", "免责声明", "免責聲明", "版权所有", "版權所有",
+    "未经授权禁止转载", "未經授權禁止轉載", "非经授权，不得转载", "非經授權，不得轉載",
+    "责任编辑", "責任編輯", "本网站所刊载信息", "本網站之文字、圖片及影音", "本网站之文字、图片及影音",
+    "扫描二维码", "掃描二維碼", "点击下载", "點擊下載", "扫码下载", "掃碼下載",
+    "关注微信公众号", "關注微信公眾號", "相关新闻", "延伸阅读", "更多新闻",
     "旺普網路資訊", "本網站已依台灣網站內容分級",
-    "使用原生工具分享", "通过邮件分享", "在新窗口中打开", "复制到剪贴板", "复制链接",
+    "使用原生工具分享", "通过邮件分享", "通過郵件分享", "在新窗口中打开", "复制到剪贴板", "复制链接",
     "欢迎关注爱范儿官方微信公众号", "本文版权及著作权归原作者所有",
-    "matrix 是少数派的写作社区",
+    "matrix 是少数派的写作社区", "少数派仅对标题和排版略作修改", "关注少数派小红书", "少数派为你呈现",
+    "本文为会员文章，出自", "订阅后可阅读全文",
+    "下载中央社", "下載中央社", "一手新闻」app", "一手新聞」app",
+    "选择与事实站在一起，您的每一份赞助", "選擇與事實站在一起，您的每一份贊助",
+    "下载客户端", "下載客戶端", "下载官方app", "下載官方app", "下载手机客户端",
+    "免费下载app", "立即下载app", "点击下载客户端", "打开app阅读", "前往app查看", "在app中打开", "app内查看",
+    "get the app", "download the app", "download our app", "in the guardian app",
+    "dw中文有instagram", "欢迎搜寻dw.chinese", "歡迎搜尋dw.chinese",
+    "本文原以英文撰写，我们使用了人工智能协助翻译", "本文原以英文撰寫，我們使用了人工智能協助翻譯",
+    "由於這些内容會使用曲奇或小甜餅等科技", "由于这些内容会使用曲奇或小甜饼等科技",
+    "ftc: we use income earning auto affiliate links", "ftc：我们使用收入赚取的自动联盟链接",
+    "check out 9to5mac on youtube", "在youtube上查看9to5mac",
+    "vox media may earn a commission", "the verge 可能会获得佣金", "请参阅我们的道德声明", "see our ethics statement",
+    "this is the title for the native ad", "这是原生广告的标题",
+    "read the full story at the verge", "阅读完整故事请访问the verge",
+    "appeared first on twz", "appeared first on insider gaming",
+    "这篇文章首先出现在twz", "首先发布在twz",
+    "on the insider gaming discord", "在insider gaming discord服务器上",
+    "make sure to stick with breaking defense for more coverage",
+    "增值电信业务经营许可证", "出版物经营许可证", "广播电视节目制作经营许可证",
+    "软媒旗下网站", "软媒旗下软件",
+    "切勿把传闻夸大为官方定论",
 )
 
-# Stop extraction when hitting article tail chrome (comments, next-article promo, author contact footer)
+# Unambiguous site-tail / recommendation / footer headers that terminate extraction even at line 0
+_HARD_TAIL_STOP_PATTERNS = (
+    r"^.{0,14}(?:新闻|新聞|要闻|要聞|资讯|資訊)精[选選]\s*[:：]?$",
+    r"^(?:请登录后发表评论|没有账号请注册|根据相关规定，无法对未认证)",
+    r"^排序方式\s*(?:最新的在上方|最早的在上方)",
+    r"^共\s*\d+\s*条\s*评论",
+    r"^游研社是由多名资深媒体人创办",
+    r"^软媒旗下(?:网站|软件)\s*[：:]",
+    r"^(?:Breaking Defense\s*(?:Video|视频内容|视频)|Level Up Your Gaming News)$",
+    r"^(?:Related\s+(?:Topics?|Posts?|Articles?|Stories)|Read\s+this\s+next|More\s+on\s+this\s+story|More\s+in\s+[A-Z][\w\s&/-]{1,28}|More\s+from\s+(?:The\s+Verge|CNBC|BBC|IGN|Variety|PC\s+Gamer|Eurogamer)|Loading\s+comments|Comments?\s+couldn['’]t\s+be\s+loaded)",
+    r"^(?:相关话题|相關話題|更多相关新闻|更多相關新聞|更多关于这个故事的信息|本故事更多内容|更多内容|接下来阅读|相关文章|相關文章|相关推荐|相關推薦|相关阅读|相關閱讀|相关报道|相關報導|相关故事|相關故事|推荐文章|推薦文章|更多新闻|更多新聞|猜你喜欢|猜你喜歡|热门评论|熱門評論|网友评论|網友評論|读者评论|讀者評論|最新动态|最新動態|评论|評論|作者)$",
+    r"^(?:选择与事实站在一起|選擇與事實站在一起)[，,]您的每一份[赞贊]助",
+    r"^(?:请|請|欢迎|歡迎|立即|马上|點擊|点击|扫码|掃碼)?(?:下载|下載)中央社[「『“\"]?一手新[闻聞][」』”\"]?\s*APP",
+    r"^NEXT\s+STORY\s*:",
+    r"^Follow\s+.{1,40}\s+on\s+BBC\s+Sounds$",
+)
+
+# Stop extraction when hitting article tail chrome after at least 1 real body paragraph
 _TAIL_STOP_PATTERNS = (
-    r"^请登录后发表评论",
-    r"^没有账号请注册",
-    r"^根据相关规定，无法对未认证",
     r"^下一篇\s*20\d\d",
     r"^上一篇\s*20\d\d",
-    r"^(?:延伸阅读|相关推荐|相关阅读|相关文章|推荐阅读|推荐文章|更多相关新闻|猜你喜欢|热门评论|网友评论|读者评论|评论)$",
-    r"^(?:延伸阅读|相关推荐|相关阅读|推荐阅读|推荐文章|猜你喜欢|热门评论|网友评论)",
-    r"^排序方式\s*(?:最新的在上方|最早的在上方)",
-    r"^(?:related articles?|related stories|recommended stories|more on this story|leave a comment|comments?)$",
+    r"^(?:延伸阅读|延伸閱讀|相关推荐|相關推薦|相关阅读|相關閱讀|推荐文章|推薦文章|猜你喜欢|猜你喜歡|热门评论|熱門評論|网友评论|網友評論)(?:\s|$)",
+    r"^(?:leave a comment|comments?)$",
     r"^累计已发布\s*\d+",
     r"^[\w.\-]+@[\w.\-]+\.\w{2,}$",
     r"^©\s*20\d\d",
+    r"^(?:游戏推荐|遊戲推薦)$",
+    r"^20\d\d\s+games:\s+All\s+the\s+upcoming\s+games",
 )
 
-# Line-level UI chrome / credit / share-widget patterns stripped anywhere in article text
+# Line-level UI chrome / credit / share-widget / app-promo patterns stripped anywhere in article text
 _NOISE_LINE_PATTERNS = (
     r"^(?:使用原生工具分享|通过邮件分享|通过电邮分享|分享到|复制链接|打印本文|点击分享)",
     r"^(?:share\s+(?:on|using|via|this)|email\s+this|copy\s+link|copied\s+to\s+clipboard|print\s+this)",
+    r"^(?:LinkedIn|X|Twitter|Facebook|Reddit|WhatsApp|Telegram|Threads|Bluesky|Email|Mail)\s*\(opens?\s+in\s+(?:a\s+)?new\s+(?:tab|window)\)$",
     r"^(?:图像来源|圖像來源|图片来源|圖片說明|图源|image\s+source|image\s+caption|photo\s+credit)\s*[，,:：]",
-    r"^(?:听友群|听众群|加群|商务合作|投稿邮箱|联系邮箱|邮箱)\s*[：:]",
+    r"^image\s+credit(?:\s*[:：]|[A-Z])",
+    r"^(?:Author|Role),\s*",
+    r"^(?:Published|Updated|发布于|發佈於)\s*(?:\d|a\s|an\s|just\s)",
+    r"^By\s+[A-Z][a-z]+(?:\s+[A-Z]\.?\s*)?[A-Z][a-z]+$",
+    r"^Taken(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",
+    r"^Size\d+x\d+px$",
+    r"^In\s+this\s+article$",
+    r"^(?:Read\s+full\s+article|Continue\s+reading\.{0,3}|阅读全文|繼續閱讀\.{0,3}|继续阅读\.{0,3}|查看全文)$",
+    r"^(?:听友群|听众群|加群|商务合作|投稿邮箱|联系邮箱|邮箱|联系作者|contact\s+the\s+author)\s*[：:]",
     r"^本文系用户投稿，不代表",
-    r"^#?\s*欢迎关注.{0,20}微信公众号",
+    r"^#?\s*欢迎关注.{0,24}(?:微信公众号|公众号|小红书|微博|抖音|B站)",
     r"^本文版权及著作权归原作者所有",
-    r"^matrix\s*是少数派的写作社区",
+    r"^(?:Matrix\s*首页推荐|Matrix\s*是少数派的写作社区)",
+    r"^(?:关联阅读|相關報導|相关报道)\s*[：:]",
+    r"^(?:推荐阅读|推薦閱讀|Recommended\s+Stories|Latest)$",
+    r"^(?:订阅|訂閱)\s*@\w+",
+    r"^subscribe\s+to\s+@\w+",
+    r"^[京沪粤浙苏鲁川渝津冀豫鄂湘皖闽赣桂琼晋蒙辽吉黑陕甘青宁新藏港澳](?:ICP[备備]|公网安[备備])\s*\d+",
+    r"^(?:请|請|欢迎|歡迎|立即|马上|點擊|点击|扫码|掃碼)?(?:下载|下載|安装|安裝|打开|打開).{0,22}(?:APP|App|客户端|客戶端|应用程序|應用程式|手机版)",
+    r"(?:下载|下載)[^，。,.]{0,18}(?:APP|App|客户端|客戶端)[，,]?(?:即时掌握|即時掌握|第一时间|第一時間|查看更多|阅读更多|看更多|获取更多|了解最新|掌握最新)",
+    r"^.{8,140}\s*(?:Published|发布于)\s*(?:\d+\s*(?:hours?|days?|mins?|minutes?)\s*ago|\d+\s*(?:小时|天|分钟)前|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?:\s+\d{4})?|\d{4}年\d{1,2}月\d{1,2}日)$",
+    r"^.{6,100}20\d\d/\d{2}/\d{2}\s+\d{2}:\d{2}$",
+    r"\|\s*(?:机核\s*GCORES|4Gamers|PC\s*Gamer)$",
+    r"^（GNN\s*記者\s*[^）]{1,20}\s*報導）\s*20\d\d-",
+    r"^Much\s+more\s+in\s+the\s+full\s+.{0,140}available\s+to\s+pro\s+subs\.?$",
+    r"^Guides:\s+If\s+you['’]re\s+playing\s+.{0,80}check\s+out\s+our\s+complete",
+    r"^Also,\s+you\s+can\s+buy\s+.{0,60}\s+here\s+if\s+you\s+haven['’]t\s+already!?$",
+    r"^.{0,80}(?:is\s+a\s+freelance\s+writer\s+with\s+IGN|is\s+Editor-in-Chief\s+of\s+Military\s+Times|Be\s+sure\s+to\s+give\s+(?:him|her|them)\s+a\s+follow\s+on\s+(?:Bluesky|Twitter|X))",
+    r"^.{0,40}(?:has\s+been\s+gaming\s+for\s+\d+\+?\s+years|已经游戏了\d+多年|是9to5Mac的高级编辑|carries\s+years\s+of\s+experience\s+as\s+a\s+journalist)",
+    r"^(?:\.[A-Za-z_][\w-]*\s*\{|window\.\w+\s*=|//\s*For\s+AB\s+testing|/\*)",
+    r"^如果你想跟上.{0,30}请确保关注我们的\s*storystream",
+    r"^if\s+you\s+want\s+to\s+keep\s+up.{0,60}follow\s+our\s+storystream",
 )
 
 
+def _strip_inline_noise(s):
+    """Strip RSS syndication tags, social follow footers, and ROC editorial stamps appended to real paragraphs."""
+    if not s:
+        return ""
+    s = re.sub(r"\s*The post .+? appeared first on [A-Za-z0-9\s.&'-]{2,40}\.?\s*$", "", s, flags=re.I)
+    s = re.sub(r"\s*(?:《[^》]+》这篇文章|该文章《[^》]+》)首先(?:出现|发布)在\s*[A-Za-z0-9\s]{2,30}上?[。.]?\s*$", "", s)
+    s = re.sub(r"\s*#?\s*欢迎关注.{0,24}(?:微信公众号|公众号)[^。！？\n]*[。！？]?\s*$", "", s)
+    s = re.sub(r"\s*\[\.{3,}\]\s*查看全文\s*本文为会员文章.*$", "", s)
+    s = re.sub(r"\s*（(?:編輯|編譯|编辑|编译|譯者|核稿)[：:][^）]{1,30}）\s*\d{6,8}\s*$", "", s)
+    s = re.sub(r"\s*(?:订阅|訂閱|Subscribe(?:\s+to)?)\s*@\w+[^。！？\n]{0,20}$", "", s, flags=re.I)
+    s = re.sub(r"\s*(?:Read\s+full\s+article|Continue\s+reading\.{0,3}|Read\s+the\s+full\s+story\s+at\s+The\s+Verge\.?|阅读完整故事请访问\s*The\s+Verge[。.]?)\s*$", "", s, flags=re.I)
+    return s.strip()
+
+
+def _looks_like_code_or_css(text):
+    if not text:
+        return False
+    if text.count("{") >= 2 and text.count(";") >= 4 and text.count(":") >= 4:
+        return True
+    if "background-color:" in text or "margin-left:calc(" in text or "window.vanilla" in text:
+        return True
+    return False
+
+
 def sanitize_article_text(text):
-    """Strip share buttons, comment-sort headers, image credits, and promo footers without touching real prose."""
+    """Strip share buttons, comment-sort headers, image credits, app promos, and related-news footers without touching real prose."""
     if not text:
         return ""
     out = []
     for seg in re.split(r"\n{2,}", text):
-        s = seg.strip()
+        s = _strip_inline_noise(seg.strip())
         if not s:
             continue
         bare = re.sub(r"^(?:#{2,4}|[-*•>])\s*", "", s).strip()
+        if not bare:
+            continue
         low = bare.lower()
-        # Tail stop check (cuts comment sections / related-article blocks at the end)
+        # Hard tail stop (unambiguous recommendation/footer blocks, even at line 0)
+        if any(re.search(pat, bare, re.I) for pat in _HARD_TAIL_STOP_PATTERNS):
+            break
+        # Soft tail stop check (cuts comment sections / related-article blocks after body)
         if len(out) >= 1 and any(re.search(pat, bare, re.I) for pat in _TAIL_STOP_PATTERNS):
             break
+        # Drop raw CSS/JS fragments
+        if _looks_like_code_or_css(bare):
+            continue
         # Drop pure UI share/credit/promo lines
         if any(p in low for p in _BOILERPLATE_PHRASES):
             continue
         if any(re.search(pat, bare, re.I) for pat in _NOISE_LINE_PATTERNS):
             continue
+        # Drop related-post bullets with trailing author + relative date (e.g. YYSTV "- 标题 作者 5天前")
+        if s.startswith("- ") and re.search(r"\s+\S{2,16}\s+(?:\d+[天小时分钟]+前|20\d\d-\d{2}-\d{2})$", bare):
+            continue
         if bare.count("|") >= 5 or bare.startswith("各地 "):
             continue
         if re.match(r"^https?://\S+(?:\s+\d{4}.*)?$", bare):
             continue
-        if any(echo in bare for echo in ("【铁律】", "严禁省略任何段落", "不要输出文章总标题")):
+        if any(echo in bare for echo in ("【铁律】", "严禁省略任何段落", "不要输出文章总标题", "请注意，此信息为未经官方核实")):
             continue
         out.append(s)
     while out and out[-1].startswith("## "):
@@ -329,29 +439,98 @@ def _normalize_block_line(tag_name, inner_html, plain_text):
     return t
 
 
-def html_to_paragraphs(raw_html, title_hint=""):
-    """Convert HTML fragment to clean structured Markdown paragraphs without abridging."""
-    if not raw_html:
+def _extract_balanced_tag(html_str, match_start, tag="div"):
+    """Extract inner HTML of a balanced container tag (handles arbitrarily nested child tags)."""
+    open_end = html_str.find(">", match_start)
+    if open_end == -1:
         return ""
-    cleaned = re.sub(r"<!--[\s\S]*?-->", " ", raw_html)
+    depth = 1
+    pos = open_end + 1
+    pat = re.compile(rf"<(/?){tag}\b[^>]*>", re.I)
+    for m in pat.finditer(html_str, pos):
+        if m.group(1) == "/":
+            depth -= 1
+            if depth == 0:
+                return html_str[open_end + 1 : m.start()]
+        else:
+            if not m.group(0).endswith("/>"):
+                depth += 1
+    return html_str[open_end + 1 : min(len(html_str), open_end + 180000)]
+
+
+def _strip_balanced_blocks(html_str, tag, open_pat):
+    """Remove all balanced <tag ...>...</tag> blocks matching open_pat."""
+    out = []
+    cursor = 0
+    for m in re.finditer(open_pat, html_str, re.I):
+        if m.start() < cursor:
+            continue
+        out.append(html_str[cursor : m.start()])
+        inner = _extract_balanced_tag(html_str, m.start(), tag)
+        open_end = html_str.find(">", m.start())
+        end_idx = open_end + 1 + len(inner)
+        m_close = re.match(rf"</{tag}\s*>", html_str[end_idx:], re.I)
+        cursor = end_idx + (len(m_close.group(0)) if m_close else 0)
+    if cursor == 0:
+        return html_str
+    out.append(html_str[cursor:])
+    return " ".join(out)
+
+
+def _strip_noise_html_widgets(html_str):
+    """Remove known inline promo, related-link, cookie-wall, and recommendation widgets before parsing paragraphs."""
+    cleaned = re.sub(r"<!--[\s\S]*?-->", " ", html_str)
     cleaned = re.sub(
-        r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>",
+        r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe|template)[^>]*>.*?</\1>",
         " ",
         cleaned,
         flags=re.S | re.I,
     )
+    # Strip unclosed trailing <script>/<style> if a huge page was truncated mid-tag
+    cleaned = re.sub(r"<(?:script|style)[^>]*>[\s\S]*$", " ", cleaned, flags=re.I)
+    # BBC UK/ZH inline recommendation / topic / byline / social-embed blocks
+    cleaned = _strip_balanced_blocks(
+        cleaned,
+        "div",
+        r'<div[^>]+(?:data-component="(?:links-block|topic-list|byline-block|timestamp-block|advertisement|social-embed)"|data-e2e="recommendations-wrapper")[^>]*>',
+    )
+    cleaned = _strip_balanced_blocks(cleaned, "li", r'<li[^>]+class="[^"]*LinkItem[^"]*"[^>]*>')
+    # Site-specific recommendation / promo / copyright / author-bio / deal widgets
+    cleaned = _strip_balanced_blocks(
+        cleaned,
+        "div",
+        r'<div[^>]+class="[^"]*(?:moreArticle|flexBorder|news_list_ul|newsRecommend|more-on|recommended-stories|hawk-deal-widget|vanilla-slice-related|author-bio|post-author|related-posts|related_articles|read-next|comments-area|comment-respond|duet--recirculation|native-ad)[^"]*"[^>]*>',
+    )
+    cleaned = _strip_balanced_blocks(
+        cleaned,
+        "ul",
+        r'<ul[^>]+class="[^"]*(?:news_list_ul|related-posts|moreArticle)[^"]*"[^>]*>',
+    )
+    return cleaned
+
+
+def html_to_paragraphs(raw_html, title_hint=""):
+    """Convert HTML fragment to clean structured Markdown paragraphs without abridging."""
+    if not raw_html:
+        return ""
+    cleaned = _strip_noise_html_widgets(raw_html)
     title_norm = re.sub(r"\W+", "", (title_hint or "").lower())
     ps = []
 
     for m in re.finditer(r"<(h2|h3|h4|blockquote|li|p)(?:\s[^>]*)?>(.*?)</\1>", cleaned, re.S | re.I):
         tag_name = m.group(1).lower()
         inner = m.group(2)
-        t = _clean_paragraph_text(inner)
+        t = _strip_inline_noise(_clean_paragraph_text(inner))
         if not t:
             continue
-        # Stop at comments / next-article promo tail
+        # Hard stop at unambiguous recommendation/footer headers even at line 0
+        if any(re.search(pat, t, re.I) for pat in _HARD_TAIL_STOP_PATTERNS):
+            break
+        # Soft stop at comments / next-article promo tail
         if len(ps) >= 2 and any(re.search(pat, t, re.I) for pat in _TAIL_STOP_PATTERNS):
             break
+        if _looks_like_code_or_css(t):
+            continue
         # Drop site navigation bars packed with '|' separators (e.g. ChinaNews province bar "各地 安徽|北京|...")
         if t.count("|") >= 5 or t.startswith("各地 "):
             continue
@@ -385,13 +564,22 @@ def html_to_paragraphs(raw_html, title_hint=""):
         plain = html.unescape(re.sub(r"<[^>]+>", "", plain)).replace("-->", "").replace("<!--", "")
         fb_ps = []
         for ln in plain.splitlines():
-            t = re.sub(r"\s+", " ", ln).strip()
+            t = _strip_inline_noise(re.sub(r"\s+", " ", ln).strip())
             if not t or len(t) < 15:
                 continue
+            if any(re.search(pat, t, re.I) for pat in _HARD_TAIL_STOP_PATTERNS):
+                break
             if len(fb_ps) >= 2 and any(re.search(pat, t, re.I) for pat in _TAIL_STOP_PATTERNS):
                 break
+            if _looks_like_code_or_css(t):
+                continue
             if any(bad in t.lower() for bad in _BOILERPLATE_PHRASES):
                 continue
+            if any(re.search(pat, t, re.I) for pat in _NOISE_LINE_PATTERNS):
+                continue
+            if len(fb_ps) < 2 and title_norm and len(title_norm) >= 8:
+                if re.sub(r"\W+", "", t.lower()) == title_norm:
+                    continue
             if fb_ps and fb_ps[-1] == t:
                 continue
             fb_ps.append(t)
@@ -401,11 +589,11 @@ def html_to_paragraphs(raw_html, title_hint=""):
     # Trim trailing heading with no body following it
     while ps and ps[-1].startswith("## "):
         ps.pop()
-    return "\n\n".join(ps)[:12000]
+    return sanitize_article_text("\n\n".join(ps))[:12000]
 
 
 def extract_full_article_from_html(raw_bytes, title_hint=""):
-    """Extract clean, structured multi-paragraph article text from an article HTML page."""
+    """Extract clean, structured multi-paragraph article text from an article HTML page using tiered balanced containers."""
     text = None
     for enc in ("utf-8", "gb18030"):
         try:
@@ -416,35 +604,65 @@ def extract_full_article_from_html(raw_bytes, title_hint=""):
     if text is None:
         text = raw_bytes.decode("utf-8", "ignore")
 
-    body = re.sub(r"<!--[\s\S]*?-->", " ", text)
-    body = re.sub(
-        r"<(script|style|noscript|svg|nav|header|footer|aside|form|iframe)[^>]*>.*?</\1>",
-        " ",
-        body,
-        flags=re.S | re.I,
-    )
-    containers = []
-    # Dedicated Bahamut GNN body block (uses <div>/<br> instead of <p>)
-    m_gnn = re.search(r'<div[^>]+class="[^"]*GN-lbox3B[^"]*"[^>]*>(.*?)<div[^>]+class="[^"]*(?:GN-lbox3C|BH-rbox)', body, re.S | re.I)
-    if m_gnn:
-        containers.append(m_gnn.group(1))
-    for pat in (
-        r"<article[^>]*>(.*?)</article>",
-        r'<div[^>]+class="[^"]*(?:left_zw|the-content|article[-_ ]?body|article[-_ ]?content|entry[-_ ]?content|post[-_ ]?content|story[-_ ]?body|main[-_ ]?content|rich[-_ ]?text|caas-body|paragraph|content_desc|art_content|news[-_ ]?content)[^"]*"[^>]*>(.*?)</div>',
-        r"<main[^>]*>(.*?)</main>",
-    ):
-        for m in re.finditer(pat, body, re.S | re.I):
-            containers.append(m.group(1))
+    body = _strip_noise_html_widgets(text)
 
-    best = ""
-    for c in containers:
-        cand = html_to_paragraphs(c, title_hint=title_hint)
+    # Tier 1: High-precision site-specific & semantic article body containers (balanced <div>).
+    # Stop as soon as a Tier-1 container yields a solid article so sidebar-heavy <article>/<main>/<body> never override it.
+    tier1_specs = (
+        (r'<div[^>]+class="[^"]*\bleft_zw\b[^"]*"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*\bGN-lbox3B\b[^"]*"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*\bdoc-content\b[^"]*"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*ArticleBody-articleBody[^"]*"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*\bvy-cx-page-content\b[^"]*"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*duet--article--article-body-component[^"]*"[^>]*>', True),
+        (r'<div[^>]+id="article-body"[^>]*>', False),
+        (r'<div[^>]+data-contents="true"[^>]*>', False),
+        (r'<div[^>]+class="[^"]*\b(?:post[-_ ]?content|article[-_ ]?body|article[-_ ]?content|entry[-_ ]?content|the-content|story[-_ ]?body|story_content|rich[-_ ]?text|caas-body|content_desc|art_content|news[-_ ]?content|main[-_ ]?content)\b[^"]*"[^>]*>', True),
+        (r'<div[^>]+class="\s*paragraph\s*"[^>]*>', True),
+    )
+
+    best_t1 = ""
+    for pat, join_all in tier1_specs:
+        matches = list(re.finditer(pat, body, re.I))
+        if not matches:
+            continue
+        if join_all:
+            parts = [_extract_balanced_tag(body, m.start(), "div") for m in matches[:12]]
+            cand = html_to_paragraphs("\n".join(parts), title_hint=title_hint)
+            if len(cand) > len(best_t1):
+                best_t1 = cand
+        else:
+            for m in matches[:4]:
+                frag = _extract_balanced_tag(body, m.start(), "div")
+                cand = html_to_paragraphs(frag, title_hint=title_hint)
+                if len(cand) > len(best_t1):
+                    best_t1 = cand
+        if len(best_t1) >= 140:
+            return best_t1[:12000]
+
+    # Tier 2: <article> containers
+    best = best_t1
+    for m in re.finditer(r"<article\b[^>]*>", body, re.I):
+        frag = _extract_balanced_tag(body, m.start(), "article")
+        cand = html_to_paragraphs(frag, title_hint=title_hint)
         if len(cand) > len(best):
             best = cand
-    if len(best) < 220:
-        cand_all = html_to_paragraphs(body, title_hint=title_hint)
-        if len(cand_all) > len(best):
-            best = cand_all
+    if len(best) >= 200:
+        return best[:12000]
+
+    # Tier 3: <main> containers
+    for m in re.finditer(r"<main\b[^>]*>", body, re.I):
+        frag = _extract_balanced_tag(body, m.start(), "main")
+        cand = html_to_paragraphs(frag, title_hint=title_hint)
+        if len(cand) > len(best):
+            best = cand
+    if len(best) >= 200:
+        return best[:12000]
+
+    # Tier 4: Full page fallback
+    cand_all = html_to_paragraphs(body, title_hint=title_hint)
+    if len(cand_all) > len(best):
+        best = cand_all
     return best[:12000]
 
 
@@ -464,7 +682,7 @@ def strip_html(raw):
     txt = html.unescape(raw)
     txt = re.sub(r"<[^>]+>", " ", txt)
     txt = re.sub(r"\s+", " ", txt).strip()
-    return txt
+    return _strip_inline_noise(txt)
 
 
 def infer_geo(text, category, origin_tag="国际"):
@@ -500,6 +718,100 @@ def infer_geo(text, category, origin_tag="国际"):
         "entertainment": ("全球科技文娱", 34.1, -118.2),
     }
     return defaults.get(category, ("全球", 25.0, 15.0))
+
+
+def recalibrate_article_geo(article):
+    """Re-sync lat/lon with enriched region_zh + title so globe pins never drift to wrong continents."""
+    probe = f"{article.get('region_zh', '')} {article.get('title_zh', '')} {article.get('title_en', '')}"
+    reg, lat, lon = infer_geo(probe, article.get("category", "politics"), article.get("origin_tag", "国际"))
+    if not article.get("region_zh"):
+        article["region_zh"] = reg
+    article["lat"] = lat
+    article["lon"] = lon
+
+
+_SPORTS_REROUTE_KEYS = ("WCBA", "CBA", "NBA", "国乒", "男足", "女篮", "女排", "男篮", "混团世界杯", "常规赛", "积分榜", "主教练", "联赛")
+_SOFT_FEATURE_KEYS = ("今日大雪", "今日小雪", "今日立冬", "今日冬至", "多图速览", "一图看懂", "二十四节气")
+
+_TRIVIAL_TERMS = {
+    "外援", "积分榜", "比赛", "价格", "产品", "市场", "公司", "技术", "经济", "政府",
+    "法律", "出口法规", "社会", "政治", "军事", "游戏", "科技", "投资", "安全",
+    "发展", "改革", "合作", "增长", "下降", "问题", "报道", "新闻", "媒体", "网络",
+    "手机", "电脑", "软件", "硬件", "应用", "平台", "用户", "数据", "系统", "常规赛",
+}
+
+_HOLLOW_FILLER_RE = re.compile(
+    r"^(?:未来(?:几周|几个月|一段时间内?)?[，,]?)?.{0,36}(?:将成为(?:观察|关注)重点|将成为关注焦点|将受到关注|值得关注|可能受到关注|需关注相关.{0,12}|引发(?:了)?(?:广泛|社会|市场|行业)?关注|反映了.{0,20}(?:紧张局势|关注|趋势))[。.]?$"
+)
+
+
+def smart_tldr_fallback(text, max_len=64):
+    """Strip wire datelines and cut cleanly at sentence boundaries instead of mid-phrase."""
+    s = (text or "").strip()
+    s = re.sub(r"^[（(](?:中央社|中新网|中新社|新华社|德国之声中文网|法新社|路透社)[^）)]{0,28}[）)]\s*", "", s)
+    s = re.sub(r"^(?:中新网|中新社|新华社)\S{1,10}\d{1,2}月\d{1,2}日电(?:\s*[（(][^）)]{0,18}[）)])?\s*", "", s)
+    s = re.sub(r"^IT之家\s*\d{1,2}\s*月\s*\d{1,2}\s*日消息[，,]\s*", "", s)
+    s = s.strip()
+    if len(s) <= max_len:
+        return s
+    for end_idx in range(min(len(s) - 1, max_len), 20, -1):
+        if s[end_idx] in "。！？.!?":
+            return s[: end_idx + 1]
+    for end_idx in range(min(len(s) - 1, max_len), 22, -1):
+        if s[end_idx] in "，；,;":
+            return s[:end_idx] + "…"
+    return s[: max_len - 1] + "…"
+
+
+def filter_article_terms(terms, corpus_text=""):
+    """Keep only genuinely informative, context-relevant terms; drop English mismatches and childish/trivial entries."""
+    if not isinstance(terms, list):
+        return []
+    cleaned = []
+    seen = set()
+    corpus = corpus_text or ""
+    for item in terms:
+        if not isinstance(item, dict):
+            continue
+        term = (item.get("term") or "").strip()
+        summary = (item.get("summary") or "").strip()
+        analogy = (item.get("analogy") or "").strip()
+        impact = (item.get("impact") or "").strip()
+        if not term or len(term) < 2 or len(term) > 22 or not summary:
+            continue
+        if term in _TRIVIAL_TERMS or term.lower() in seen:
+            continue
+        # Drop multi-word pure English terms that never appear in the Chinese article body
+        if re.match(r"^[A-Za-z][A-Za-z0-9\s\-/]+$", term) and " " in term and term.lower() not in corpus.lower():
+            continue
+        # Drop low-effort / inappropriate analogies
+        if any(bad in analogy for bad in ("黑人就打他", "这是不对的", "学生的成绩单")):
+            continue
+        if impact.startswith("此词用于描述") and len(summary) <= 8:
+            continue
+        seen.add(term.lower())
+        cleaned.append(
+            {
+                "term": term,
+                "category": (item.get("category") or "专业词条").strip()[:10],
+                "summary": summary[:60],
+                "analogy": analogy[:85],
+                "impact": impact[:75],
+            }
+        )
+        if len(cleaned) >= 3:
+            break
+    return cleaned
+
+
+def clean_hollow_analysis(text):
+    """Return empty string for low-information AI filler so the UI omits empty boilerplate boxes."""
+    s = (text or "").strip()
+    if not s:
+        return ""
+    if len(s) <= 44 and _HOLLOW_FILLER_RE.match(s):
+        return ""
+    return s
 
 
 def parse_pub_datetime(raw):
@@ -577,14 +889,20 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
         if any(noise in title for noise in ("今彩539", "大樂透", "威力彩", "頭獎1注", "開獎號碼")):
             continue
 
+        # Reroute ChinaNews sports stories out of politics into entertainment
+        eff_cat = category
+        if eff_cat == "politics" and ("/ty/" in link or any(sk in title for sk in _SPORTS_REROUTE_KEYS)):
+            eff_cat = "entertainment"
+        is_soft = any(sf in title for sf in _SOFT_FEATURE_KEYS)
+
         aid = hashlib.md5(f"{source_name}:{title}".encode("utf-8")).hexdigest()[:12]
-        region_zh, lat, lon = infer_geo(f"{title} {desc}", category, origin_tag)
+        region_zh, lat, lon = infer_geo(f"{title} {desc}", eff_cat, origin_tag)
         pub_dt = parse_pub_datetime(pub)
         rss_full = html_to_paragraphs(full_html, title_hint=title)
         items.append(
             {
                 "id": aid,
-                "category": category,
+                "category": eff_cat,
                 "source": source_name,
                 "source_tier": source_tier,
                 "origin_tag": origin_tag,
@@ -600,6 +918,7 @@ def parse_rss_items(xml_bytes, source_name, source_tier, category, lang, origin_
                 "summary_en": desc[:520],
                 "full_text_raw": rss_full if len(rss_full) >= 180 else desc,
                 "is_unverified": False,
+                "is_soft_feature": is_soft,
                 "signal_type": "official",
                 "signal_label": "",
             }
@@ -797,8 +1116,8 @@ def _fetch_one_telegram(args):
                 continue
             raw_txt = re.sub(r"<br\s*/?>", "\n", m_text.group(1), flags=re.I)
             clean_txt = strip_html(raw_txt)
-            # Drop channel handle footers like "@ClashReport"
-            clean_txt = re.sub(r"@\w+\s*$", "", clean_txt).strip()
+            # Drop channel handle footers like "@ClashReport" or "Subscribe to @OSINTdefender"
+            clean_txt = _strip_inline_noise(re.sub(r"@\w+\s*$", "", clean_txt).strip())
             if len(clean_txt) < 55:
                 continue
             low = clean_txt.lower()
@@ -1202,16 +1521,16 @@ def fetch_all_signals(per_cat=4):
 def _fetch_one_fulltext(article):
     """Fetch complete article text from its source URL when RSS only provided a short blurb."""
     url = article.get("url") or ""
-    existing = (article.get("full_text_raw") or article.get("summary_en") or "").strip()
+    existing = sanitize_article_text((article.get("full_text_raw") or article.get("summary_en") or "").strip())
     # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS) or articles already carrying structured multi-paragraph text
     if not url or any(h in url for h in ("t.me/", "bsky.app/", "polymarket.com/", "ioda.inetintel", "earthquake.usgs.gov")):
         return existing
     if len(existing) >= 650 and "\n\n" in existing:
         return existing
     try:
-        raw_bytes = http_get(url, timeout=9, accept="text/html,application/xhtml+xml,*/*")[:450000]
+        raw_bytes = http_get(url, timeout=11, accept="text/html,application/xhtml+xml,*/*")[:2500000]
         extracted = extract_full_article_from_html(raw_bytes, title_hint=article.get("title_en") or article.get("title_zh") or "")
-        if extracted and (("\n\n" in extracted and "\n\n" not in existing and len(extracted) >= 220) or len(extracted) > len(existing) + 80):
+        if extracted and (("\n\n" in extracted and "\n\n" not in existing and len(extracted) >= 200) or len(extracted) > len(existing) + 80):
             return extracted
     except Exception:
         pass
@@ -1249,14 +1568,28 @@ def fetch_markets():
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
         try:
             data = json.loads(http_get(url, timeout=9).decode("utf-8"))
-            meta = data["chart"]["result"][0]["meta"]
+            res0 = data["chart"]["result"][0]
+            meta = res0["meta"]
             price = meta.get("regularMarketPrice")
             prev = meta.get("chartPreviousClose") or meta.get("previousClose")
             if price is None:
                 continue
+            closes = (res0.get("indicators", {}).get("quote", [{}])[0].get("close")) or []
+            spark = [round(float(v), max(decimals, 2)) for v in closes if isinstance(v, (int, float))]
+            if not spark or abs(spark[-1] - float(price)) > 1e-6:
+                spark.append(round(float(price), max(decimals, 2)))
+            spark = spark[-6:]
             chg_pct = ((price - prev) / prev * 100.0) if prev else 0.0
             fmt_price = f"{price:,.{decimals}f}"
-            quotes.append({"name": name, "symbol": symbol, "price": fmt_price, "change_pct": round(chg_pct, 2)})
+            quotes.append(
+                {
+                    "name": name,
+                    "symbol": symbol,
+                    "price": fmt_price,
+                    "change_pct": round(chg_pct, 2),
+                    "sparkline": spark,
+                }
+            )
         except Exception as e:
             print(f"[WARN] Market failed ({symbol}): {e}", file=sys.stderr)
     return quotes
@@ -1281,23 +1614,44 @@ def fetch_earth_snapshot():
                 continue
             title_str = ev.get("title", "自然事件")
             low_title = title_str.lower()
+            ev_date = (geoms[-1].get("date") or "")[:10]
+            ev_sources = ev.get("sources") or []
+            ev_url = (ev_sources[0].get("url") if ev_sources else "") or ev.get("link") or ""
+            age_days = 0
+            if ev_date:
+                try:
+                    ev_dt = datetime.datetime.strptime(ev_date, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+                    age_days = (now_dt - ev_dt).days
+                except Exception:
+                    age_days = 0
             item = {
                 "title": title_str,
                 "lon": round(float(coords[0]), 2),
                 "lat": round(float(coords[1]), 2),
-                "date": (geoms[-1].get("date") or "")[:10],
+                "date": ev_date,
                 "source": "NASA EONET",
+                "url": ev_url,
             }
             if "wildfires" in cats:
-                # Filter out routine US Forest Service prescribed/controlled burns (not disasters)
+                # Filter out routine prescribed burns and stale fires older than 10 days
+                if age_days > 10:
+                    continue
                 if "prescribed" in low_title or "controlled burn" in low_title or re.search(r"\brx\b", low_title):
                     continue
-                if len(snapshot["wildfires"]) < 24:
+                clean_loc = re.sub(r"^(?:Wildfire|RX|Prescribed)\s*[-–:]?\s*", "", title_str, flags=re.I).strip()
+                item["title_zh"] = f"近期野火 · {clean_loc}"
+                if len(snapshot["wildfires"]) < 14:
                     snapshot["wildfires"].append(item)
             elif "volcanoes" in cats:
+                if age_days > 45:
+                    continue
+                item["title_zh"] = f"火山活动 · {title_str}"
                 if len(snapshot["volcanoes"]) < 10:
                     snapshot["volcanoes"].append(item)
             elif "severeStorms" in cats:
+                if age_days > 14:
+                    continue
+                item["title_zh"] = f"强风暴 · {title_str}"
                 snapshot["storms"].append(item)
     except Exception as e:
         print(f"[WARN] NASA EONET fetch failed: {e}", file=sys.stderr)
@@ -1325,26 +1679,33 @@ def fetch_earth_snapshot():
             from_date = (props.get("fromdate") or "")[:10]
             to_date = (props.get("todate") or from_date)[:10]
 
-            # Keep recent events (last 25 days) or high-alert active events
+            # Keep recent events (last 20 days) or high-alert active events
             age_days = 0
             try:
                 ref_dt = datetime.datetime.strptime(to_date or from_date, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
                 age_days = (now_dt - ref_dt).days
             except Exception:
                 age_days = 0
-            max_age = 60 if etype == "VO" else 25
+            max_age = 45 if etype == "VO" else 18
             if age_days > max_age and lvl == "Green":
                 continue
 
             badge = alert_zh.get(lvl, "监测")
-            label = f"[{badge}] {name}" + (f" ({country})" if country and country.lower() not in name.lower() else "")
+            type_cn = {"TC": "台风/气旋", "FL": "洪水预警", "VO": "火山活动"}.get(etype, "灾害监测")
+            label = f"[{badge}] {type_cn} · {name}" + (f" ({country})" if country and country.lower() not in name.lower() else "")
+            ev_url = (props.get("url") or {}).get("report") or ""
+            if not ev_url and props.get("eventid") and etype:
+                ev_url = f"https://www.gdacs.org/report.aspx?eventid={props['eventid']}&eventtype={etype}"
             item = {
                 "title": label,
+                "title_zh": label,
                 "alert": lvl,
+                "alert_zh": badge,
                 "lon": round(float(coords[0]), 2),
                 "lat": round(float(coords[1]), 2),
                 "date": from_date,
                 "source": "GDACS",
+                "url": ev_url,
             }
             if etype == "TC":
                 key = name.lower()[:24]
@@ -1373,7 +1734,7 @@ def fetch_earth_snapshot():
                 continue
             seen_fl_country.add(ck)
             snapshot["floods"].append(it)
-            if len(snapshot["floods"]) >= 14:
+            if len(snapshot["floods"]) >= 12:
                 break
     except Exception as e:
         print(f"[WARN] GDACS fetch failed: {e}", file=sys.stderr)
@@ -1389,13 +1750,17 @@ def fetch_earth_snapshot():
             coords = f.get("geometry", {}).get("coordinates", [])
             props = f.get("properties", {})
             if len(coords) >= 2:
+                mag = props.get("mag", "?")
+                place = props.get("place", "")
                 snapshot["earthquakes"].append(
                     {
-                        "title": f"M{props.get('mag', '?')} {props.get('place', '')}",
-                        "mag": props.get("mag"),
+                        "title": f"M{mag} {place}",
+                        "title_zh": f"{mag} 级地震 · {place}",
+                        "mag": mag,
                         "lon": round(float(coords[0]), 2),
                         "lat": round(float(coords[1]), 2),
                         "source": "USGS",
+                        "url": props.get("url") or "",
                     }
                 )
     except Exception as e:
@@ -1539,7 +1904,7 @@ def _split_paragraphs_for_translation(text, max_chars=3600):
 
 def translate_full_article_to_zh(article, cfg):
     """Translate or convert an entire article into unabridged Simplified Chinese paragraphs."""
-    raw = (article.get("full_text_raw") or article.get("summary_en") or "").strip()[:9000]
+    raw = sanitize_article_text((article.get("full_text_raw") or article.get("summary_en") or "").strip())[:9000]
     if not raw:
         return ""
     origin = article.get("origin_tag") or ""
@@ -1556,11 +1921,11 @@ def translate_full_article_to_zh(article, cfg):
     sys_prompt = (
         "你是资深专业新闻翻译编辑。请将输入的完整新闻正文逐段忠实处理为自然流畅的简体中文。"
         "【铁律】严禁缩写、严禁概括、严禁省略任何正文段落、细节、数据、人名或引语！"
-        "【去噪要求】自动跳过输入中残留的网页界面无关文字（如分享按钮 Share/Email/Copy link/Opens in new window、相关文章列表、评论排序、图片来源 Getty Images、订阅弹窗、版权免责或公众号关注等），只输出纯净新闻正文。"
+        "【去噪要求】自动跳过输入中残留的任何与新闻正文无关的网页噪音（如经济/体育/国际新闻精选列表、下载APP或客户端引导、小额赞助呼吁、分享按钮、相关文章/话题列表、评论排序、作者简介、图片来源、订阅弹窗、广告占位符、版权免责或公众号/Instagram关注等），只输出纯净新闻正文。"
         "【清晰排版要求】① 保留原文自然分段（段落间空一行），原样保留已有 `## ` 小标题、`> ` 引用块和 `- ` 列表项；"
         "② 若输入正文超过 600 字且本身没有小标题，请在不删减任何正文内容的前提下，每隔 3~5 段按话题转折插入一个简洁小标题（格式：`## 8~16字小标题`），让长文易于扫读呼吸；"
         "③ 受访者的独立完整发言或核心引语段落可用 `> ` 引用块排版；"
-        "④ 直接输出完整中文正文，不要输出文章总标题、开场白、说明文字或结尾总结。"
+        "④ 直接输出完整中文正文，不要输出文章总标题、开场白、提示语复述、说明文字或结尾总结。"
     )
     chunks = _split_paragraphs_for_translation(raw, max_chars=3600)[:3]
     translated_parts = []
@@ -1588,7 +1953,7 @@ def translate_full_article_to_zh(article, cfg):
                 s = seg.strip()
                 if not s:
                     continue
-                if any(echo in s for echo in ("【铁律】", "严禁缩写", "严禁省略任何段落", "不要输出文章总标题")):
+                if any(echo in s for echo in ("【铁律】", "严禁缩写", "严禁省略任何段落", "不要输出文章总标题", "切勿把传闻夸大为官方定论")):
                     continue
                 cleaned_paras.append(s)
             if cleaned_paras:
@@ -1613,15 +1978,15 @@ def _build_article_prompt(chunk):
         }
         for a in chunk
     ]
-    return f"""你是面向简体中文读者的资深新闻编辑，请将以下海内外及两岸新闻统一整理为自然、准确、克制的简体中文报道（繁体源统一转简体并顺畅表达）。
+    return f"""你是面向简体中文读者的资深新闻编辑，请将以下海内外及两岸新闻统一整理为自然、准确、克制的【纯简体中文】报道（繁体来源必须彻底转换为简体中文，严禁简繁混杂）。
 
 【写作规范】
-1. 拒绝浮夸 AI 腔和感叹号，文风干练自然，像优质报刊速览。
-2. tldr 控制在 28~48 字，一句大白话讲清发生了什么，方便速刷列表一眼扫完。
-3. fact_detail 严格忠于原文标题与摘要，严禁编造原文未提及的数据或引语。
-4. outlook_prediction 基于事实客观分析未来 1~4 周值得留意的走向与观察点。
-5. terms 提取 1~3 个读者可能陌生的专业词（含军事/政治/金融/科技/游戏术语），用生活化比喻讲透。
-6. title_zh 不要以媒体名或栏目名开头（如“快讯：”“XX观察：”“XX专访：”），来源会单独显示；控制在 30 字以内。
+1. 拒绝浮夸 AI 腔、感叹号与空洞套话（严禁写“将成为关注焦点”“值得关注”“引发广泛关注”“反映了紧张局势”等无增量废话）。
+2. tldr 控制在 28~48 字，一句完整大白话讲清发生了什么，绝不在半句截断，不带通讯社电头。
+3. fact_detail 写 140~220 字高密度事实梳理（含具体主体、时间、关键数据与各方直接表态），严格忠于原文，严禁把“研议/计划/选定原型”夸大为“已实施/已完成”。
+4. context_impact 与 outlook_prediction 必须给出具体因果链条、利益方影响或未来 1~4 周明确触发事件；若原文只是简单快讯没有实质可推演内容，宁可留空字符串 ""，绝不凑废话。
+5. terms 仅提取 0~2 个读者真正陌生的中文专业术语（如“后量子密码”“预算协调法案”“无人水面艇”）；严禁收录日常常识词（如外援/积分榜/价格/比赛/法律）或正文里未出现的英文短语；比喻必须准确得体、有专业克制感。
+6. title_zh 不要以媒体名或栏目名开头（如“快讯：”“XX观察：”“XX专访：”），保持完整通顺的简体中文句子，控制在 28 字以内。
 7. 所有中文引语请使用中文引号「」或“”，避免在 JSON 字符串中出现未转义英文双引号。
 8. 【重要 · 未证实前哨规则】凡输入中 "unverified": true 的条目，均属于早于权威通讯社的预测市场盘口、开源情报(OSINT)、社区爆料或监测异常信号：严禁写成官方已证实事实！标题与正文必须使用“盘口显示 / 据开源情报称 / 传闻称 / 监测告警显示”等审慎措辞，明确点出信源，并在 context_impact 或 outlook_prediction 中提示“目前未经官方或权威媒体核实，需谨慎甄别”。
 
@@ -1633,19 +1998,19 @@ def _build_article_prompt(chunk):
   "items": [
     {{
       "id": "原样 id",
-      "region_zh": "简洁中文地区名",
-      "title_zh": "自然干练的简体中文标题",
-      "tldr": "28-48字一句话速览摘要",
-      "fact_detail": "100-170字清晰事实经过",
-      "context_impact": "65-110字背景脉络与现实影响",
-      "outlook_prediction": "65-110字后续观察方向与可能推演",
+      "region_zh": "简洁纯简体中文地区名（如 美国纽约 / 台湾 / 日本）",
+      "title_zh": "完整通顺的纯简体中文标题",
+      "tldr": "28-48字完整一句话速览摘要",
+      "fact_detail": "140-220字高密度事实经过（含关键数据与表态）",
+      "context_impact": "65-115字具体背景脉络与现实影响（无实质内容则留空）",
+      "outlook_prediction": "65-115字具体后续观察节点与推演（无实质内容则留空）",
       "terms": [
         {{
-          "term": "正文里出现的准确专业词",
+          "term": "正文里实际出现的准确中文专业术语",
           "category": "领域",
           "summary": "45字内大白话含义",
-          "analogy": "65字内生动比喻",
-          "impact": "55字内说明在这条新闻里的作用"
+          "analogy": "65字内准确克制的生活化比喻",
+          "impact": "55字内说明在这条新闻里的具体作用"
         }}
       ]
     }}
@@ -1699,18 +2064,20 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
         if en:
             a["region_zh"] = en.get("region_zh") or a["region_zh"]
             a["title_zh"] = en.get("title_zh") or a["title_en"]
-            a["tldr"] = en.get("tldr") or (en.get("fact_detail") or "")[:48]
+            a["tldr"] = en.get("tldr") or smart_tldr_fallback(en.get("fact_detail") or a["summary_en"], 54)
             a["fact_detail"] = en.get("fact_detail") or a["summary_en"]
-            a["context_impact"] = en.get("context_impact") or ""
-            a["outlook_prediction"] = en.get("outlook_prediction") or ""
-            a["terms"] = en.get("terms") or []
+            a["context_impact"] = clean_hollow_analysis(en.get("context_impact") or "")
+            a["outlook_prediction"] = clean_hollow_analysis(en.get("outlook_prediction") or "")
+            corpus = f"{a['title_zh']} {a['fact_detail']} {a['context_impact']} {a['outlook_prediction']}"
+            a["terms"] = filter_article_terms(en.get("terms") or [], corpus)
         else:
             a["title_zh"] = a["title_en"]
-            a["tldr"] = (a["summary_en"] or a["title_en"])[:85]
+            a["tldr"] = smart_tldr_fallback(a["summary_en"] or a["title_en"], 64)
             a["fact_detail"] = a["summary_en"] or a["title_en"]
             a["context_impact"] = ""
             a["outlook_prediction"] = ""
             a["terms"] = []
+        recalibrate_article_geo(a)
 
     # Step B: Unabridged full-article Chinese translation (only when private vault or self-hosted fulltext is enabled)
     if want_fulltext:
@@ -1783,30 +2150,31 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
             f"[{a['id']}][{a['category']}/{a.get('origin_tag','')}] {a['title_zh']}：{a['tldr']}"
             for a in official_only[:25]
         ]
-        exec_prompt = f"""基于今日国内外（含台湾）与全球军事、政治、金融、游戏及科技要闻，编写高密度的「今日核心脉络」。
+        exec_prompt = f"""基于今日国内外（含台湾）与全球军事、政治、金融、游戏及科技要闻，用【纯简体中文】编写高密度的「今日核心脉络」（绝不允许出现繁体字或简繁混杂）。
 
-【硬性写作要求 — 拒绝空话】
-1. 严禁使用“关注XX布局”“迎来新动向”“聚焦XX进展”“值得留意”等无信息量套话！
-2. 每条脉络必须直接说出【具体主体（国家/公司/人物）+ 发生了什么具体事 + 关键数字或直接后果】，让读者不点进正文也能拿到实打实的信息。
-3. threads 输出 4 条（每条 45~75 字），分别覆盖：地缘军事、资本芯片、国内与台湾、游戏与科技，并附最相关的一条 article_id 方便一键跳转。
-4. watchpoints 输出 3 条具体的未来 1~3 天触发事件/价格关口/时间节点（拒绝泛泛而谈）。
+【硬性写作要求 — 事实精准、拒绝空话与断句】
+1. 严禁使用“关注XX布局”“关注政策影响”“迎来新动向”“聚焦XX进展”“值得留意”等无信息量套话！
+2. 严禁夸大事件进度：原文是“研议/计划/选定原型/讨论”就必须写“拟/研议/启动”，绝不能写成“已实施/已完成”！
+3. headline 用 16~26 字完整概括今日 2 条最重磅新闻（中间用“ · ”隔开），必须是完整通顺短语，绝不允许截断在半个词！
+4. threads 输出 4 条（每条 45~75 字），分别覆盖：军事地缘、资本芯片、两岸国内、游戏科技，说出【主体 + 具体事件 + 关键数字或直接后果】，并附对应 article_id。
+5. watchpoints 输出 3 条具体的未来 1~3 天触发事件/价格关口/时间节点（拒绝泛泛而谈）。
 
 新闻列表：
 {chr(10).join(brief_list)}
 
 严格返回 JSON：
 {{
-  "headline": "今日最核心的 2~3 个具体事实（22字以内，不用虚词）",
-  "overview": "备用精炼概括（80字内）",
+  "headline": "两件核心事实的完整简体标题（16-26字，用 · 分隔，绝不断句）",
+  "overview": "备用精炼概括（80字内，纯简体）",
   "threads": [
     {{
       "tag": "4字标签，如 军事地缘",
-      "text": "45-75字具体事实+数字+直接后果",
+      "text": "45-75字纯简体具体事实+数字+直接后果",
       "article_id": "最相关新闻的 id"
     }}
   ],
   "watchpoints": [
-    "具体节点/条件1（含具体对象、事件或关键位）",
+    "具体节点/条件1（含具体对象、事件或关键位，忠实原进度）",
     "具体节点/条件2",
     "具体节点/条件3"
   ]
@@ -1914,11 +2282,14 @@ def cluster_duplicate_stories(articles):
 
 
 def assign_featured(articles, per_cat_official=3, per_cat_signal=2):
-    """Select top official stories + top early signals per category for the Featured feed."""
+    """Select top official stories + top early signals per category for the Featured feed (skipping soft lifestyle posts)."""
     off_counts = {}
     sig_counts = {}
     for a in articles:
         c = a.get("category")
+        if a.get("is_soft_feature"):
+            a["featured"] = False
+            continue
         if a.get("is_unverified"):
             sig_counts[c] = sig_counts.get(c, 0) + 1
             a["featured"] = sig_counts[c] <= per_cat_signal
@@ -2034,13 +2405,15 @@ def load_existing_cache(passphrase=""):
         except Exception:
             continue
     # Restore previously translated full texts from encrypted private vault so incremental cache stays 0-token
+    # Always re-sanitize restored vault text so stale boilerplate is scrubbed (and noise-only entries auto-refetch)
     if passphrase:
         vault_map = load_private_vault(passphrase)
         if vault_map:
             restored = 0
             for aid, ft in vault_map.items():
-                if aid in cache and ft and len(ft) >= 160:
-                    cache[aid]["full_text_zh"] = ft
+                clean_ft = sanitize_article_text(ft or "")
+                if aid in cache and len(clean_ft) >= 160:
+                    cache[aid]["full_text_zh"] = clean_ft
                     cache[aid]["has_full_text"] = True
                     restored += 1
             print(f"[INFO] Decrypted private vault into incremental cache: {restored}/{len(vault_map)} full articles")
@@ -2182,10 +2555,10 @@ def main():
                     if prev.get(k):
                         a[k] = prev[k]
                 if not a.get("tldr"):
-                    a["tldr"] = a["fact_detail"][:52]
+                    a["tldr"] = smart_tldr_fallback(a["fact_detail"], 54)
             else:
                 a["title_zh"] = a["title_en"]
-                a["tldr"] = (a["summary_en"] or a["title_en"])[:85]
+                a["tldr"] = smart_tldr_fallback(a["summary_en"] or a["title_en"], 64)
                 a["fact_detail"] = a["summary_en"] or a["title_en"]
                 a["context_impact"] = ""
                 a["outlook_prediction"] = ""
@@ -2198,7 +2571,13 @@ def main():
 
     for a in articles:
         a["title_zh"] = clean_title(a.get("title_zh") or a.get("title_en"))
+        a["context_impact"] = clean_hollow_analysis(a.get("context_impact") or "")
+        a["outlook_prediction"] = clean_hollow_analysis(a.get("outlook_prediction") or "")
+        corpus = f"{a.get('title_zh','')} {a.get('fact_detail','')} {a.get('context_impact','')} {a.get('outlook_prediction','')}"
+        a["terms"] = filter_article_terms(a.get("terms") or [], corpus)
+        recalibrate_article_geo(a)
         a.pop("full_text_raw", None)
+        a.pop("is_soft_feature", None)
     before = len(articles)
     articles = cluster_duplicate_stories(articles)
     assign_featured(articles)
