@@ -164,7 +164,7 @@
       window.location.reload();
     });
     navigator.serviceWorker
-      .register('./sw.js?v=14', { updateViaCache: 'none' })
+      .register('./sw.js?v=15', { updateViaCache: 'none' })
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   }
@@ -173,8 +173,8 @@
   try {
     const ts = Date.now();
     const [briefRes, archRes] = await Promise.all([
-      fetch(`./data/briefing.json?t=${ts}`),
-      fetch(`./data/archive.json?t=${ts}`).catch(() => null),
+      fetch(`./data/briefing.json?t=${ts}`, { cache: 'no-store' }),
+      fetch(`./data/archive.json?t=${ts}`, { cache: 'no-store' }).catch(() => null),
     ]);
     if (!briefRes.ok) throw new Error(`HTTP ${briefRes.status}`);
     state.briefing = await briefRes.json();
@@ -201,7 +201,7 @@
   updateUnreadHint();
   renderFeed();
 
-  // 6. Bind interactions + native swipe-down dismiss
+  // 6. Bind interactions + manual refresh / pull-to-refresh + native swipe-down dismiss
   bindTabsAndFilters();
   bindReaderSheet();
   bindGlobeSheet();
@@ -209,6 +209,7 @@
   bindSettingsSheet();
   bindSwipeDismissSheets();
   bindScrollHelpers();
+  bindManualRefresh();
 
   // ------------------------------------------------------------------------
   // Utilities (Relative Time, Saved, Read)
@@ -1321,6 +1322,14 @@
         },
       });
 
+      state.syncGlobeData = syncGlobeData;
+      syncGlobeData();
+      fetchISS();
+      state.issTimer = setInterval(fetchISS, 12000);
+    }
+
+    function syncGlobeData() {
+      if (!state.globe || !state.briefing) return;
       const snap = state.briefing.earth_snapshot || {};
       const newsPins = (state.briefing.articles || []).map((a) => ({
         layer: 'news',
@@ -1381,10 +1390,7 @@
       setText('cnt-floods', floodPins.length);
       setText('cnt-volcanoes', volcPins.length);
 
-      state.globe.setVisibleLayers(new Set(['news', 'earthquakes', 'storms', 'wildfires', 'floods', 'volcanoes']));
       state.globe.setMarkers([...newsPins, ...quakePins, ...stormPins, ...firePins, ...floodPins, ...volcPins]);
-      fetchISS();
-      state.issTimer = setInterval(fetchISS, 12000);
     }
 
     async function fetchISS() {
@@ -1594,5 +1600,143 @@
       { passive: true }
     );
     btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // ------------------------------------------------------------------------
+  // Manual Refresh Button + Mobile Pull-to-Refresh Gesture
+  // ------------------------------------------------------------------------
+
+  function bindManualRefresh() {
+    const btn = document.getElementById('btn-refresh-data');
+    const toast = document.getElementById('refresh-toast');
+    let toastTimer = null;
+    let isRefreshing = false;
+
+    function showToast(msg, autoHideMs = 2400) {
+      if (!toast) return;
+      clearTimeout(toastTimer);
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      if (autoHideMs > 0) {
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), autoHideMs);
+      }
+    }
+
+    async function runManualRefresh() {
+      if (isRefreshing) return;
+      isRefreshing = true;
+      btn?.classList.add('is-spinning');
+      showToast('正在同步最新简报与实时数据…', 0);
+
+      // Also check if a newer Service Worker / frontend bundle is available
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistration().then((r) => r?.update().catch(() => {})).catch(() => {});
+      }
+
+      const prevUpdated = state.briefing?.updated_at_cst || '';
+      const prevIds = new Set((state.briefing?.articles || []).map((a) => a.id));
+
+      try {
+        const ts = Date.now();
+        const [briefRes, archRes] = await Promise.all([
+          fetch(`./data/briefing.json?t=${ts}`, { cache: 'no-store' }),
+          fetch(`./data/archive.json?t=${ts}`, { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!briefRes.ok) throw new Error(`HTTP ${briefRes.status}`);
+        const newBrief = await briefRes.json();
+        const newArch = archRes && archRes.ok ? await archRes.json() : state.archive;
+
+        state.briefing = newBrief;
+        if (newArch) state.archive = newArch;
+
+        const newCount = (newBrief.articles || []).filter((a) => !prevIds.has(a.id)).length;
+        pruneUnbookmarkedHistory();
+        registerAllKnownTerms();
+
+        renderHeader(state.briefing);
+        renderExecSummary(state.briefing);
+        renderMarkets(state.briefing);
+        renderHistoryDatePills();
+        updateTabCounts();
+        updateUnreadHint();
+        renderFeed();
+        state.syncGlobeData?.();
+
+        const curUpdated = state.briefing.updated_at_cst || '';
+        if (newCount > 0) {
+          showToast(`已更新至最新简报（新增 ${newCount} 条 · ${curUpdated}）`, 2800);
+        } else if (curUpdated && curUpdated !== prevUpdated) {
+          showToast(`已同步最新快照（${curUpdated}）`, 2400);
+        } else {
+          showToast(`已是最新简报（更新于 ${curUpdated || '刚刚'}）`, 2200);
+        }
+      } catch (err) {
+        showToast(`刷新失败：请检查网络连接`, 2800);
+      } finally {
+        isRefreshing = false;
+        btn?.classList.remove('is-spinning');
+      }
+    }
+
+    btn?.addEventListener('click', runManualRefresh);
+
+    // Native-feel pull-to-refresh at page top (ideal for iOS Home Screen PWA with no address bar)
+    let ptrStartY = 0;
+    let ptrArmed = false;
+    let ptrReady = false;
+
+    window.addEventListener(
+      'touchstart',
+      (e) => {
+        if (isRefreshing || e.touches.length !== 1) return;
+        const anySheetOpen = document.querySelector('.sheet-backdrop:not(.hidden)');
+        if (anySheetOpen || (window.scrollY || 0) > 2) {
+          ptrArmed = false;
+          return;
+        }
+        ptrStartY = e.touches[0].clientY;
+        ptrArmed = true;
+        ptrReady = false;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!ptrArmed || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - ptrStartY;
+        if (dy < 0 || (window.scrollY || 0) > 2) {
+          ptrArmed = false;
+          if (ptrReady) {
+            ptrReady = false;
+            toast?.classList.add('hidden');
+          }
+          return;
+        }
+        if (dy > 68) {
+          if (!ptrReady) {
+            ptrReady = true;
+            showToast('松开立即刷新简报', 0);
+          }
+        } else if (dy > 26 && !ptrReady) {
+          showToast('继续下拉刷新…', 0);
+        }
+      },
+      { passive: true }
+    );
+
+    const endPtr = () => {
+      if (!ptrArmed) return;
+      ptrArmed = false;
+      if (ptrReady) {
+        ptrReady = false;
+        runManualRefresh();
+      } else if (!isRefreshing) {
+        toast?.classList.add('hidden');
+      }
+    };
+    window.addEventListener('touchend', endPtr, { passive: true });
+    window.addEventListener('touchcancel', endPtr, { passive: true });
   }
 })();
