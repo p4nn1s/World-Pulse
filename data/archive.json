@@ -1,9 +1,593 @@
 {
   "retention_days": 14,
   "active_window_hours": 48,
-  "updated_at_cst": "12-07 06:27 CST",
-  "total": 163,
+  "updated_at_cst": "12-07 12:26 CST",
+  "total": 195,
   "articles": [
+    {
+      "id": "2450b9d54de2",
+      "category": "finance",
+      "source": "ZeroHedge",
+      "source_tier": "另类宏观与市场风声",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.zerohedge.com/markets/its-about-keeping-it-you-massie-warns-ai-will-expose-nsas-secret-encryption-backdoors-labs",
+      "published_cst": "12-07 06:20",
+      "published_date": "2026-12-07",
+      "published_ts": 1796595646,
+      "region_zh": "美国",
+      "lat": 38.77,
+      "lon": -78.47,
+      "title_en": "Amid Encryption Panic, Trump's NSA Mulls Lockdown For AI Labs' Code-Breaking; Wants First Look At Major Developments",
+      "summary_en": "Amid Encryption Panic, Trump's NSA Mulls Lockdown For AI Labs' Code-Breaking; Wants First Look At Major Developments Update (3:02 p.m. ET): The NSA is weighing security clearances for AI-industry researchers doing sensitive code-breaking work, and a first look for the spy agency at any major findings , Reuters reported Sunday, citing two people familiar with the matter. One of them said some non-American cryptographers could see their own work classified, so that they themselves would be barred from reading it. The",
+      "is_unverified": true,
+      "signal_type": "rumor",
+      "signal_label": "小道爆料 · 未经证实",
+      "title_zh": "美国NSA考虑对AI研究进行加密限制",
+      "tldr": "美国NSA考虑对AI加密研究实施限制",
+      "fact_detail": "美国国家安全局正在权衡对从事敏感代码破解工作的AI行业研究人员的安全许可，并希望在他们公布任何重大发现之前先进行审查。部分非美国密码学家的工作可能被分类，从而禁止他们阅读。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "安全许可",
+          "category": "安全",
+          "summary": "对个人或组织进行特定活动授权的文件。",
+          "analogy": "就像开车需要驾照一样，安全许可是对特定工作的授权。",
+          "impact": "在新闻中，安全许可是NSA对AI研究实施限制的关键因素。"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "f61cbf47f508",
+      "category": "politics",
+      "source": "中新网要闻",
+      "source_tier": "中国新闻网",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-07/10743957.shtml",
+      "published_cst": "12-07 06:05",
+      "published_date": "2026-12-07",
+      "published_ts": 1796594724,
+      "region_zh": "伊朗波斯湾",
+      "lat": 32.48,
+      "lon": 53.58,
+      "title_en": "伊朗外长：若美国满足伊方要求 霍尔木兹海峡将立即开放",
+      "summary_en": "当地时间6日晚，伊朗外长阿拉格齐表示，对伊朗而言，已经提出了一项完全合理的方案，目前正在等待美国的回应。该方案涵盖了伊朗和美国的诉求，如果美国满足了伊朗的要求，霍尔木兹海峡将立即开放，旨在达成最终协议的谈判也将随之启动。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "伊朗外长称若美满足要求霍尔木兹海峡将立即开放",
+      "tldr": "伊朗外长表示，若美国满足要求，霍尔木兹海峡将立即开放。",
+      "fact_detail": "伊朗外长阿拉格齐表示，伊朗已提出合理方案，等待美国回应。若美方满足要求，霍尔木兹海峡将开放，并启动最终协议谈判。伊朗已为两种可能做好准备，包括应对战争或参与外交对话。",
+      "context_impact": "此方案若实施，将影响霍尔木兹海峡的航运安全及地区局势。",
+      "outlook_prediction": "未来几周内，美伊双方将就方案进行谈判，结果将影响地区稳定。",
+      "terms": [
+        {
+          "term": "霍尔木兹海峡",
+          "category": "地理",
+          "summary": "连接波斯湾与阿拉伯海的狭窄海峡，是石油运输的重要通道。",
+          "analogy": "如同国际交通要道，霍尔木兹海峡的畅通与否，影响着全球能源供应。",
+          "impact": "霍尔木兹海峡的开放与否，直接关系到国际能源市场的稳定与安全。"
+        }
+      ]
+    },
+    {
+      "id": "315e56e64709",
+      "category": "politics",
+      "source": "中新网要闻",
+      "source_tier": "中国新闻网",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-07/10743956.shtml",
+      "published_cst": "12-07 06:03",
+      "published_date": "2026-12-07",
+      "published_ts": 1796594596,
+      "region_zh": "俄罗斯",
+      "lat": 56.55,
+      "lon": 37.84,
+      "title_en": "普京：统俄党应坚持务实发展道路",
+      "summary_en": "俄罗斯总统普京6日在克里姆林宫会见统一俄罗斯党(统俄党)主席、俄联邦安全会议副主席梅德韦杰夫时表示，统俄党应继续坚持务实的发展道路，加强自身建设，决不能作出“不切实际的承诺”。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "普京强调统俄党应务实发展",
+      "tldr": "普京会见统俄党主席，强调党应务实发展，反对不切实际承诺",
+      "fact_detail": "俄罗斯总统普京在会见统一俄罗斯党主席梅德韦杰夫时强调，统俄党应坚持务实的发展道路，反对不切实际的承诺。普京指出，不切实际的承诺会损害经济和社会发展，损害民众利益。他同时表示，将继续与梅德韦杰夫合作。普京在统俄党代表大会上祝贺该党成立25周年，并强调选举结果体现了俄罗斯人民的力量。",
+      "context_impact": "普京的讲话反映了俄罗斯国内政治稳定的重要性，以及对外部压力的应对。",
+      "outlook_prediction": "未来统俄党将继续在俄罗斯政治中扮演重要角色，其政策将影响俄罗斯国内政治经济走向。",
+      "terms": [
+        {
+          "term": "务实",
+          "category": "政治",
+          "summary": "实际可行，不追求不切实际的目标",
+          "analogy": "如同农夫耕种，注重实际效果，不追求空中楼阁。",
+          "impact": "强调了政治决策应基于现实情况，而非空想。"
+        }
+      ]
+    },
+    {
+      "id": "404f7dcb1735",
+      "category": "entertainment",
+      "source": "Variety",
+      "source_tier": "好莱坞权威文娱",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://variety.com/2026/film/news/denis-villeneuve-florence-pugh-bond-villain-1236967213/",
+      "published_cst": "12-07 05:53",
+      "published_date": "2026-12-07",
+      "published_ts": 1796594026,
+      "region_zh": "国际",
+      "lat": 34.1,
+      "lon": -118.2,
+      "title_en": "Denis Villeneuve Says He’s ‘Meditating’ on Florence Pugh’s Request to Play a Bond Villain: ‘One Thing at a Time’",
+      "summary_en": "Florence Pugh has made her desire to play a villain in Denis Villeneuve’s forthcoming James Bond film abundantly clear, and now the director is weighing in on the chances of seeing the “Dune: Part Three” star pop up in the world of 007. In a newly shared video clip from Time magazine, a pre-recorded Pugh […]",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "导演维勒纽夫考虑佛罗伦斯·派格出演邦德反派",
+      "tldr": "佛罗伦斯·派格希望出演维勒纽夫执导的邦德电影反派。",
+      "fact_detail": "佛罗伦斯·派格向导演维勒纽夫表达了她希望出演邦德电影反派的愿望。维勒纽夫表示正在考虑这一请求。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "邦德电影",
+          "category": "影视",
+          "summary": "邦德电影是英国电影系列，讲述英国特工詹姆斯·邦德的冒险故事。",
+          "analogy": "邦德电影就像是一场刺激的冒险之旅。",
+          "impact": "邦德电影是国际知名的电影系列，对全球观众有广泛影响。"
+        }
+      ]
+    },
+    {
+      "id": "0d181564bed6",
+      "category": "finance",
+      "source": "中新网财经",
+      "source_tier": "中国新闻网财经",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-07/10743949.shtml",
+      "published_cst": "12-07 05:51",
+      "published_date": "2026-12-07",
+      "published_ts": 1796593861,
+      "region_zh": "中国大陆",
+      "lat": 35.9,
+      "lon": 103.0,
+      "title_en": "综艺带火鸭舌后，绝味拟2.64亿买下亏损“棒棒鸡”",
+      "summary_en": "中新网北京12月7日电（记者 谢艺观）绝味食品最近有些“忙”。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "绝味食品拟收购亏损卤味品牌廖记",
+      "tldr": "绝味食品计划收购亏损卤味品牌廖记，交易金额约2.64亿元",
+      "fact_detail": "绝味食品公告称，拟以2.21亿元收购四川廖记投资有限公司和四川省高信投资管理有限公司各39.30%的股权，并购买湖南金箍棒私募股权基金企业14.68%的财产份额，两项交易合计约2.64亿元。廖记食品创立于1993年，主营佐餐卤味，现有门店500余家。尽管廖记食品连续多年亏损，但绝味食品认为收购有利于双方在业务、市场、产品等方面的协同发展。",
+      "context_impact": "此次收购反映了绝味食品拓展市场的策略，但收购亏损企业存在一定风险。",
+      "outlook_prediction": "未来廖记食品的经营状况将直接影响绝味食品的业绩，需关注其盈利能力。",
+      "terms": [
+        {
+          "term": "卤味",
+          "category": "食品",
+          "summary": "腌制或熏制的肉类食品",
+          "analogy": "如同腌制肉类，需要经过特殊工艺。",
+          "impact": "指出了收购对象的业务领域，是新闻事件的核心内容。"
+        }
+      ]
+    },
+    {
+      "id": "dbd330edd9ff",
+      "category": "politics",
+      "source": "France 24",
+      "source_tier": "法兰西 24 台",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.france24.com/en/middle-east/20261206-hezbollah-supporters-block-beirut-airport-route-amid-government-clashes",
+      "published_cst": "12-07 05:46",
+      "published_date": "2026-12-07",
+      "published_ts": 1796593585,
+      "region_zh": "中东贝鲁特",
+      "lat": 32.5,
+      "lon": 36.52,
+      "title_en": "Hezbollah supporters block Beirut airport route amid government clashes",
+      "summary_en": "Hezbollah supporters obstructed routes to Lebanon's only international airport on Sunday in a sixth day of protests after authorities referred 13 people accused of smuggling explosives for the Iran-backed group to the Judicial Council – a court that deals with national security cases. President Joseph Aoun called for demonstrations to remain peaceful.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "黎巴嫩贝鲁特抗议活动持续，真主党支持者封锁机场道路",
+      "tldr": "黎巴嫩真主党支持者封锁机场道路，抗议政府将涉嫌走私爆炸物者提交法庭",
+      "fact_detail": "黎巴嫩真主党支持者在政府将涉嫌为伊朗支持的真主党走私爆炸物者提交法庭后，已连续第六天在贝鲁特进行抗议。周日，抗议者封锁了通往黎巴嫩唯一国际机场的道路。黎巴嫩总统约瑟夫·奥恩呼吁示威活动保持和平。",
+      "context_impact": "此次抗议活动反映了黎巴嫩国内对国家安全案件处理的不满，可能加剧政治紧张。",
+      "outlook_prediction": "未来可能引发更广泛的抗议活动，对黎巴嫩国内政治稳定构成挑战。",
+      "terms": [
+        {
+          "term": "走私",
+          "category": "法律",
+          "summary": "非法运输或携带货物",
+          "analogy": "如同偷运货物，违反了法律规定。",
+          "impact": "指出了涉嫌违法的行为，是新闻事件的核心内容。"
+        }
+      ],
+      "also_reported": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/features/2026/12/6/existential-protests-continue-in-beirut-over-hezbollah-explosives-case?traffic_source=rss",
+          "origin_tag": "国际"
+        }
+      ]
+    },
+    {
+      "id": "9c424c4187a0",
+      "category": "finance",
+      "source": "Financial Times",
+      "source_tier": "英国金融时报",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
+      "published_cst": "12-07 05:30",
+      "published_date": "2026-12-07",
+      "published_ts": 1796592614,
+      "region_zh": "全球金融市场",
+      "lat": 40.7,
+      "lon": -74.0,
+      "title_en": "Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu",
+      "summary_en": "Former military chief’s plan to be put to a Knesset vote in move that could herald end of current prime minister’s long tenure as leader",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "前国防部长艾森科特称成功组建政府推翻内塔尼亚胡",
+      "tldr": "前国防部长艾森科特称成功组建政府，可能结束内塔尼亚胡长期领导",
+      "fact_detail": "前以色列国防部长艾森科特表示，他已成功组建一个政府，旨在推翻现任总理内塔尼亚胡。该计划将在以色列议会进行投票，可能标志着内塔尼亚胡长期领导地位的结束。",
+      "context_impact": "若艾森科特的计划成功，将改变以色列政治格局，可能影响地区稳定。",
+      "outlook_prediction": "未来以色列政治局势将面临重大变化，需关注新政府的政策走向。",
+      "terms": []
+    },
+    {
+      "id": "29deef14daa5",
+      "category": "politics",
+      "source": "France 24",
+      "source_tier": "法兰西 24 台",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.france24.com/en/africa/20261206-gambia-calm-as-citizens-await-presidential-election-marble-count",
+      "published_cst": "12-07 00:07",
+      "published_date": "2026-12-07",
+      "published_ts": 1796573235,
+      "region_zh": "国际",
+      "lat": 9.16,
+      "lon": 21.57,
+      "title_en": "Gambia calm as citizens await presidential election marble count",
+      "summary_en": "Gambians await the result of the country's presidential election as votes are counted in the nation's unique marble-and-drum system. The outcome will determine whether frontrunner and incumbent President Adama Barrow can secure a third term. His appointment in 2017 ended dictator Yahya Jammeh’s 22-year rule.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "冈比亚总统选举结果待定，巴罗寻求连任",
+      "tldr": "冈比亚总统选举结果待定，巴罗寻求连任。",
+      "fact_detail": "冈比亚总统选举结果通过独特的玛瑙和鼓系统计票，现任总统巴罗寻求第三任期。",
+      "context_impact": "冈比亚总统选举结果将决定巴罗是否能够继续执政。",
+      "outlook_prediction": "冈比亚总统选举结果可能影响该国政治稳定。",
+      "terms": [
+        {
+          "term": "玛瑙和鼓系统",
+          "category": "政治",
+          "summary": "一种独特的计票系统。",
+          "analogy": "玛瑙和鼓系统就像一个古老的‘电子计票机’，用于统计选票。",
+          "impact": "计票系统是确保选举公正的关键，影响选举结果。"
+        }
+      ],
+      "also_reported": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term?traffic_source=rss",
+          "origin_tag": "国际"
+        }
+      ]
+    },
+    {
+      "id": "e56066ce5824",
+      "category": "politics",
+      "source": "中央社 CNA 国际",
+      "source_tier": "台湾中央通讯社",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aopl/202612070007.aspx",
+      "published_cst": "12-07 04:44",
+      "published_date": "2026-12-07",
+      "published_ts": 1796589843,
+      "region_zh": "以色列中东",
+      "lat": 32.27,
+      "lon": 36.61,
+      "title_en": "以色列政局重大轉折 艾森科特成功組閣尋求信任投票取代尼坦雅胡",
+      "summary_en": "（中央社耶路撒冷6日綜合外電報導）尋求拉下以色列總理尼坦雅胡的前參謀總長艾森科特今天通知以色列總統，他已經成功組閣。預計數天內將舉行信任投票。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "以色列政局重大转折 艾森科特成功组阁寻求信任投票取代尼坦雅胡",
+      "tldr": "以色列前参谋总长艾森科特成功组阁，寻求信任投票取代尼坦雅胡。",
+      "fact_detail": "艾森科特成功组阁，预计数天内将举行信任投票。新政府将寻求遏制约旦河西岸的屯民暴力，并配合美国对加萨的战后计划。艾森科特押注可以凭借所属政党及其盟友组成的政府上台执政。",
+      "context_impact": "此事件可能改变以色列对巴勒斯坦及区域政策。",
+      "outlook_prediction": "未来几周内，以色列新政府将面临信任投票，结果将影响以色列政治走向。",
+      "terms": [
+        {
+          "term": "信任投票",
+          "category": "政治",
+          "summary": "国会对新政府表示信任的投票，决定政府能否继续执政。",
+          "analogy": "如同学生考试，信任投票是国会对新政府能力的评估。",
+          "impact": "信任投票的结果将直接影响以色列政府的稳定性和政策方向。"
+        }
+      ]
+    },
+    {
+      "id": "6ccb6810daf6",
+      "category": "finance",
+      "source": "Watcher.Guru",
+      "source_tier": "Telegram 财经与加密速报",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://t.me/WatcherGuru/16605",
+      "published_cst": "12-07 04:21",
+      "published_date": "2026-12-07",
+      "published_ts": 1796588499,
+      "region_zh": "美国",
+      "lat": 39.47,
+      "lon": -76.61,
+      "title_en": "JUST IN: 🇺🇸 NSA considers requiring US government security clearance for AI researchers working to break encryption.",
+      "summary_en": "JUST IN: 🇺🇸 NSA considers requiring US government security clearance for AI researchers working to break encryption. They also want to be informed of any significant cryptography findings before they are released publicly. 🔴 Source: WG News Terminal",
+      "is_unverified": true,
+      "signal_type": "osint",
+      "signal_label": "开源情报 · 待核实",
+      "title_zh": "美国NSA考虑要求AI研究人员获得政府安全许可",
+      "tldr": "美国NSA考虑要求AI研究人员获得政府安全许可",
+      "fact_detail": "美国国家安全局正在考虑要求在美国政府工作的AI研究人员获得安全许可，并在任何重大加密发现公布前通知他们。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "安全许可",
+          "category": "安全",
+          "summary": "对个人或组织进行特定活动授权的文件。",
+          "analogy": "就像开车需要驾照一样，安全许可是对特定工作的授权。",
+          "impact": "在新闻中，安全许可是NSA对AI研究实施限制的关键因素。"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "7fe3a9bf119b",
+      "category": "gaming",
+      "source": "VGC 爆料前哨",
+      "source_tier": "游戏产业传闻追踪",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-sahara-driver-secret-mission-walkthrough/",
+      "published_cst": "12-05 01:27",
+      "published_date": "2026-12-05",
+      "published_ts": 1796405230,
+      "region_zh": "英国",
+      "lat": 52.41,
+      "lon": -1.15,
+      "title_en": "GTA 6 Full Sahara Driver secret mission walkthrough",
+      "summary_en": "How to become a Sahara Delivery Driver in Grand Theft Auto 6",
+      "is_unverified": true,
+      "signal_type": "rumor",
+      "signal_label": "小道爆料 · 未经证实",
+      "title_zh": "前哨速报：GTA 6 隐藏支线「撒哈拉司机」完整触发流程曝光",
+      "tldr": "VGC 整理曝光《GTA 6》隐藏任务「撒哈拉配送司机」的完整攻略流程，具体版本细节仍待玩家实测核验。",
+      "fact_detail": "据英国游戏资讯前哨站 VGC 发布的速报内容，网站公开了《侠盗猎车手 6》中一项名为「撒哈拉配送司机（Sahara Delivery Driver）」的隐藏秘密任务完整触发与通关指南。由于游戏探索细节常随首日补丁微调，具体触发条件仍建议结合正式游玩体验核对。",
+      "context_impact": "隐藏支线与彩蛋是 Rockstar 开放世界的核心乐趣之一，早期爆料攻略能帮玩家抢先避坑，但也可能包含剧透或与最新补丁存在出入。",
+      "outlook_prediction": "随着更多玩家深入地图角落，预计未来几天社区还会挖出更多隐藏载具、彩蛋任务与速通技巧。",
+      "featured": false
+    },
+    {
+      "id": "eb15a914053a",
+      "category": "gaming",
+      "source": "IGN",
+      "source_tier": "全球游戏资讯",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.ign.com/articles/best-deals-for-december-6-2026",
+      "published_cst": "12-07 03:51",
+      "published_date": "2026-12-07",
+      "published_ts": 1796586676,
+      "region_zh": "全球游戏圈",
+      "lat": 35.6,
+      "lon": 139.7,
+      "title_en": "The Best Deals Today: Pragmata, AirPods Pro 3, Kirby and the World Beyond, and More",
+      "summary_en": "",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "本周游戏促销：Pragmata、AirPods Pro 3等大优惠",
+      "tldr": "本周游戏促销活动继续，Pragmata、AirPods Pro 3等游戏和产品有大幅折扣。",
+      "fact_detail": "亚马逊今日推出多款游戏和产品的促销活动，包括Pragmata、AirPods Pro 3、Onimusha: Way of the Sword和Metaphor: ReFantazio等，其中Onimusha: Way of the Sword售价仅为54.99美元，AirPods Pro 3售价为149.99美元，比原价便宜100美元。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "促销活动",
+          "category": "游戏",
+          "summary": "指游戏厂商或零售商为吸引消费者购买而提供的折扣或优惠。",
+          "analogy": "就像超市打折促销一样，游戏促销也是为了吸引玩家购买新游戏或相关产品。",
+          "impact": "促销活动能够吸引玩家关注，增加游戏销量。"
+        }
+      ]
+    },
+    {
+      "id": "3ec76aa4898f",
+      "category": "gaming",
+      "source": "PC Gamer",
+      "source_tier": "全球 PC 游戏媒体",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-gave-steam-a-weaker-november-than-the-previous-year-for-the-first-time-ever-and-83-percent-of-new-steam-games-failed-to-crack-10-concurrent-players-but-its-still-on-track-for-a-record-breaking-2026/",
+      "published_cst": "12-07 03:39",
+      "published_date": "2026-12-07",
+      "published_ts": 1796585950,
+      "region_zh": "全球游戏圈",
+      "lat": 35.6,
+      "lon": 139.7,
+      "title_en": "GTA 6 gave Steam a weaker November than the previous year for the first time ever and 83% of new Steam games failed to crack 10 concurrent players, but it's still on track for a record-breaking 2026",
+      "summary_en": "The latest Alinea Insight newsletter on December 1 (spotted via VGC ) dug into some of the stats surrounding the current flood of games on Steam⁠—and the absence of one very important game in particular. Alinea's data largely supports my personal experience of Steam remaining perfectly usable, and games still break out like they always have based on word of mouth or third party coverage⁠—see the excellent Queen's Domain , which launched at the end of October. But there's been a yearslong growing tension between pla",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "GTA 6销量不及预期，Steam平台新游戏活跃度下降",
+      "tldr": "GTA 6销量不及去年，Steam平台新游戏活跃度下降，但预计2026年将创纪录。",
+      "fact_detail": "Alinea Insight最新数据显示，GTA 6在Steam平台的销量不及去年，同时83%的新游戏未能达到10名同时在线玩家。玩家对Steam平台的忠诚度下降，开发者对平台的销售分成和内容监管表示不满。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "Steam平台",
+          "category": "游戏",
+          "summary": "由Valve公司运营的数字游戏平台，提供游戏下载、社区交流等服务。",
+          "analogy": "Steam平台就像一个大型游戏超市，玩家可以在这里购买和下载各种游戏。",
+          "impact": "Steam平台是游戏行业的重要销售渠道，其表现直接影响游戏市场的整体情况。"
+        }
+      ]
+    },
+    {
+      "id": "079625df055c",
+      "category": "gaming",
+      "source": "Insider Gaming",
+      "source_tier": "游戏与硬件舅舅党爆料",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://insider-gaming.com/power-rangers-battle-for-the-grid-delisted/",
+      "published_cst": "12-07 03:36",
+      "published_date": "2026-12-07",
+      "published_ts": 1796585806,
+      "region_zh": "全球游戏圈",
+      "lat": 35.6,
+      "lon": 139.7,
+      "title_en": "Power Rangers: Battle for the Grid Delisted After 7 Years",
+      "summary_en": "Power Rangers: Battle for the Grid was delisted on December 4, and online services will end on December 31, 2026. Offline modes stay playable.",
+      "is_unverified": true,
+      "signal_type": "rumor",
+      "signal_label": "小道爆料 · 未经证实",
+      "title_zh": "《Power Rangers: Battle for the Grid》游戏停运",
+      "tldr": "《Power Rangers: Battle for the Grid》游戏将于2026年12月31日停止在线服务",
+      "fact_detail": "2019年发布的《Power Rangers: Battle for the Grid》游戏，于12月4日从PlayStation Store、Microsoft Store、Nintendo eShop和Steam下架，并宣布将于2026年12月31日结束在线服务。该游戏以90年代经典角色为主角，提供三人制战斗模式，包含多个系列的角色。官方未给出停运的具体原因。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [],
+      "featured": false
+    },
+    {
+      "id": "9790d1c0bf59",
+      "category": "entertainment",
+      "source": "The Verge",
+      "source_tier": "前沿科技与流行文化",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "published_cst": "12-07 03:11",
+      "published_date": "2026-12-07",
+      "published_ts": 1796584319,
+      "region_zh": "全球科技文娱",
+      "lat": 39.11,
+      "lon": -76.37,
+      "title_en": "Apple could build an App Store for AI agents",
+      "summary_en": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman suggests the company might go further, essentially bundling […]",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "苹果可能为AI代理构建App Store",
+      "tldr": "苹果可能为AI代理构建App Store，以整合Siri和其他第三方服务。",
+      "fact_detail": "据Bloomberg报道，苹果正在努力将Siri打造成一个完全自主的AI聊天机器人，并计划将其与第三方服务整合。苹果可能为AI代理构建一个专门的App Store分区，以支持其AI模型更新。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "App Store",
+          "category": "科技",
+          "summary": "苹果公司推出的数字应用商店，提供各种应用程序的下载。",
+          "analogy": "App Store就像一个应用市场，用户可以在这里找到各种应用程序。",
+          "impact": "App Store是苹果生态系统的重要组成部分，对苹果公司的业务发展具有重要意义。"
+        }
+      ]
+    },
+    {
+      "id": "84b45ee8edb5",
+      "category": "finance",
+      "source": "Unusual Whales",
+      "source_tier": "华尔街异动前哨",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n3ziozpfy223",
+      "published_cst": "12-07 02:56",
+      "published_date": "2026-12-07",
+      "published_ts": 1796583360,
+      "region_zh": "美国",
+      "lat": 38.22,
+      "lon": -76.64,
+      "title_en": "The US Department of Justice has no evidence that Nvidia or its CEO Jensen Huang committed any crimes, Attorne",
+      "summary_en": "The US Department of Justice has no evidence that Nvidia or its CEO Jensen Huang committed any crimes, Attorney General Todd Blanche said",
+      "is_unverified": true,
+      "signal_type": "rumor",
+      "signal_label": "小道爆料 · 未经证实",
+      "title_zh": "美国司法部称英伟达及黄仁勋无犯罪证据",
+      "tldr": "美司法部称英伟达及CEO黄仁勋无犯罪证据",
+      "fact_detail": "美国司法部长托德·布兰奇表示，司法部没有证据表明英伟达或其CEO黄仁勋犯有任何罪行。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "犯罪证据",
+          "category": "法律",
+          "summary": "指证明犯罪事实存在的材料。",
+          "analogy": "如同证明考试作弊的试卷涂改痕迹。",
+          "impact": "此新闻中，犯罪证据的缺失表明英伟达及黄仁勋未涉及犯罪行为。"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "31b587d4249d",
+      "category": "gaming",
+      "source": "Gematsu",
+      "source_tier": "日系与主机游戏快讯",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.gematsu.com/2026/12/this-weeks-japanese-game-releases-attack-on-titan-3-professor-layton-and-the-new-world-of-steam-more",
+      "published_cst": "12-07 02:23",
+      "published_date": "2026-12-07",
+      "published_ts": 1796581412,
+      "region_zh": "全球游戏圈",
+      "lat": 36.71,
+      "lon": 138.32,
+      "title_en": "This Week’s Japanese Game Releases: Attack on Titan 3, Professor Layton and the New World of Steam, more",
+      "summary_en": "Attack on Titan 3 for PlayStation 5, Xbox Series, Switch 2, and PC, and Professor …",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "本周日本游戏发售：攻壳机动队3、莱顿教授与蒸汽世界的新秩序等",
+      "tldr": "本周日本多款游戏发售，包括攻壳机动队3、莱顿教授与蒸汽世界的新秩序等。",
+      "fact_detail": "本周日本游戏市场推出了多款新游戏，包括PlayStation 5、Xbox Series、Switch 2和PC平台上的攻壳机动队3、莱顿教授与蒸汽世界的新秩序等。Gematsu提醒，通过Play-Asia链接购买将获得额外优惠。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "游戏发售",
+          "category": "游戏",
+          "summary": "指游戏厂商正式推出游戏产品，供玩家购买和游玩。",
+          "analogy": "游戏发售就像新书上市，玩家可以期待新内容的到来。",
+          "impact": "游戏发售是游戏市场的重要事件，能够带动游戏销售和玩家关注。"
+        }
+      ]
+    },
     {
       "id": "adf480304f01",
       "category": "politics",
@@ -30,6 +614,33 @@
       "outlook_prediction": "留意法国右翼联盟动向及勒庞近期对欧对俄言论在法国国内引发的民意反弹是否持续压低其盘口赔率。",
       "terms": [],
       "featured": false
+    },
+    {
+      "id": "32f3b6db490b",
+      "category": "military",
+      "source": "Military Times",
+      "source_tier": "美国防务动态",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.militarytimes.com/news/2026/12/06/the-execution-of-nidal-hasan-a-reuters-eyewitness-account/",
+      "published_cst": "12-07 01:25",
+      "published_date": "2026-12-07",
+      "published_ts": 1796577922,
+      "region_zh": "美国得州",
+      "lat": 30.27,
+      "lon": -97.38,
+      "title_en": "The execution of Nidal Hasan: A Reuters eyewitness account",
+      "summary_en": "Reuters chief national security reporter Phil Stewart was one of two media representatives to attend the execution of Nidal Hasan at Fort Hood on Saturday. He provided this eyewitness account.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "尼达尔·哈桑被处决：路透社目击者报道",
+      "tldr": "路透社报道了美军首次二战后使用行刑队处决犯人。",
+      "fact_detail": "据《Military Times》报道，路透社记者在美军首次二战后使用行刑队处决犯人事件中提供了目击报道，描述了处决过程和现场情况。",
+      "context_impact": "此次处决反映了美军对法律和正义的坚持。",
+      "outlook_prediction": "未来可能对类似事件的法律和程序进行更多讨论。",
+      "terms": []
     },
     {
       "id": "661c474bc763",
@@ -304,48 +915,6 @@
       "featured": false
     },
     {
-      "id": "6bb3742c9cf7",
-      "category": "politics",
-      "source": "中央社 CNA 国际",
-      "source_tier": "台湾中央通讯社",
-      "origin_tag": "台湾",
-      "lang": "zh",
-      "url": "https://www.cna.com.tw/news/aopl/202612060181.aspx",
-      "published_cst": "12-06 20:51",
-      "published_date": "2026-12-06",
-      "published_ts": 1796561464,
-      "region_zh": "美国",
-      "lat": 39.42,
-      "lon": -77.3,
-      "title_en": "美參院民主黨領袖舒默不競選連任 稱交棒時刻到了",
-      "summary_en": "（中央社華盛頓6日綜合外電報導）美國聯邦參議院民主黨領袖舒默（Chuck Schumer）在「紐約時報」今天刊出的專訪中表示，他不會在2028年尋求連任。",
-      "is_unverified": false,
-      "signal_type": "official",
-      "signal_label": "",
-      "featured": false,
-      "title_zh": "舒默宣布不寻求连任参议院民主党领袖",
-      "tldr": "美国参议院民主党领袖舒默宣布不寻求2028年连任。",
-      "fact_detail": "美国联邦参议院民主党领袖舒默在接受《纽约时报》专访时表示，他不会在2028年寻求连任。尽管舒默在纽约州连任前景受到质疑，但民主党参议院人仍选定他自明年1月起担任参议院多数党领袖。",
-      "context_impact": "舒默的宣布可能影响未来美国参议院民主党的领导层变动，以及2028年美国总统选举的格局。",
-      "outlook_prediction": "未来几周，关注民主党内部对领导层变动的讨论，以及舒默交接工作的情况。",
-      "terms": [
-        {
-          "term": "参议院多数党领袖",
-          "category": "政治",
-          "summary": "参议院中占据多数席位的政党领袖。",
-          "analogy": "就像班级里人数最多的那个小组的组长。",
-          "impact": "该职位对党派政策和立法议程有重要影响。"
-        }
-      ],
-      "also_reported": [
-        {
-          "source": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/6/us-senator-chuck-schumer-announces-his-retirement-in-2029?traffic_source=rss",
-          "origin_tag": "国际"
-        }
-      ]
-    },
-    {
       "id": "7791c6ce2f33",
       "category": "entertainment",
       "source": "BBC Sport",
@@ -465,41 +1034,6 @@
       ]
     },
     {
-      "id": "29deef14daa5",
-      "category": "politics",
-      "source": "France 24",
-      "source_tier": "法兰西 24 台",
-      "origin_tag": "国际",
-      "lang": "en",
-      "url": "https://www.france24.com/en/africa/20261206-gambia-calm-as-citizens-await-presidential-election-marble-count",
-      "published_cst": "12-07 00:07",
-      "published_date": "2026-12-07",
-      "published_ts": 1796573235,
-      "region_zh": "国际",
-      "lat": 9.16,
-      "lon": 21.57,
-      "title_en": "Gambia calm as citizens await presidential election marble count",
-      "summary_en": "Gambians await the result of the country's presidential election as votes are counted in the nation's unique marble-and-drum system. The outcome will determine whether frontrunner and incumbent President Adama Barrow can secure a third term. His appointment in 2017 ended dictator Yahya Jammeh’s 22-year rule.",
-      "is_unverified": false,
-      "signal_type": "official",
-      "signal_label": "",
-      "featured": false,
-      "title_zh": "冈比亚总统选举结果待定，巴罗寻求连任",
-      "tldr": "冈比亚总统选举结果待定，巴罗寻求连任。",
-      "fact_detail": "冈比亚总统选举结果通过独特的玛瑙和鼓系统计票，现任总统巴罗寻求第三任期。",
-      "context_impact": "冈比亚总统选举结果将决定巴罗是否能够继续执政。",
-      "outlook_prediction": "冈比亚总统选举结果可能影响该国政治稳定。",
-      "terms": [
-        {
-          "term": "玛瑙和鼓系统",
-          "category": "政治",
-          "summary": "一种独特的计票系统。",
-          "analogy": "玛瑙和鼓系统就像一个古老的‘电子计票机’，用于统计选票。",
-          "impact": "计票系统是确保选举公正的关键，影响选举结果。"
-        }
-      ]
-    },
-    {
       "id": "62f4f852ac8a",
       "category": "politics",
       "source": "Al Jazeera",
@@ -538,6 +1072,48 @@
           "summary": "使用飞机对敌方目标进行轰炸。",
           "analogy": "空袭就像用‘天上的炮弹’打击敌人。",
           "impact": "空袭是军事行动的一种，影响冲突双方和地区安全。"
+        }
+      ]
+    },
+    {
+      "id": "42553389fc34",
+      "category": "entertainment",
+      "source": "IT之家",
+      "source_tier": "国内科技数码快讯",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ithome.com/1/037/794.htm",
+      "published_cst": "12-07 00:02",
+      "published_date": "2026-12-07",
+      "published_ts": 1796572924,
+      "region_zh": "中国大陆",
+      "lat": 36.11,
+      "lon": 105.58,
+      "title_en": "今日大雪：雪纷飞，仲冬始",
+      "summary_en": "IT之家 12 月 7 日消息，今天是二十四节气中的第 21 个节气大雪，也是冬季的第 3 个节气，标志着仲冬（即农历十一月）时节的正式开始，气温将更低，白昼也将更短。 ①今日迎来“大雪”节气，标志着仲冬时节正式开始。②此时节， 天气会比“小雪”节气时更冷，下雪的可能性也比“小雪”时更大 。③气温越来越低，水面凝冰，北风卷地，瑞雪将临，万物冬藏。④冬日景象丛生，雾凇挂满枝，片片雪花飘。大雪至，新年也不远了，你期待吗？ 大雪的意思是天气更冷，降雪的可能性比小雪时更大了，并不指降雪量一定很大。天文角度来看，大雪节气，太阳黄经达 255 度。大雪，顾名思义，雪量大。古人云：“大者，盛也，至此而雪盛也”。到了这个时段，雪往往下得大、范围也广。 大雪起源 大雪节气的由来每年公历 12 月 7 日左右，太阳到达黄经 255 度时，即为“大雪”节气。我国古代将“大雪”分为三候：“一候鹖鴠不鸣；二候虎始交；三候荔挺出。”这是说此时因天气寒冷，寒号鸟不再鸣叫了；此时是阴气最盛时期，正所谓盛极而衰，阳气有所萌动，老虎开始有求偶行为；“荔挺”为兰草的一种，也感到阳气的萌动而抽出新芽。《月令七十二候集解》说：“至此而雪盛也。”大雪的意思是天气更冷，",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "大雪节气来临，仲冬时节正式开启",
+      "tldr": "大雪节气到来，仲冬时节正式开启，气温降低，白昼变短。",
+      "fact_detail": "今日大雪，标志着仲冬时节的开始，天气更冷，降雪可能性增大，万物进入冬藏状态。",
+      "context_impact": "大雪节气是反映降水的节气之一，对农业生产和日常生活有重要影响。",
+      "outlook_prediction": "未来几周，北方地区将进入降雪期，需注意保暖和出行安全。",
+      "terms": [
+        {
+          "term": "节气",
+          "category": "气象",
+          "summary": "反映季节变化的气候现象。",
+          "analogy": "就像人的生日，是季节的生日。",
+          "impact": "节气变化对农业生产和日常生活有重要影响。"
+        },
+        {
+          "term": "冬藏",
+          "category": "养生",
+          "summary": "指冬季万物休养生息。",
+          "analogy": "就像人冬天要休息一样，植物和动物也要休息。",
+          "impact": "提醒人们冬季要注意养生，顺应自然规律。"
         }
       ]
     },
@@ -680,6 +1256,83 @@
         }
       ],
       "featured": false
+    },
+    {
+      "id": "83053cf69fa2",
+      "category": "gaming",
+      "source": "巴哈姆特 GNN",
+      "source_tier": "台湾权威游戏动漫",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=316259",
+      "published_cst": "12-06 23:44",
+      "published_date": "2026-12-06",
+      "published_ts": 1796571897,
+      "region_zh": "台湾",
+      "lat": 22.86,
+      "lon": 121.26,
+      "title_en": "譯者穿越到 RPG 世界？《瘋狂本地化》遊玩影片出爐 同場展出開發中迷你遊戲裝置",
+      "summary_en": "由三人獨立遊戲開發團隊「顧名不思義（Misnomer）」打造、以遊戲在地化工作為題材的冒險 RPG《瘋狂本地化（Crazy Localization）》於 2026 G-EIGHT 遊戲展開放試玩，巴哈姆特也特別帶來本作的實機遊玩影片，並於現場訪問到負責遊戲程式設計的日本遊戲開發商 LeonaSoftware ....",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "《疯狂本地化》游戏改编成冒险故事，迷你游戏装置亮相",
+      "tldr": "游戏《疯狂本地化》改编成冒险故事，同时展出迷你游戏装置。",
+      "fact_detail": "台湾巴哈姆特GNN报道，游戏《疯狂本地化》将本地化工作融入异世界冒险，主角是一名翻译，意外卷入拯救世界的任务。同时，相关报道提及指尖大小的互动装置《Thumbylina》在台展出。",
+      "context_impact": "该游戏通过将翻译工作与冒险结合，为玩家提供新颖的游戏体验。迷你游戏装置的展出，可能预示着游戏与实体装置结合的新趋势。",
+      "outlook_prediction": "未来可能看到更多游戏结合本地化元素，以及游戏与实体装置的跨界合作。",
+      "terms": [
+        {
+          "term": "本地化",
+          "category": "游戏",
+          "summary": "将游戏内容翻译成目标语言，并适应当地文化。",
+          "analogy": "就像给外国朋友介绍中国的美食，要考虑到他们的口味。",
+          "impact": "在游戏中，本地化是让不同文化背景的玩家都能享受游戏的关键。"
+        }
+      ]
+    },
+    {
+      "id": "954d72681d51",
+      "category": "entertainment",
+      "source": "IT之家",
+      "source_tier": "国内科技数码快讯",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ithome.com/1/037/793.htm",
+      "published_cst": "12-06 23:44",
+      "published_date": "2026-12-06",
+      "published_ts": 1796571857,
+      "region_zh": "中国大陆",
+      "lat": 36.4,
+      "lon": 102.94,
+      "title_en": "古尔曼：苹果公司正内部讨论为人工智能助手打造应用商店",
+      "summary_en": "IT之家 12 月 6 日消息，彭博社记者马克 · 古尔曼今日发布新一期《Power On》，爆料称苹果公司正在进行关于为人工智能助手打造应用商店的内部讨论。其中一种设想是，当用户下载某个 iPhone 应用时，相关的智能助手也会自动安装到用户设备上 —— 就像现在的 iMessage 扩展功能一样。 IT之家从文中获悉，古尔曼提到，与 2007 年苹果为移动计算重新设计软件不同，公司内部似乎没有动力为这个新时代重新设计 iOS。相反，过去几年，苹果一直在现有基于应用的操作系统和界面中叠加人工智能技术和 Siri 助手功能，而非从根本上重新思考其软件以适应新的计算范式。 他认为，苹果有财务上的理由犹豫不决：颠覆应用以支持人工智能代理， 可能会危及其每年超过 200 亿美元 （IT之家注：现汇率约合 1,337.18 亿元人民币） 的 App Store 业务 。此外，苹果每年通过与谷歌的搜索协议赚取约 200 亿美元 （现汇率约合 1,337.18 亿元人民币） ，如果苹果将用户从 Safari 搜索转向用 AI 查询，这一安排将面临更大压力。每家公司损失几十亿美元，可能就是收入增长与股价下跌之间的差距。 还有其他因素。在苹",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "苹果探讨为AI助手建应用商店",
+      "tldr": "苹果内部讨论为AI助手打造应用商店，或影响App Store业务。",
+      "fact_detail": "彭博社记者马克·古尔曼爆料，苹果公司正在讨论为人工智能助手打造应用商店，可能影响App Store业务。",
+      "context_impact": "此举可能对苹果的App Store业务造成影响，同时考验苹果在AI领域的战略布局。",
+      "outlook_prediction": "苹果在AI领域的战略走向值得关注，未来可能带来新的商业模式。",
+      "terms": [
+        {
+          "term": "App Store",
+          "category": "科技",
+          "summary": "苹果的应用商店，用户购买和下载应用的平台。",
+          "analogy": "就像超市，用户可以在这里购买各种商品。",
+          "impact": "苹果的核心收入来源之一，此次讨论可能对其产生影响。"
+        },
+        {
+          "term": "AI代理",
+          "category": "科技",
+          "summary": "人工智能助手，能够执行特定任务的软件。",
+          "analogy": "就像私人助理，可以帮你处理各种事务。",
+          "impact": "苹果AI助手的发展方向，可能影响其应用商店的未来。"
+        }
+      ]
     },
     {
       "id": "66c2c7a376eb",
@@ -933,6 +1586,166 @@
       "terms": []
     },
     {
+      "id": "6530474e7a32",
+      "category": "finance",
+      "source": "CNBC Economy",
+      "source_tier": "CNBC 宏观经济",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+      "published_cst": "12-06 23:06",
+      "published_date": "2026-12-06",
+      "published_ts": 1796569605,
+      "region_zh": "美国 / 就业市场",
+      "lat": 39.55,
+      "lon": -76.49,
+      "title_en": "AI is changing the labor market — even if it’s not killing jobs",
+      "summary_en": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "AI 尚未引发大规模裁员，但正深刻改写招聘与工作方式",
+      "tldr": "最新就业数据显示美国暂未现 AI 失业潮，但初级岗位门槛、求职方式和工时结构已变。",
+      "fact_detail": "据 CNBC Economy 分析，尽管市场长期担忧人工智能会迅速消灭大量工作岗位，但美国最新宏观就业数据尚未显示出由 AI 直接引发的大规模失业潮；不过招聘筛选标准、求职竞争方式和员工日常时间分配正发生显著结构性变化。",
+      "context_impact": "企业现阶段更多采取“冻结初级扩招 + 用 AI 提升存量员工效率”的渐进策略，这意味着短期失业率未必飙升，但应届生和标准化白领岗位的入行难度明显提高。",
+      "outlook_prediction": "未来几个季度的美国非农就业与薪酬增速数据，将是判断 AI 红利能否转化为全社会生产率提升（进而缓解通胀）的核心观察窗口。",
+      "terms": [
+        {
+          "term": "非农数据",
+          "category": "宏观指标",
+          "summary": "美国每月公布的新增非农业就业人数，是衡量美国经济冷暖的头号指标。",
+          "analogy": "美国劳动力市场的月度权威体检报告。",
+          "impact": "直接左右美联储对降息节奏和软着陆的判断。"
+        }
+      ],
+      "also_reported": [
+        {
+          "source": "CNBC Top",
+          "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+          "origin_tag": "国际"
+        }
+      ]
+    },
+    {
+      "id": "f91865980b6a",
+      "category": "gaming",
+      "source": "机核 GCORES",
+      "source_tier": "国内游戏与次文化",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.gcores.com/radios/223160",
+      "published_cst": "12-06 23:00",
+      "published_date": "2026-12-06",
+      "published_ts": 1796569200,
+      "region_zh": "美国",
+      "lat": 38.51,
+      "lon": -77.15,
+      "title_en": "这是一期去美国发财的保姆级教程",
+      "summary_en": "本期时间轴制作：天行 本期节目不含任何GTA6的剧透，而是围绕着在许多现代写实的警匪题材作品里，警用无线电里那个没什么情绪，专业，清晰的女性声音展开，潜潜介绍一下GTA6里的警察系统是为何改成了如今这个样子的。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "GTA6泄露事件引发热议",
+      "tldr": "《GTA6》泄露事件引发玩家热议。",
+      "fact_detail": "《GTA6》泄露事件引发玩家对游戏内容和预告片的讨论。",
+      "context_impact": "《GTA6》泄露事件反映了玩家对游戏内容的关注和期待。",
+      "outlook_prediction": "未来，《GTA6》的正式发布可能会引发更大的关注和讨论。",
+      "terms": [
+        {
+          "term": "GTA",
+          "category": "游戏",
+          "summary": "Grand Theft Auto的缩写，意为“侠盗猎车手”。",
+          "analogy": "GTA就像一个虚拟世界，玩家可以在其中自由探索和冒险。",
+          "impact": "GTA是新闻中的核心概念，解释了游戏《GTA6》的背景。"
+        },
+        {
+          "term": "泄露事件",
+          "category": "游戏",
+          "summary": "游戏内容在正式发布前被意外公开。",
+          "analogy": "泄露事件就像电影预告片提前曝光，让观众提前了解内容。",
+          "impact": "泄露事件是新闻中的核心概念，解释了《GTA6》事件的原因。"
+        },
+        {
+          "term": "预告片",
+          "category": "游戏",
+          "summary": "游戏发布前展示的游戏内容和画面。",
+          "analogy": "预告片就像电影的宣传片，吸引观众对电影的兴趣。",
+          "impact": "预告片是新闻中提到的专业词，解释了玩家对《GTA6》的关注点。"
+        }
+      ]
+    },
+    {
+      "id": "e41a03ce2a7c",
+      "category": "finance",
+      "source": "BBC Business",
+      "source_tier": "BBC 商业财经",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o?at_medium=RSS&at_campaign=rss",
+      "published_cst": "12-06 22:43",
+      "published_date": "2026-12-06",
+      "published_ts": 1796568217,
+      "region_zh": "英国",
+      "lat": 50.77,
+      "lon": -1.51,
+      "title_en": "Business secretary warns against laws to slow AI development",
+      "summary_en": "Jonathan Reynolds says blocking progress in the sector would see the UK lose access to new models.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "商務大臣警告不要通過法律來放慢AI發展",
+      "tldr": "英國商務大臣反對通過法律放慢AI發展。",
+      "fact_detail": "英國商務大臣表示，通過法律放慢AI發展將是事與願違，並可能導致英國失去對最新AI模型的訪問權。",
+      "context_impact": "這反映了對AI發展的關注，以及對法律規範的懸念。",
+      "outlook_prediction": "預計英國將繼續尋找平衡AI發展與規範的途徑。",
+      "terms": [
+        {
+          "term": "AI發展",
+          "category": "科技",
+          "summary": "指人工智能技術的進步和應用。",
+          "analogy": "就像一個發展中的城市，不斷有新的建築和技術出現。",
+          "impact": "在這條新聞中，AI發展是商務大臣關注的問題。"
+        },
+        {
+          "term": "法律規範",
+          "category": "政治",
+          "summary": "指對特定行為或活動的規定。",
+          "analogy": "就像交通規則，確保道路安全。",
+          "impact": "在這條新聞中，法律規範是商務大臣反對的對象。"
+        }
+      ]
+    },
+    {
+      "id": "d7e0a8f01ec2",
+      "category": "politics",
+      "source": "中央社 CNA 政治",
+      "source_tier": "台湾中央通讯社",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aipl/202612060191.aspx",
+      "published_cst": "12-06 22:43",
+      "published_date": "2026-12-06",
+      "published_ts": 1796568211,
+      "region_zh": "台湾",
+      "lat": 24.55,
+      "lon": 120.3,
+      "title_en": "13處投開票所票數相同 江啟臣、何欣純都要求說明",
+      "summary_en": "（中央社記者趙麗妍台中6日電）國民黨立委江啟臣與民進黨台中市長當選人何欣純在選舉中有13處投開票所票數相同，中市選委會今天說，藍綠都有監票員，票開出來就是如此。江啟臣晚間要求中選會說明，何欣純則呼籲中市選委會回應。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "台中市13处投票所票数相同 江启臣、何欣纯要求说明",
+      "tldr": "台中市13处投票所票数相同，引发争议。",
+      "fact_detail": "国民党立委江启臣与民进党台中市长当选人何欣纯在选举中有13处投票所票数相同。中市选委会表示，票数相同是正常现象，但江启臣要求中选会说明，何欣纯则呼吁中市选委会回应。",
+      "context_impact": "此事件可能影响选举结果的公正性。",
+      "outlook_prediction": "未来几周内，台中选委会将对此事件进行调查，并可能影响选举结果。",
+      "terms": []
+    },
+    {
       "id": "27cb353ee2f6",
       "category": "gaming",
       "source": "Insider Gaming",
@@ -966,6 +1779,97 @@
         }
       ],
       "featured": false
+    },
+    {
+      "id": "8d767d91afcc",
+      "category": "finance",
+      "source": "中新网财经",
+      "source_tier": "中国新闻网财经",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-06/10743915.shtml",
+      "published_cst": "12-06 22:34",
+      "published_date": "2026-12-06",
+      "published_ts": 1796567667,
+      "region_zh": "巴西",
+      "lat": 37.0,
+      "lon": 103.72,
+      "title_en": "当中国式直播带货走进巴西",
+      "summary_en": "中新网圣保罗12月6日电(记者林春茵)5日至6日在巴西圣保罗举行的巴西首届华人电商生态展上，直播，无处不在。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "中国直播带货在巴西兴起",
+      "tldr": "中国直播带货模式在巴西市场受到欢迎，呈现爆发式增长。",
+      "fact_detail": "巴西首届华人电商生态展上，中国直播带货模式受到关注。TikTok Shop在巴西的日均直播场次和商品交易总额显著增长。华商在巴西面临转型，直播成为关键。",
+      "context_impact": "中国直播带货模式在巴西的兴起，反映了跨境电商的全球化和文化适应性。",
+      "outlook_prediction": "未来，中国直播带货模式在巴西的推广将面临供应链和文化差异的挑战，但有望进一步扩大市场影响力。",
+      "terms": [
+        {
+          "term": "直播带货",
+          "category": "电商",
+          "summary": "通过直播进行商品销售的模式。",
+          "analogy": "就像在电视购物中，主播现场展示商品并引导消费者购买。",
+          "impact": "直播带货在新闻中是核心概念，解释了中国电商模式在巴西的成功原因。"
+        },
+        {
+          "term": "供应链",
+          "category": "物流",
+          "summary": "商品从生产到消费者手中的全过程。",
+          "analogy": "供应链就像一条流水线，每个环节都不可或缺。",
+          "impact": "供应链问题在新闻中是挑战之一，影响直播带货的效率和效果。"
+        },
+        {
+          "term": "本土化运营",
+          "category": "市场",
+          "summary": "根据当地市场特点进行业务调整。",
+          "analogy": "本土化运营就像给产品穿上当地的衣服，让它更受欢迎。",
+          "impact": "本土化运营在新闻中是成功的关键，有助于直播带货在巴西市场的推广。"
+        }
+      ]
+    },
+    {
+      "id": "61e52be78745",
+      "category": "gaming",
+      "source": "4Gamers TW",
+      "source_tier": "台湾游戏与电竞",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.4gamers.com.tw/news/detail/83757/hianime-piracy-website-operator-sentenced-to-10-years-vietnam-12-85-million-usdt-ad-revenue",
+      "published_cst": "12-06 21:53",
+      "published_date": "2026-12-06",
+      "published_ts": 1796565203,
+      "region_zh": "东南亚",
+      "lat": 13.53,
+      "lon": 114.36,
+      "title_en": "全球最大盜版動漫網HiAnime主嫌遭越南判刑10年 逾百子站吸金1285萬美元",
+      "summary_en": "越南河內人民法院於 2026 年 12 月 2 日對全球規模最大的盜版影音網站 HiAnime 的營運集團作出判決，主嫌 Nguyen Dinh Minh Khoa 因侵犯著作權及洗錢罪，遭判處合計 10 年有期徒刑。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "全球最大盗版动漫网站HiAnime主嫌在越南被判刑10年",
+      "tldr": "全球最大盗版动漫网站HiAnime主嫌在越南被判刑10年。",
+      "fact_detail": "越南河内人民法院对全球规模最大的盗版影音网站HiAnime的运营集团作出判决，主嫌因侵犯著作权及洗钱罪，被判处10年有期徒刑。该集团非法提供大量电影、电视节目及动画，并通过网站广告获利。",
+      "context_impact": "此案凸显了盗版对原创内容的严重打击，以及对知识产权保护的重视。",
+      "outlook_prediction": "未来可能看到更多针对盗版网站的打击行动，以及版权保护意识的提升。",
+      "terms": [
+        {
+          "term": "盗版",
+          "category": "法律",
+          "summary": "未经授权复制、传播他人作品的行为。",
+          "analogy": "就像偷别人的作业来交，是不诚实的行为。",
+          "impact": "盗版行为损害了原创者的权益，影响了整个行业的健康发展。"
+        },
+        {
+          "term": "著作权",
+          "category": "法律",
+          "summary": "作者对其作品享有的权利。",
+          "analogy": "就像农民对自己的庄稼有权利一样，作者对自己的作品也有权利。",
+          "impact": "著作权保护是鼓励创新和创作的重要法律制度。"
+        }
+      ]
     },
     {
       "id": "2bf73a651160",
@@ -1082,6 +1986,41 @@
           "summary": "以暴力手段实现政治目的的行为。",
           "analogy": "就像用恐怖手段来吓唬人。",
           "impact": "恐怖主义对国际和平与安全构成严重威胁。"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "248c6797f06e",
+      "category": "entertainment",
+      "source": "Hacker News 热议",
+      "source_tier": "硅谷一线工程师爆料与讨论",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "published_cst": "12-06 21:36",
+      "published_date": "2026-12-06",
+      "published_ts": 1796564171,
+      "region_zh": "全球科技文娱",
+      "lat": 34.1,
+      "lon": -118.2,
+      "title_en": "LLM UI smells and how to avoid them",
+      "summary_en": "Trending on Hacker News (545 points, 250 comments): LLM UI smells and how to avoid them. Discussion thread: https://news.ycombinator.com/item?id=50783703",
+      "is_unverified": true,
+      "signal_type": "rumor",
+      "signal_label": "小道爆料 · 未经证实",
+      "title_zh": "LLM UI设计问题及避免方法",
+      "tldr": "探讨LLM界面设计中存在的问题及解决方案",
+      "fact_detail": "Hacker News上讨论了LLM（大型语言模型）在软件界面设计中的问题，如无目的的滚动效果、不必要的视觉效果等，并提供了构建克制、人性化的界面的实用规则。",
+      "context_impact": "",
+      "outlook_prediction": "",
+      "terms": [
+        {
+          "term": "LLM",
+          "category": "科技",
+          "summary": "大型语言模型",
+          "analogy": "如同大型数据库，能够处理和分析大量语言数据",
+          "impact": "在软件界面设计中影响用户体验"
         }
       ],
       "featured": false
@@ -1304,41 +2243,6 @@
       ]
     },
     {
-      "id": "35a1cbaf26f0",
-      "category": "politics",
-      "source": "Al Jazeera",
-      "source_tier": "半岛电视台国际",
-      "origin_tag": "国际",
-      "lang": "en",
-      "url": "https://www.aljazeera.com/features/2026/12/6/existential-protests-continue-in-beirut-over-hezbollah-explosives-case?traffic_source=rss",
-      "published_cst": "12-06 21:08",
-      "published_date": "2026-12-06",
-      "published_ts": 1796562532,
-      "region_zh": "黎巴嫩贝鲁特",
-      "lat": 31.05,
-      "lon": 34.33,
-      "title_en": "‘Existential’ protests continue in Beirut over Hezbollah explosives case",
-      "summary_en": "Analysts say Hezbollah views the protests as existential but the security situation is not out of control.",
-      "is_unverified": false,
-      "signal_type": "official",
-      "signal_label": "",
-      "featured": false,
-      "title_zh": "贝鲁特抗议黎巴嫩政府处理真主党爆炸案",
-      "tldr": "贝鲁特爆发抗议活动，反对政府处理真主党爆炸案。",
-      "fact_detail": "贝鲁特爆发抗议活动，反对政府将真主党成员案件提交最高安全法院。",
-      "context_impact": "抗议活动凸显黎巴嫩政治紧张局势，政府面临压力。",
-      "outlook_prediction": "抗议活动可能持续，黎巴嫩安全局势可能进一步紧张。",
-      "terms": [
-        {
-          "term": "真主党",
-          "category": "政治",
-          "summary": "黎巴嫩的一个政治和军事组织。",
-          "analogy": "如同一个强大的政党，但拥有军事力量。",
-          "impact": "组织在黎巴嫩政治中扮演重要角色，其行为对国家稳定有重大影响。"
-        }
-      ]
-    },
-    {
       "id": "1fe9263c5673",
       "category": "gaming",
       "source": "PC Gamer",
@@ -1404,6 +2308,48 @@
           "summary": "玩家每次游戏体验都是独一无二的，每次死亡后都会失去进度。",
           "analogy": "就像玩俄罗斯方块，每次游戏都是新的挑战。",
           "impact": "增加了游戏的重复性和可玩性。"
+        }
+      ]
+    },
+    {
+      "id": "6bb3742c9cf7",
+      "category": "politics",
+      "source": "中央社 CNA 国际",
+      "source_tier": "台湾中央通讯社",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aopl/202612060181.aspx",
+      "published_cst": "12-06 20:51",
+      "published_date": "2026-12-06",
+      "published_ts": 1796561464,
+      "region_zh": "美国",
+      "lat": 39.42,
+      "lon": -77.3,
+      "title_en": "美參院民主黨領袖舒默不競選連任 稱交棒時刻到了",
+      "summary_en": "（中央社華盛頓6日綜合外電報導）美國聯邦參議院民主黨領袖舒默（Chuck Schumer）在「紐約時報」今天刊出的專訪中表示，他不會在2028年尋求連任。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "舒默宣布不寻求连任参议院民主党领袖",
+      "tldr": "美国参议院民主党领袖舒默宣布不寻求2028年连任。",
+      "fact_detail": "美国联邦参议院民主党领袖舒默在接受《纽约时报》专访时表示，他不会在2028年寻求连任。尽管舒默在纽约州连任前景受到质疑，但民主党参议院人仍选定他自明年1月起担任参议院多数党领袖。",
+      "context_impact": "舒默的宣布可能影响未来美国参议院民主党的领导层变动，以及2028年美国总统选举的格局。",
+      "outlook_prediction": "未来几周，关注民主党内部对领导层变动的讨论，以及舒默交接工作的情况。",
+      "terms": [
+        {
+          "term": "参议院多数党领袖",
+          "category": "政治",
+          "summary": "参议院中占据多数席位的政党领袖。",
+          "analogy": "就像班级里人数最多的那个小组的组长。",
+          "impact": "该职位对党派政策和立法议程有重要影响。"
+        }
+      ],
+      "also_reported": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/6/us-senator-chuck-schumer-announces-his-retirement-in-2029?traffic_source=rss",
+          "origin_tag": "国际"
         }
       ]
     },
@@ -1478,6 +2424,48 @@
       "featured": false
     },
     {
+      "id": "a1eba18bc445",
+      "category": "finance",
+      "source": "中央社 CNA 财经",
+      "source_tier": "台湾中央社财经",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/afe/202612060178.aspx",
+      "published_cst": "12-06 20:36",
+      "published_date": "2026-12-06",
+      "published_ts": 1796560617,
+      "region_zh": "台湾",
+      "lat": 22.92,
+      "lon": 122.31,
+      "title_en": "經濟部：研議擴大高階晶片等出口管制配套作法",
+      "summary_en": "（中央社記者趙敏雅台北6日電）輝達（NVIDIA）執行長黃仁勳近期赴美國國會接受閉門約談及出席公開聽證會，美議員要求加強晶片管控。至於台灣是否加嚴管制，經濟部今天表示，正依據台美對等貿易協定的承諾以及貿易法的授權，研議擴大高階晶片等高科技貨品的出口管制配套作法，並與相關業者溝通。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "台經濟部研議加強晶片出口管制",
+      "tldr": "台灣經濟部研議擴大高階晶片出口管制。",
+      "fact_detail": "台灣經濟部表示，正研議擴大高階晶片等高科技產品的出口管制，以應對美國對晶片出口的管控加嚴。",
+      "context_impact": "此舉旨在防止高科技產品非法轉運至中國，並與美國合作打擊違規行為。",
+      "outlook_prediction": "預計台灣將持續與美國合作，加強對高科技產品的出口管制。",
+      "terms": [
+        {
+          "term": "出口管制",
+          "category": "金融",
+          "summary": "對特定產品出口進行限制的政府政策。",
+          "analogy": "就像對某些商品進行禁運，以防止其流入特定地區。",
+          "impact": "在這條新聞中，出口管制是為了防止高科技產品非法轉運至中國。"
+        },
+        {
+          "term": "高科技產品",
+          "category": "科技",
+          "summary": "指技術含量高、研發成本昂貴的產品。",
+          "analogy": "就像高級跑車，需要專業技術和昂貴材料製造。",
+          "impact": "在這條新聞中，高科技產品指的是高階晶片。"
+        }
+      ]
+    },
+    {
       "id": "61d143f68888",
       "category": "gaming",
       "source": "4Gamers TW",
@@ -1511,6 +2499,41 @@
           "impact": "为台湾游戏开发者提供了展示作品的平台。"
         }
       ]
+    },
+    {
+      "id": "a47d216065c5",
+      "category": "finance",
+      "source": "中央社 CNA 财经",
+      "source_tier": "台湾中央社财经",
+      "origin_tag": "台湾",
+      "lang": "zh",
+      "url": "https://www.cna.com.tw/news/aopl/202612060175.aspx",
+      "published_cst": "12-06 20:19",
+      "published_date": "2026-12-06",
+      "published_ts": 1796559591,
+      "region_zh": "日本",
+      "lat": 34.4,
+      "lon": 139.97,
+      "title_en": "共同社：日銀告知政府下週決策會議擬升息1碼",
+      "summary_en": "（中央社東京6日綜合外電報導）日本共同社報導，日本央行「日本銀行」（BOJ）已告知政府，下週舉行決策會議時擬將政策利率從1.25%調升1碼至1.5%。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "日本央行计划下周加息",
+      "tldr": "日本央行计划下周加息。",
+      "fact_detail": "日本央行告知政府，计划下周将政策利率从1.25%上调至1.5%。",
+      "context_impact": "日本央行加息可能对日本经济及全球金融市场产生影响。",
+      "terms": [
+        {
+          "term": "升息",
+          "category": "金融",
+          "summary": "指提高利率。",
+          "analogy": "就像银行提高存款利率，吸引更多存款。",
+          "impact": "在此新闻中，升息是日本央行应对通胀压力的措施。"
+        }
+      ],
+      "outlook_prediction": ""
     },
     {
       "id": "9b2526f139d4",
@@ -1645,6 +2668,41 @@
       ]
     },
     {
+      "id": "2e84d6bd5d91",
+      "category": "politics",
+      "source": "BBC World",
+      "source_tier": "BBC 国际部",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.bbc.co.uk/news/articles/cmy0e526n42jo?at_medium=RSS&at_campaign=rss",
+      "published_cst": "12-06 18:51",
+      "published_date": "2026-12-06",
+      "published_ts": 1796554278,
+      "region_zh": "澳大利亚悉尼",
+      "lat": -33.07,
+      "lon": 150.51,
+      "title_en": "Crowds gather on Bondi Beach to mark anniversary of mass shooting",
+      "summary_en": "Thousands gathered in Sydney to commemorate a year since a deadly mass shooting at a Hanukkah celebration.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "悉尼邦迪海滩纪念大规模枪击事件周年",
+      "tldr": "悉尼邦迪海滩举行活动纪念大规模枪击事件周年。",
+      "fact_detail": "悉尼邦迪海滩举行活动纪念2025年大规模枪击事件周年，社区团结以纪念受害者。",
+      "context_impact": "活动旨在纪念受害者并强调社区的团结与坚韧。",
+      "outlook_prediction": "社区团结和纪念活动可能有助于缓解枪击事件带来的创伤。",
+      "terms": [
+        {
+          "term": "大规模枪击事件",
+          "category": "犯罪",
+          "summary": "指一次造成多人伤亡的枪击事件。",
+          "analogy": "如同地震，但发生在城市中。",
+          "impact": "事件对社区产生深远影响，需要长期关注。"
+        }
+      ]
+    },
+    {
       "id": "7960a976ea12",
       "category": "politics",
       "source": "中央社 CNA 政治",
@@ -1706,6 +2764,11 @@
         }
       ],
       "also_reported": [
+        {
+          "source": "BBC 中文",
+          "url": "https://www.bbc.com/zhongwen/articles/c6j9m8d9gmk0o/trad?at_medium=RSS&at_campaign=rss",
+          "origin_tag": "华语国际"
+        },
         {
           "source": "BBC 中文",
           "url": "https://www.bbc.com/zhongwen/articles/c6j9m8d9gmk0o/trad?at_medium=RSS&at_campaign=rss",
@@ -1867,6 +2930,41 @@
       "terms": []
     },
     {
+      "id": "11c566809862",
+      "category": "entertainment",
+      "source": "少数派",
+      "source_tier": "数字效率与科技",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://sspai.com/post/119330",
+      "published_cst": "12-06 15:16",
+      "published_date": "2026-12-06",
+      "published_ts": 1796541386,
+      "region_zh": "中国大陆",
+      "lat": 35.28,
+      "lon": 104.29,
+      "title_en": "OhMyShot：开源 CleanShot X 替代，一站式搞定常见需求",
+      "summary_en": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "开源截图工具OhMyShot发布，替代CleanShot X",
+      "tldr": "开源截图工具OhMyShot发布，可替代CleanShot X",
+      "fact_detail": "少数派社区推出开源截图工具OhMyShot，旨在替代CleanShot X，提供更优的截图和OCR功能。",
+      "context_impact": "OhMyShot提供多种截图功能，包括滚动截屏和OCR识别，旨在满足用户多样化的截图需求。",
+      "outlook_prediction": "开源软件的发展趋势值得关注，OhMyShot的发布可能对同类软件市场产生影响。",
+      "terms": [
+        {
+          "term": "OCR",
+          "category": "科技",
+          "summary": "光学字符识别技术，用于识别图片中的文字。",
+          "analogy": "就像把图片中的文字变成可编辑的文本。",
+          "impact": "在OhMyShot中，OCR技术用于识别截图中的文字，提高用户使用效率。"
+        }
+      ]
+    },
+    {
       "id": "00463f2fe2fa",
       "category": "politics",
       "source": "OSINTdefender",
@@ -1900,6 +2998,41 @@
         }
       ],
       "featured": false
+    },
+    {
+      "id": "6521fd334c0b",
+      "category": "entertainment",
+      "source": "爱范儿",
+      "source_tier": "国内前沿科技生活",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ifanr.com/1698533?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_cst": "12-06 15:00",
+      "published_date": "2026-12-06",
+      "published_ts": 1796540405,
+      "region_zh": "中国大陆",
+      "lat": 34.71,
+      "lon": 105.46,
+      "title_en": "你的音乐年度报告，怎么越来越有 AI 味了？",
+      "summary_en": "音乐会自己说话",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "音乐年度报告AI化趋势明显，用户反馈两极",
+      "tldr": "音乐年度报告AI化趋势明显，用户反馈不一。",
+      "fact_detail": "Apple Music和Spotify的年度报告采用AI技术，引发用户对AI在音乐报告中的应用的讨论。",
+      "context_impact": "AI技术在音乐领域的应用越来越广泛，但也引发了对个性化与人类感的讨论。",
+      "outlook_prediction": "未来几周，AI在音乐领域的应用可能引发更多讨论。",
+      "terms": [
+        {
+          "term": "年度报告",
+          "category": "科技",
+          "summary": "记录用户一年内音乐听歌习惯的报告。",
+          "analogy": "就像年度体检报告，记录用户的音乐健康状况。",
+          "impact": "年度报告是了解用户音乐喜好和趋势的重要工具。"
+        }
+      ]
     },
     {
       "id": "f02607fc089b",
@@ -2539,6 +3672,41 @@
       ]
     },
     {
+      "id": "2f388daebac6",
+      "category": "military",
+      "source": "Bellum Acta",
+      "source_tier": "Telegram 战情监控频道",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://t.me/BellumActaNews/179082",
+      "published_cst": "12-06 05:38",
+      "published_date": "2026-12-06",
+      "published_ts": 1796506702,
+      "region_zh": "美国",
+      "lat": 29.88,
+      "lon": -97.53,
+      "title_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US",
+      "summary_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US military personnel at the Fort Hood army base in Texas in 2009, in accordance with Uniform Code of Military Justice and Army Regulations ➡️ Hasan, a former army psychiatrist who also injured more than 30 others in the attack, is the first person to be executed by the US military since 1961. 🫡 The firing squad consisted of 14 Soldiers – four live firing squad members, nine blank firing squad members, a",
+      "is_unverified": true,
+      "signal_type": "osint",
+      "signal_label": "开源情报 · 待核实",
+      "title_zh": "开源情报称：美军行刑队已处决胡德堡枪击案凶手哈桑",
+      "tldr": "据 Telegram 战情频道 Bellum Acta 传出消息称美军已对尼达尔·哈桑执行枪决，尚待军方正式通报核实。",
+      "fact_detail": "据开源情报频道 Bellum Acta 发布的一线帖文称，美国军方已依据《统一军事司法法典》，通过行刑队枪决方式处决了 2009 年得州胡德堡基地枪击案凶手尼达尔·哈桑（该案致 13 名手无寸铁的美军人员遇害）。该消息早于部分主流媒体推送，细节仍需以美国国防部正式公报为准。",
+      "context_impact": "该案跨越十余年且牵涉美军罕见死刑执行方式，在开源防务频道引发高度关注。此类频道推送速度极快，但未经权威通讯社交叉证实前仍须保持审慎。",
+      "outlook_prediction": "留意美国陆军及五角大楼后续发布的正式执行确认文书及时间细节，以核验现场传闻的准确性。",
+      "terms": [
+        {
+          "term": "开源情报",
+          "category": "军事",
+          "summary": "英文 OSINT，指通过公开社媒、卫星图、频道等非机密渠道搜集分析情报。",
+          "analogy": "相当于用全网公开碎片拼出前线实况的「民间情报网」。",
+          "impact": "速度常快过通讯社，但真假混杂，必须交叉核实。"
+        }
+      ],
+      "featured": false
+    },
+    {
       "id": "a9d1b375bbd2",
       "category": "politics",
       "source": "Bellum Acta",
@@ -2773,6 +3941,48 @@
           "summary": "以悬疑元素为主题的综艺节目。",
           "analogy": "就像侦探故事，充满悬念。",
           "impact": "节目风格转变，增加节目吸引力。"
+        }
+      ]
+    },
+    {
+      "id": "02f7dfd08cc6",
+      "category": "entertainment",
+      "source": "爱范儿",
+      "source_tier": "国内前沿科技生活",
+      "origin_tag": "国内",
+      "lang": "zh",
+      "url": "https://www.ifanr.com/1698991?utm_source=rss&utm_medium=rss&utm_campaign",
+      "published_cst": "12-06 07:42",
+      "published_date": "2026-12-06",
+      "published_ts": 1796514153,
+      "region_zh": "中国大陆",
+      "lat": 34.94,
+      "lon": 104.68,
+      "title_en": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+      "summary_en": "人类原本为量子计算时代准备的安全方案，如今也因为 AI 的到来，不得不提前启用。",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+      "tldr": "OpenAI和Anthropic联合声明，AI发现互联网密码学弱点，但暂不构成威胁。",
+      "fact_detail": "OpenAI和Anthropic联合发布声明，指出在测试AI模型时发现部分用于保护互联网安全的密码学体系存在弱点，但强调这些弱点目前不会对互联网安全构成威胁。",
+      "context_impact": "这一发现可能会引起人们对互联网安全的关注，并促使相关机构加快网络安全能力的升级。",
+      "outlook_prediction": "这一事件可能会推动网络安全技术的发展，并加强人们对网络安全重要性的认识。",
+      "terms": [
+        {
+          "term": "密码学",
+          "category": "科技",
+          "summary": "研究加密和解密方法的学科。",
+          "analogy": "就像一把锁和钥匙，保护你的信息不被他人看到。",
+          "impact": "密码学是确保网络安全的关键技术，这一发现可能会影响未来的网络安全策略。"
+        },
+        {
+          "term": "后量子密码学",
+          "category": "科技",
+          "summary": "旨在抵御量子计算机攻击的密码学技术。",
+          "analogy": "就像升级后的锁，即使有人有超级钥匙也打不开。",
+          "impact": "后量子密码学是未来网络安全的关键技术，这一发现可能会加速相关技术的发展。"
         }
       ]
     },
@@ -3037,37 +4247,51 @@
       "featured": false
     },
     {
-      "id": "37d54cdb0b37",
-      "category": "politics",
-      "source": "Al Jazeera",
-      "source_tier": "半岛电视台国际",
+      "id": "e7be211008fc",
+      "category": "military",
+      "source": "Defense News",
+      "source_tier": "权威防务媒体",
       "origin_tag": "国际",
       "lang": "en",
-      "url": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss",
-      "published_cst": "12-06 06:16",
-      "published_date": "2026-12-06",
-      "published_ts": 1796508978,
-      "region_zh": "伊朗 / 波斯湾",
-      "lat": 32.45,
-      "lon": 53.7,
-      "title_en": "As F-16 downed near Hormuz, how many US aircraft impacted in Iran war?",
-      "summary_en": "At least 82 US aircraft have been lost or damaged since the US-Israel war on Iran began in February, mostly drones.",
+      "url": "https://www.defensenews.com/global/mideast-africa/2026/12/04/us-f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-report/",
+      "published_cst": "12-05 07:58",
+      "published_date": "2026-12-05",
+      "published_ts": 1796428702,
+      "region_zh": "伊朗 / 霍尔木兹海峡",
+      "lat": 31.72,
+      "lon": 54.57,
+      "title_en": "US F-16 goes down near Iran, pilot rescued by drone boat",
+      "summary_en": "The aircraft was reportedly taking part in a mission near the contested waterway when it went down.",
       "is_unverified": false,
       "signal_type": "official",
       "signal_label": "",
       "featured": false,
-      "title_zh": "霍尔木兹 F-16 坠毁之际，美军在伊朗战事已损毁至少 82 架航空器",
-      "tldr": "据统计自 2 月美以对伊朗开战以来，美军至少已有 82 架航空器坠毁或受损，其中绝大多数为无人机。",
-      "fact_detail": "随着一架美军 F-16 战机在霍尔木兹海峡附近坠毁，半岛电视台梳理战损数据显示，自今年 2 月美国与以色列对伊朗展开军事行动以来，美军已有至少 82 架各类航空器在冲突中损失或受损，其中绝大多数为察打一体无人机与侦察无人机。",
-      "context_impact": "高频率的无人机损耗凸显了低成本防空网与电子干扰对美军空中优势的持续消耗，也让单次有人战机坠毁在舆论与战术层面显得格外敏感。",
-      "outlook_prediction": "五角大楼预计将面临更严厉的战损透明度质询，美军在波斯湾上空的防空压制与搜救护航模式或随之调整。",
+      "title_zh": "美军一架 F-16 在伊朗附近海域坠毁，飞行员由无人水面艇救起",
+      "tldr": "美军 F-16 在波斯湾争议水道执行任务时坠毁，无人水面艇完成实战搜救。",
+      "fact_detail": "据 Defense News 报道，一架美军 F-16 战斗机在伊朗附近的争议水道执行任务期间坠毁。事发后，美方派出一艘无人水面艇迅速抵达事发海域并将飞行员安全救起。事故具体诱因仍有待美军正式调查结果。",
+      "context_impact": "事件同时折射两个动向：霍尔木兹海峡一线空中巡逻与摩擦风险仍处于高位；无人水面艇已从测试走向高危海域实战搜救，减少出动有人舰机触发二次交火的风险。",
+      "outlook_prediction": "接下来重点关注美军事故调查结论。若定性为机械故障，局势大概率维持克制；若涉及电磁干扰或外部敌对行动，海峡戒备等级与国际油价的地缘风险溢价将迅速抬升。",
       "terms": [
         {
+          "term": "无人水面艇",
+          "category": "海军新装备",
+          "summary": "无需艇员驾驶、靠遥控或自主导航在海面作业的无人船。",
+          "analogy": "海上版的智能快艇，能冲进危险海域探雷或救人，不冒人员伤亡风险。",
+          "impact": "在敏感水道执行搜救时可降低直接军事冲突升级的概率。"
+        },
+        {
           "term": "霍尔木兹海峡",
-          "category": "军事",
-          "summary": "连接波斯湾与阿曼湾的狭窄水道，全球约两成石油贸易必经。",
-          "analogy": "相当于全球能源供应的咽喉大动脉，一旦卡住油价立马飙升。",
-          "impact": "美军战机在此坠毁直接放大航运与能源断供风险。"
+          "category": "战略咽喉",
+          "summary": "连接波斯湾与阿曼湾的狭窄水道，全球约五分之一海运石油经此通过。",
+          "analogy": "全球能源运输的大动脉脖子，局势一紧张油价立刻承压。",
+          "impact": "该区域任何军机舰艇意外都会牵动能源市场与航运保费。"
+        }
+      ],
+      "also_reported": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss",
+          "origin_tag": "国际"
         }
       ]
     },
@@ -3228,41 +4452,6 @@
           "impact": "解释了斯坦为何认为这是职业生涯中最艰难的任务。"
         }
       ]
-    },
-    {
-      "id": "2f388daebac6",
-      "category": "military",
-      "source": "Bellum Acta",
-      "source_tier": "Telegram 战情监控频道",
-      "origin_tag": "国际",
-      "lang": "en",
-      "url": "https://t.me/BellumActaNews/179082",
-      "published_cst": "12-06 05:38",
-      "published_date": "2026-12-06",
-      "published_ts": 1796506702,
-      "region_zh": "美国",
-      "lat": 29.88,
-      "lon": -97.53,
-      "title_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US",
-      "summary_en": "🇺🇸 ❌ 🏴 ⚰️ — A US military firing squad has executed Nidal Hasan, the Islamist Terrorist who shot dead 13 unarmed US military personnel at the Fort Hood army base in Texas in 2009, in accordance with Uniform Code of Military Justice and Army Regulations ➡️ Hasan, a former army psychiatrist who also injured more than 30 others in the attack, is the first person to be executed by the US military since 1961. 🫡 The firing squad consisted of 14 Soldiers – four live firing squad members, nine blank firing squad members, a",
-      "is_unverified": true,
-      "signal_type": "osint",
-      "signal_label": "开源情报 · 待核实",
-      "title_zh": "开源情报称：美军行刑队已处决胡德堡枪击案凶手哈桑",
-      "tldr": "据 Telegram 战情频道 Bellum Acta 传出消息称美军已对尼达尔·哈桑执行枪决，尚待军方正式通报核实。",
-      "fact_detail": "据开源情报频道 Bellum Acta 发布的一线帖文称，美国军方已依据《统一军事司法法典》，通过行刑队枪决方式处决了 2009 年得州胡德堡基地枪击案凶手尼达尔·哈桑（该案致 13 名手无寸铁的美军人员遇害）。该消息早于部分主流媒体推送，细节仍需以美国国防部正式公报为准。",
-      "context_impact": "该案跨越十余年且牵涉美军罕见死刑执行方式，在开源防务频道引发高度关注。此类频道推送速度极快，但未经权威通讯社交叉证实前仍须保持审慎。",
-      "outlook_prediction": "留意美国陆军及五角大楼后续发布的正式执行确认文书及时间细节，以核验现场传闻的准确性。",
-      "terms": [
-        {
-          "term": "开源情报",
-          "category": "军事",
-          "summary": "英文 OSINT，指通过公开社媒、卫星图、频道等非机密渠道搜集分析情报。",
-          "analogy": "相当于用全网公开碎片拼出前线实况的「民间情报网」。",
-          "impact": "速度常快过通讯社，但真假混杂，必须交叉核实。"
-        }
-      ],
-      "featured": false
     },
     {
       "id": "afdefe8eabd3",
@@ -4675,46 +5864,31 @@
       "outlook_prediction": "关注论坛后续发布的人工智能赋能生物医药、新材料等垂直领域联合科研合作项目。"
     },
     {
-      "id": "a824d8a7a4db",
-      "category": "finance",
-      "source": "CNBC Top",
-      "source_tier": "CNBC 全球财经",
+      "id": "581428ae2268",
+      "category": "military",
+      "source": "Liveuamap",
+      "source_tier": "地缘战情实时追踪",
       "origin_tag": "国际",
       "lang": "en",
-      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
-      "published_cst": "12-05 21:00",
+      "url": "https://bsky.app/profile/liveuamap.com/post/3n3welt3igk2c",
+      "published_cst": "12-05 21:04",
       "published_date": "2026-12-05",
-      "published_ts": 1796475601,
-      "region_zh": "国际",
-      "lat": 40.7,
-      "lon": -74.0,
-      "title_en": "AI is changing the labor market — even if it’s not killing jobs",
-      "summary_en": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
-      "is_unverified": false,
-      "signal_type": "official",
-      "signal_label": "",
-      "featured": false,
-      "title_zh": "AI改變勞動市場，但未消滅工作",
-      "tldr": "AI對勞動市場影響複雜。",
-      "fact_detail": "報導指出，雖然AI正在改變勞動市場，但並未導致工作消失。",
-      "context_impact": "AI的應用正在改變某些工作的性質，但同時也創造了新的工作機會。",
-      "outlook_prediction": "預計AI將繼續改變勞動市場，但未來的影響尚不確定。",
-      "terms": [
-        {
-          "term": "勞動市場",
-          "category": "經濟",
-          "summary": "指勞動力供給與需求交匯的地方。",
-          "analogy": "就像市場，買家和賣家在這裡交易商品。",
-          "impact": "在這條新聞中，勞動市場是AI影響的對象。"
-        },
-        {
-          "term": "AI",
-          "category": "科技",
-          "summary": "指人工智能，即由人類設計的智能系統。",
-          "analogy": "就像一個智能助手，能夠執行各種任務。",
-          "impact": "在這條新聞中，AI是改變勞動市場的主要因素。"
-        }
-      ]
+      "published_ts": 1796475840,
+      "region_zh": "乌克兰 / 东欧",
+      "lat": 49.52,
+      "lon": 32.7,
+      "title_en": "A Russian drone struck people near a Christmas tree in Zaporizhzhia.",
+      "summary_en": "A Russian drone struck people near a Christmas tree in Zaporizhzhia. Five people were wounded, including two children: a two-year-old girl and an infant only a few months old. https://liveuamap.com/en/2026/5-december-11-a-russian-drone-struck-people-near-a-christmas",
+      "is_unverified": true,
+      "signal_type": "osint",
+      "signal_label": "开源情报 · 待核实",
+      "title_zh": "战情频道称：扎波罗热圣诞树附近遭俄无人机袭击致 5 人伤",
+      "tldr": "Liveuamap 一线战情动态称扎波罗热发生无人机袭民事件，伤者含两名幼童，具体战报待权威核实。",
+      "fact_detail": "据地缘战情实时追踪源 Liveuamap 发布的快讯称，乌克兰扎波罗热一处圣诞树附近区域遭到俄罗斯无人机袭击，初步传出造成 5 人受伤，其中包括一名两岁女童和一名仅数月大的婴儿。该动态来自一线即时汇总，伤亡与袭击细节仍待权威机构进一步核实。",
+      "context_impact": "冬季节日期间针对前线城镇平民区的无人机袭扰将进一步推高当地人道危机，并影响欧美对乌防空援助舆论。开源战情更新迅速但需留意后续官方复核。",
+      "outlook_prediction": "关注乌克兰地方当局与国际人道组织的正式通报，以及近期扎波罗热前线防空拦截密度的变化。",
+      "terms": [],
+      "featured": false
     },
     {
       "id": "06d5a143d132",
@@ -4992,6 +6166,48 @@
       ],
       "published_ts": 1796424000,
       "published_date": "2026-12-05"
+    },
+    {
+      "id": "2f72806adaf7",
+      "category": "military",
+      "source": "Defense One",
+      "source_tier": "美国国安与防务",
+      "origin_tag": "国际",
+      "lang": "en",
+      "url": "https://www.defenseone.com/business/2026/12/diu-picks-three-companies-project-hydra-connect-space-force-ground-systems/417584/",
+      "published_cst": "12-05 06:36",
+      "published_date": "2026-12-05",
+      "published_ts": 1796423812,
+      "region_zh": "美国 / 太空军",
+      "lat": 38.48,
+      "lon": -78.08,
+      "title_en": "DIU picks three companies for ‘Project Hydra,’ to connect Space Force ground systems",
+      "summary_en": "Anduril, Raft, and Snowflake will develop software prototypes to link the Space Force’s fragmented ground architecture.",
+      "is_unverified": false,
+      "signal_type": "official",
+      "signal_label": "",
+      "featured": false,
+      "title_zh": "五角大楼创新部门选定三家科技公司，打通美军太空军地面系统",
+      "tldr": "Anduril、Raft 与 Snowflake 入选“九头蛇计划”，将用现代软件整合碎片化太空地面架构。",
+      "fact_detail": "据 Defense One 报道，美国国防创新部门（DIU）宣布选定 Anduril、Raft 和 Snowflake 三家企业参与“九头蛇计划”（Project Hydra），开发软件原型以打通美国太空军目前彼此割裂的地面控制与数据架构。",
+      "context_impact": "传统军工承建的卫星地面系统往往各自独立、难以互通。引入国防科技初创公司与商用数据云企业，意味着五角大楼正加速把硅谷数据架构引入太空指挥链路。",
+      "outlook_prediction": "随着低轨卫星数量激增，软件定义地面站将成为美欧防务采购重点，预计传统军工巨头将面临来自软件与国防科技初创公司的更激烈订单竞争。",
+      "terms": [
+        {
+          "term": "国防科技初创",
+          "category": "军工新势力",
+          "summary": "以 Anduril 等为代表，用硅谷软件、AI 和低成本硬件切入防务市场的新创企业。",
+          "analogy": "军工领域的新造车势力，靠快速软件迭代挑战传统老牌巨头。",
+          "impact": "正越来越多地拿下五角大楼核心软件与无人装备合同。"
+        },
+        {
+          "term": "低轨卫星",
+          "category": "空间科技",
+          "summary": "运行在低空的通信与侦察卫星群，延迟低但需大规模组网。",
+          "analogy": "挂在低空的成千上万个太空信号基站。",
+          "impact": "卫星暴增倒逼地面控制系统必须升级为云化统一架构。"
+        }
+      ]
     },
     {
       "id": "779c1db14a89",
@@ -5361,32 +6577,6 @@
           "impact": "临时撤出 TGA 意味着原定最高曝光窗口被打乱。"
         }
       ],
-      "featured": false
-    },
-    {
-      "id": "7fe3a9bf119b",
-      "category": "gaming",
-      "source": "VGC 爆料前哨",
-      "source_tier": "游戏产业传闻追踪",
-      "origin_tag": "国际",
-      "lang": "en",
-      "url": "https://www.videogameschronicle.com/guide/gta-6-sahara-driver-secret-mission-walkthrough/",
-      "published_cst": "12-05 01:27",
-      "published_date": "2026-12-05",
-      "published_ts": 1796405230,
-      "region_zh": "英国",
-      "lat": 52.41,
-      "lon": -1.15,
-      "title_en": "GTA 6 Full Sahara Driver secret mission walkthrough",
-      "summary_en": "How to become a Sahara Delivery Driver in Grand Theft Auto 6",
-      "is_unverified": true,
-      "signal_type": "rumor",
-      "signal_label": "小道爆料 · 未经证实",
-      "title_zh": "前哨速报：GTA 6 隐藏支线「撒哈拉司机」完整触发流程曝光",
-      "tldr": "VGC 整理曝光《GTA 6》隐藏任务「撒哈拉配送司机」的完整攻略流程，具体版本细节仍待玩家实测核验。",
-      "fact_detail": "据英国游戏资讯前哨站 VGC 发布的速报内容，网站公开了《侠盗猎车手 6》中一项名为「撒哈拉配送司机（Sahara Delivery Driver）」的隐藏秘密任务完整触发与通关指南。由于游戏探索细节常随首日补丁微调，具体触发条件仍建议结合正式游玩体验核对。",
-      "context_impact": "隐藏支线与彩蛋是 Rockstar 开放世界的核心乐趣之一，早期爆料攻略能帮玩家抢先避坑，但也可能包含剧透或与最新补丁存在出入。",
-      "outlook_prediction": "随着更多玩家深入地图角落，预计未来几天社区还会挖出更多隐藏载具、彩蛋任务与速通技巧。",
       "featured": false
     },
     {
