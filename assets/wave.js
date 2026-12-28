@@ -10,6 +10,8 @@ class AmbientWave {
     this.ctx = canvas.getContext('2d');
     this.t = 0;
     this.rafId = null;
+    this.paused = false;
+    this.inView = true;
     this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.particles = Array.from({ length: 18 }, (_, i) => ({
       x: (i * 0.061 + 0.04) % 1,
@@ -21,12 +23,22 @@ class AmbientWave {
     }));
 
     this.resize();
-    window.addEventListener('resize', () => this.resize());
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) this.stop();
-      else this.start();
+    window.addEventListener('resize', () => {
+      this.resize();
+      this.syncActive();
     });
-    this.start();
+    document.addEventListener('visibilitychange', () => this.syncActive());
+    if (typeof IntersectionObserver === 'function') {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          this.inView = Boolean(entries[0]?.isIntersecting);
+          this.syncActive();
+        },
+        { threshold: 0.02 }
+      );
+      obs.observe(this.canvas);
+    }
+    this.syncActive();
   }
 
   resize() {
@@ -141,6 +153,18 @@ class AmbientWave {
     }
     ctx.fillStyle = veil;
     ctx.fillRect(0, 0, w, h);
+  }
+
+  setPaused(paused) {
+    this.paused = Boolean(paused);
+    this.syncActive();
+  }
+
+  syncActive() {
+    if (!this.canvas) return;
+    const isVisible = !document.hidden && !this.paused && this.inView && this.canvas.offsetParent !== null;
+    if (isVisible) this.start();
+    else this.stop();
   }
 
   start() {

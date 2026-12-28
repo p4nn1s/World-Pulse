@@ -71,6 +71,7 @@ class TacticalGlobe {
 
     // Editorial theme-matched palettes (Dark warm-slate & Light warm-parchment)
     this.darkNewsColors = {
+      ai: '#68b5c9',
       military: '#cf7d72',
       politics: '#8fa0d4',
       finance: '#c4a96e',
@@ -78,6 +79,7 @@ class TacticalGlobe {
       entertainment: '#b392c4',
     };
     this.lightNewsColors = {
+      ai: '#26788e',
       military: '#b0564b',
       politics: '#4c629c',
       finance: '#967730',
@@ -102,7 +104,13 @@ class TacticalGlobe {
     this.disasterColors = this.darkDisasterColors;
 
     this.resize();
+    this.rafId = null;
+    this.paused = false;
     window.addEventListener('resize', () => this.resize());
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.stopLoop();
+      else if (!this.paused) this.startLoop();
+    });
     this.bindEvents();
     this.loadLand();
     this.startLoop();
@@ -797,12 +805,34 @@ class TacticalGlobe {
     this.drawMarkers(ctx, now);
   }
 
+  setPaused(paused) {
+    this.paused = Boolean(paused);
+    if (this.paused) {
+      this.stopLoop();
+    } else {
+      this.resize();
+      this.startLoop();
+    }
+  }
+
   startLoop() {
+    if (this.rafId || this.paused || document.hidden) return;
     const tick = (now) => {
+      if (this.paused || document.hidden) {
+        this.rafId = null;
+        return;
+      }
       this.render(now);
-      requestAnimationFrame(tick);
+      this.rafId = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    this.rafId = requestAnimationFrame(tick);
+  }
+
+  stopLoop() {
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
   }
 }
 

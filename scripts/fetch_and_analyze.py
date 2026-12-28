@@ -14,6 +14,7 @@ import base64
 import concurrent.futures
 import datetime
 import email.utils
+import gzip
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -30,6 +31,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCES_PATH = ROOT / "data" / "sources.json"
 OUT_PATH = ROOT / "data" / "briefing.json"
 ARCHIVE_PATH = ROOT / "data" / "archive.json"
 VAULT_PATH = ROOT / "data" / "fulltext.enc.json"
@@ -41,9 +43,21 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 
 CST = datetime.timezone(datetime.timedelta(hours=8))
 
-# 37 Live-Verified Authoritative Sources across 5 Domains (Global + Mainland China + Taiwan)
+# Authoritative Sources across 6 Domains (AI + Global + Mainland China + Taiwan)
 # Tuple: (source_name, source_tier, url, lang, origin_tag)
 FEEDS = {
+    "ai": [
+        ("量子位 QbitAI", "国内权威 AI 媒体", "https://www.qbitai.com/feed", "zh", "国内"),
+        ("OpenAI News", "OpenAI 官方发布", "https://openai.com/news/rss.xml", "en", "国际"),
+        ("Google DeepMind", "DeepMind 官方博客", "https://deepmind.google/blog/rss.xml", "en", "国际"),
+        ("Google AI Blog", "Google AI 官方动态", "https://blog.google/technology/ai/rss/", "en", "国际"),
+        ("Hugging Face Blog", "开源大模型生态官方", "https://huggingface.co/blog/feed.xml", "en", "国际"),
+        ("TechCrunch AI", "硅谷 AI 行业与融资", "https://techcrunch.com/category/artificial-intelligence/feed/", "en", "国际"),
+        ("The Verge AI", "前沿 AI 产品与政策", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "en", "国际"),
+        ("Ars Technica AI", "硬核 AI 技术与安全", "https://arstechnica.com/ai/feed/", "en", "国际"),
+        ("MIT Tech Review AI", "MIT 科技评论 AI", "https://www.technologyreview.com/topic/artificial-intelligence/feed", "en", "国际"),
+        ("The Decoder", "全球 AI 极速情报", "https://the-decoder.com/feed/", "en", "国际"),
+    ],
     "military": [
         ("Defense News", "权威防务媒体", "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml", "en", "国际"),
         ("Breaking Defense", "权威防务与军工", "https://breakingdefense.com/feed/", "en", "国际"),
@@ -101,11 +115,17 @@ SIGNAL_LABELS = {
     "osint": "开源情报 · 待核实",
     "rumor": "小道爆料 · 未经证实",
     "anomaly": "异常先兆 · 待确认",
+    "paper": "前沿论文 · 开源社区",
 }
 
 # Unverified early-signal / insider / OSINT RSS & Bluesky sources
 # Tuple: (source_name, source_tier, url, lang, origin_tag, signal_type)
 SIGNAL_RSS_FEEDS = {
+    "ai": [
+        ("Simon Willison", "一线 AI 工程深度观察", "https://simonwillison.net/atom/everything/", "en", "国际", "rumor"),
+        ("MarkTechPost", "开源模型与前沿研究快报", "https://www.marktechpost.com/feed/", "en", "国际", "osint"),
+        ("Ethan Mollick", "Bluesky AI 应用前沿实测", "https://bsky.app/profile/emollick.bsky.social/rss", "en", "国际", "rumor"),
+    ],
     "military": [
         ("OSINTtechnical", "Bluesky 开源防务情报", "https://bsky.app/profile/osinttechnical.bsky.social/rss", "en", "国际", "osint"),
         ("Liveuamap", "地缘战情实时追踪", "https://bsky.app/profile/liveuamap.com/rss", "en", "国际", "osint"),
@@ -147,6 +167,53 @@ MARKET_SYMBOLS = [
     ("比特币", "BTC-USD", 0),
     ("美元/人民币", "CNY=X", 4),
 ]
+
+
+def load_sources_config():
+    """Load configurable feeds/signals/markets from data/sources.json (falls back to built-in defaults)."""
+    global FEEDS, SIGNAL_RSS_FEEDS, TELEGRAM_SIGNAL_CHANNELS, MARKET_SYMBOLS
+    if not SOURCES_PATH.exists():
+        return
+    try:
+        raw = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+        if isinstance(raw.get("feeds"), dict):
+            loaded_feeds = {}
+            for cat, rows in raw["feeds"].items():
+                loaded_feeds[cat] = [
+                    (r["name"], r.get("tier", ""), r["url"], r.get("lang", "en"), r.get("origin", "国际"))
+                    for r in rows
+                    if isinstance(r, dict) and r.get("enabled", True) and r.get("url")
+                ]
+            if any(loaded_feeds.values()):
+                FEEDS = loaded_feeds
+        if isinstance(raw.get("signal_rss_feeds"), dict):
+            loaded_sig = {}
+            for cat, rows in raw["signal_rss_feeds"].items():
+                loaded_sig[cat] = [
+                    (r["name"], r.get("tier", ""), r["url"], r.get("lang", "en"), r.get("origin", "国际"), r.get("signal_type", "rumor"))
+                    for r in rows
+                    if isinstance(r, dict) and r.get("enabled", True) and r.get("url")
+                ]
+            SIGNAL_RSS_FEEDS = loaded_sig
+        if isinstance(raw.get("telegram_signal_channels"), list):
+            TELEGRAM_SIGNAL_CHANNELS = [
+                (r["name"], r.get("tier", ""), r["handle"], r.get("category", "military"), r.get("signal_type", "osint"))
+                for r in raw["telegram_signal_channels"]
+                if isinstance(r, dict) and r.get("enabled", True) and r.get("handle")
+            ]
+        if isinstance(raw.get("market_symbols"), list):
+            loaded_mkts = [
+                (r["name"], r["symbol"], int(r.get("decimals", 2)))
+                for r in raw["market_symbols"]
+                if isinstance(r, dict) and r.get("enabled", True) and r.get("symbol")
+            ]
+            if loaded_mkts:
+                MARKET_SYMBOLS = loaded_mkts
+    except Exception as e:
+        print(f"[WARN] Could not parse {SOURCES_PATH} ({e}); using built-in source defaults.", file=sys.stderr)
+
+
+load_sources_config()
 
 GEO_KEYWORDS = [
     (["台湾", "台灣", "台北", "台中", "高雄", "台積電", "台积电", "藍委", "綠委", "賴清德", "盧秀燕", "蔣萬安", "江啟臣", "國軍", "台美", "台股", "taiwan", "taipei", "strait"], "台湾", 23.8, 120.9),
@@ -430,7 +497,8 @@ def _normalize_block_line(tag_name, inner_html, plain_text):
         return f"- {t}"
     # Detect Chinese editorial section headings like "■ 11月游戏版号下发..."
     if re.match(r"^[■▪◆▎●]\s*\S", t) and len(t) <= 60:
-        return f"## {re.sub(r'^[■▪◆▎●]+\s*', '', t).strip()}"
+        clean_h = re.sub(r"^[■▪◆▎●]+\s*", "", t).strip()
+        return f"## {clean_h}"
     # Detect bold-only short paragraphs used as subheadings (<p><strong>Subheading</strong></p>)
     if tag_name == "p" and 4 <= len(t) <= 44 and not re.search(r"[。！？.!?]$", t):
         inner_stripped = re.sub(r"\s+", "", inner_html or "")
@@ -711,6 +779,7 @@ def infer_geo(text, category, origin_tag="国际"):
         return "台湾", 23.8, 120.9
 
     defaults = {
+        "ai": ("全球 AI 前沿", 37.4, -122.1),
         "military": ("全球安全热点", 34.0, 42.0),
         "politics": ("国际舞台", 46.2, 6.1),
         "finance": ("全球金融市场", 40.7, -74.0),
@@ -1218,11 +1287,13 @@ def fetch_polymarket_signals(limit=8):
             # Map tags/title to World Pulse category
             if any(k in tag_set or k in low_title for k in ("geopolitics", "war", "iran", "ukraine", "israel", "gaza", "russia", "taiwan", "military", "strike", "ceasefire")):
                 cat = "military"
+            elif any(k in tag_set or k in low_title for k in ("ai", "openai", "anthropic", "deepseek", "gemini", "claude", "gpt", "grok", "llm", "agi", "nvidia")):
+                cat = "ai"
             elif any(k in tag_set or k in low_title for k in ("fed", "fomc", "economy", "finance", "crypto", "bitcoin", "stocks", "tariff", "recession", "inflation", "interest rate", "ipo")):
                 cat = "finance"
             elif any(k in tag_set or k in low_title for k in ("gaming", "gta", "nintendo", "playstation", "xbox")):
                 cat = "gaming"
-            elif any(k in tag_set or k in low_title for k in ("ai", "openai", "tech", "apple", "tesla", "spacex", "oscars", "pop culture", "science")):
+            elif any(k in tag_set or k in low_title for k in ("tech", "apple", "tesla", "spacex", "oscars", "pop culture", "science")):
                 cat = "entertainment"
             else:
                 cat = "politics"
@@ -1384,13 +1455,67 @@ def fetch_anomaly_signals():
     return items
 
 
-def fetch_hackernews_signals(limit=3):
-    """Fetch high-score stories directly from official Hacker News Firebase API (never 502s)."""
+_HN_AI_HINTS = (
+    "llm", "gpt", "claude", "gemini", "deepseek", "qwen", "llama", "openai", "anthropic",
+    "hugging face", "huggingface", "ollama", "vllm", "diffusion", "transformer", "cuda",
+    "neural", "agentic", "ai agent", "reasoning model", "machine learning", "ai ", " ai",
+)
+
+
+def fetch_hf_papers_signals(limit=3):
+    """Fetch top community-upvoted AI research papers from Hugging Face Daily Papers API."""
+    items = []
+    try:
+        raw = http_get("https://huggingface.co/api/daily_papers?limit=12", timeout=11, accept="application/json, */*").decode("utf-8", "ignore")
+        papers = json.loads(raw) or []
+        papers.sort(key=lambda x: int((x.get("paper") or {}).get("upvotes") or 0), reverse=True)
+        for row in papers:
+            p = row.get("paper") or {}
+            pid = p.get("id") or ""
+            title = (row.get("title") or p.get("title") or "").strip()
+            summary = strip_html(row.get("summary") or p.get("summary") or "")
+            upvotes = int(p.get("upvotes") or 0)
+            if not pid or not title:
+                continue
+            pub_dt = parse_pub_datetime(row.get("publishedAt") or p.get("publishedAt") or "")
+            aid = hashlib.md5(f"hfpaper:{pid}".encode("utf-8")).hexdigest()[:12]
+            region_zh, lat, lon = infer_geo(f"{title} {summary}", "ai", "国际")
+            items.append(
+                {
+                    "id": aid,
+                    "category": "ai",
+                    "source": "HF Daily Papers",
+                    "source_tier": "Hugging Face 社区热门前沿论文",
+                    "origin_tag": "国际",
+                    "lang": "en",
+                    "url": f"https://huggingface.co/papers/{pid}",
+                    "published_cst": pub_dt.strftime("%m-%d %H:%M"),
+                    "published_date": pub_dt.strftime("%Y-%m-%d"),
+                    "published_ts": int(pub_dt.timestamp()),
+                    "region_zh": region_zh,
+                    "lat": lat,
+                    "lon": lon,
+                    "title_en": title[:140],
+                    "summary_en": f"Trending AI paper on Hugging Face ({upvotes} upvotes, arXiv:{pid}): {summary}"[:520],
+                    "is_unverified": True,
+                    "signal_type": "paper",
+                    "signal_label": SIGNAL_LABELS["paper"],
+                }
+            )
+            if len(items) >= limit:
+                break
+    except Exception as e:
+        print(f"[WARN] HF Daily Papers fetch failed: {e}", file=sys.stderr)
+    return items
+
+
+def fetch_hackernews_signals(limit=4):
+    """Fetch high-score stories directly from official Hacker News Firebase API (routing AI posts to ai channel)."""
     items = []
     try:
         ids = json.loads(
             http_get("https://hacker-news.firebaseio.com/v0/topstories.json", timeout=10, accept="application/json, */*").decode("utf-8", "ignore")
-        )[:18]
+        )[:22]
 
         def _get_item(hid):
             try:
@@ -1409,18 +1534,20 @@ def fetch_hackernews_signals(limit=3):
             score = int(st.get("score") or 0)
             title = (st.get("title") or "").strip()
             ts = int(st.get("time") or now_ts)
-            if score < 180 or not title or (now_ts - ts) > ACTIVE_WINDOW_HOURS * 3600:
+            if score < 160 or not title or (now_ts - ts) > ACTIVE_WINDOW_HOURS * 3600:
                 continue
             hn_url = f"https://news.ycombinator.com/item?id={st.get('id')}"
             ext_url = st.get("url") or hn_url
             comments = int(st.get("descendants") or 0)
             dt = datetime.datetime.fromtimestamp(ts, CST)
-            region_zh, lat, lon = infer_geo(title, "entertainment", "国际")
+            low_t = f" {title.lower()} "
+            eff_cat = "ai" if any(k in low_t for k in _HN_AI_HINTS) else "entertainment"
+            region_zh, lat, lon = infer_geo(title, eff_cat, "国际")
             aid = hashlib.md5(f"hn:{st.get('id')}".encode("utf-8")).hexdigest()[:12]
             items.append(
                 {
                     "id": aid,
-                    "category": "entertainment",
+                    "category": eff_cat,
                     "source": "Hacker News 热议",
                     "source_tier": "硅谷一线工程师爆料与讨论",
                     "origin_tag": "国际",
@@ -1447,7 +1574,7 @@ def fetch_hackernews_signals(limit=3):
 
 
 def fetch_all_signals(per_cat=4):
-    """Concurrently collect unverified early signals across all 4 classes, balanced per category."""
+    """Concurrently collect unverified early signals across all classes, balanced per category."""
     rss_tasks = []
     for cat, feed_list in SIGNAL_RSS_FEEDS.items():
         for row in feed_list:
@@ -1459,7 +1586,8 @@ def fetch_all_signals(per_cat=4):
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         fut_poly = ex.submit(fetch_polymarket_signals, 8)
         fut_anom = ex.submit(fetch_anomaly_signals)
-        fut_hn = ex.submit(fetch_hackernews_signals, 3)
+        fut_hn = ex.submit(fetch_hackernews_signals, 4)
+        fut_hf = ex.submit(fetch_hf_papers_signals, 3)
         fut_rss = [ex.submit(_fetch_one_signal_rss, t) for t in rss_tasks]
         fut_tg = [ex.submit(_fetch_one_telegram, t) for t in TELEGRAM_SIGNAL_CHANNELS]
 
@@ -1470,6 +1598,9 @@ def fetch_all_signals(per_cat=4):
             active_signal_sources.add(it["source"])
             raw_items.append(it)
         for it in fut_hn.result():
+            active_signal_sources.add(it["source"])
+            raw_items.append(it)
+        for it in fut_hf.result():
             active_signal_sources.add(it["source"])
             raw_items.append(it)
         for f in fut_rss:
@@ -1514,7 +1645,7 @@ def fetch_all_signals(per_cat=4):
             idx += 1
         selected.extend(cat_out)
 
-    total_sig_sources = sum(len(v) for v in SIGNAL_RSS_FEEDS.values()) + len(TELEGRAM_SIGNAL_CHANNELS) + 3
+    total_sig_sources = sum(len(v) for v in SIGNAL_RSS_FEEDS.values()) + len(TELEGRAM_SIGNAL_CHANNELS) + 4
     return selected, len(active_signal_sources), total_sig_sources
 
 
@@ -1522,8 +1653,8 @@ def _fetch_one_fulltext(article):
     """Fetch complete article text from its source URL when RSS only provided a short blurb."""
     url = article.get("url") or ""
     existing = sanitize_article_text((article.get("full_text_raw") or article.get("summary_en") or "").strip())
-    # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS) or articles already carrying structured multi-paragraph text
-    if not url or any(h in url for h in ("t.me/", "bsky.app/", "polymarket.com/", "ioda.inetintel", "earthquake.usgs.gov")):
+    # Skip short-form native feeds (Telegram, Bluesky, Polymarket, IODA, USGS, HF Papers) or articles already carrying structured multi-paragraph text
+    if not url or any(h in url for h in ("t.me/", "bsky.app/", "polymarket.com/", "ioda.inetintel", "earthquake.usgs.gov", "huggingface.co/papers/")):
         return existing
     if len(existing) >= 650 and "\n\n" in existing:
         return existing
@@ -1769,45 +1900,93 @@ def fetch_earth_snapshot():
     return snapshot
 
 
-def detect_llm_config():
+_TRADITIONAL_ZH_RE = re.compile(
+    r"[臺臺灣國會經濟體軍機際發電點車開關門問學實業廣東華視訊網說這個們與為時進動對於後從將應當現無氣長頭聲畫館鐵廠區變壓線條網聯處總報導採訪強調預計續寫]"
+)
+
+
+def _contains_traditional_zh(text):
+    """Detect whether Chinese text contains enough Traditional Chinese characters to warrant Trad->Simp conversion."""
+    if not text:
+        return False
+    return len(_TRADITIONAL_ZH_RE.findall(text[:2500])) >= 4
+
+
+def detect_llm_configs():
+    """Return ordered list of ALL configured LLM providers so runtime calls automatically fail over on 400/429/errors."""
+    cfgs = []
     if os.environ.get("GEMINI_API_KEY"):
-        return {
+        cfgs.append({
+            "name": "gemini",
             "provider": "gemini",
             "api_key": os.environ["GEMINI_API_KEY"].strip(),
             "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
-        }
+        })
     if os.environ.get("SILICONFLOW_API_KEY"):
-        return {
+        cfgs.append({
+            "name": "siliconflow",
             "provider": "openai",
             "api_key": os.environ["SILICONFLOW_API_KEY"].strip(),
             "base_url": "https://api.siliconflow.cn/v1",
             "model": os.environ.get("SILICONFLOW_MODEL", "Qwen/Qwen2.5-7B-Instruct").strip(),
-        }
+        })
     if os.environ.get("ZHIPU_API_KEY"):
-        return {
+        cfgs.append({
+            "name": "zhipu",
             "provider": "openai",
             "api_key": os.environ["ZHIPU_API_KEY"].strip(),
             "base_url": "https://open.bigmodel.cn/api/paas/v4",
             "model": os.environ.get("ZHIPU_MODEL", "glm-4-flash").strip(),
-        }
+        })
     if os.environ.get("GROQ_API_KEY"):
-        return {
+        cfgs.append({
+            "name": "groq",
             "provider": "openai",
             "api_key": os.environ["GROQ_API_KEY"].strip(),
             "base_url": "https://api.groq.com/openai/v1",
             "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip(),
-        }
+        })
     if os.environ.get("LLM_API_KEY") and os.environ.get("LLM_BASE_URL"):
-        return {
+        cfgs.append({
+            "name": "custom",
             "provider": "openai",
             "api_key": os.environ["LLM_API_KEY"].strip(),
             "base_url": os.environ["LLM_BASE_URL"].strip().rstrip("/"),
             "model": os.environ.get("LLM_MODEL", "gpt-4o-mini").strip(),
-        }
-    return None
+        })
+    return cfgs
 
 
-def call_llm_json(prompt, cfg):
+def detect_llm_config():
+    cfgs = detect_llm_configs()
+    return cfgs[0] if cfgs else None
+
+
+def detect_exec_llm_configs(cfgs):
+    """Build provider list for the high-value Executive Summary call (supports dedicated EXEC_LLM_* or stronger fallback first)."""
+    exec_cfgs = []
+    if os.environ.get("EXEC_LLM_API_KEY") and os.environ.get("EXEC_LLM_BASE_URL"):
+        exec_cfgs.append({
+            "name": "exec-custom",
+            "provider": "openai",
+            "api_key": os.environ["EXEC_LLM_API_KEY"].strip(),
+            "base_url": os.environ["EXEC_LLM_BASE_URL"].strip().rstrip("/"),
+            "model": os.environ.get("EXEC_LLM_MODEL", "gpt-4o-mini").strip(),
+        })
+    elif os.environ.get("EXEC_LLM_MODEL") and cfgs:
+        upgraded = dict(cfgs[0])
+        upgraded["model"] = os.environ["EXEC_LLM_MODEL"].strip()
+        exec_cfgs.append(upgraded)
+    # Prefer Gemini or Groq (70B) first for the single executive summary when multiple providers exist
+    preferred = [c for c in cfgs if c.get("name") in ("gemini", "groq")]
+    others = [c for c in cfgs if c not in preferred]
+    for c in preferred + others:
+        if c not in exec_cfgs:
+            exec_cfgs.append(c)
+    return exec_cfgs
+
+
+def _call_single_llm_json(prompt, cfg):
     if cfg["provider"] == "gemini":
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -1834,7 +2013,6 @@ def call_llm_json(prompt, cfg):
         try:
             res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=75)
         except urllib.error.HTTPError as he:
-            # Fallback if a custom provider does not accept response_format
             if he.code == 400:
                 body.pop("response_format", None)
                 res = http_post_json(url, body, headers={"Authorization": f"Bearer {cfg['api_key']}"}, timeout=75)
@@ -1849,8 +2027,23 @@ def call_llm_json(prompt, cfg):
     return json.loads(match.group(1) if match else cleaned)
 
 
-def call_llm_text(system_prompt, user_prompt, cfg, max_tokens=4096):
-    """Plain-text LLM call for full-article unabridged translation with 429 retry and 55s timeout."""
+def call_llm_json(prompt, cfg_or_list):
+    cfgs = cfg_or_list if isinstance(cfg_or_list, list) else [cfg_or_list]
+    last_err = None
+    for idx, cfg in enumerate(cfgs):
+        try:
+            return _call_single_llm_json(prompt, cfg)
+        except Exception as e:
+            last_err = e
+            if idx + 1 < len(cfgs):
+                print(
+                    f"[WARN] LLM JSON provider {cfg.get('name', cfg['model'])} failed ({e}); failing over to {cfgs[idx + 1].get('name', cfgs[idx + 1]['model'])}...",
+                    file=sys.stderr,
+                )
+    raise last_err
+
+
+def _call_single_llm_text(system_prompt, user_prompt, cfg, max_tokens=4096):
     for attempt in range(2):
         try:
             if cfg["provider"] == "gemini":
@@ -1882,6 +2075,23 @@ def call_llm_text(system_prompt, user_prompt, cfg, max_tokens=4096):
                 time.sleep(2.5)
                 continue
             raise
+
+
+def call_llm_text(system_prompt, user_prompt, cfg_or_list, max_tokens=4096):
+    """Plain-text LLM call for full-article unabridged translation with multi-provider failover."""
+    cfgs = cfg_or_list if isinstance(cfg_or_list, list) else [cfg_or_list]
+    last_err = None
+    for idx, cfg in enumerate(cfgs):
+        try:
+            return _call_single_llm_text(system_prompt, user_prompt, cfg, max_tokens=max_tokens)
+        except Exception as e:
+            last_err = e
+            if idx + 1 < len(cfgs):
+                print(
+                    f"[WARN] LLM text provider {cfg.get('name', cfg['model'])} failed ({e}); failing over to {cfgs[idx + 1].get('name', cfgs[idx + 1]['model'])}...",
+                    file=sys.stderr,
+                )
+    raise last_err
 
 
 def _split_paragraphs_for_translation(text, max_chars=3600):
@@ -2018,19 +2228,27 @@ def _build_article_prompt(chunk):
 }}"""
 
 
-def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=True):
-    if not cfg or not articles:
+def enrich_articles_with_ai(articles, cfgs, existing_cache=None, want_fulltext=True):
+    if not cfgs or not articles:
         return None
+    if isinstance(cfgs, dict):
+        cfgs = [cfgs]
 
     existing_cache = existing_cache or {}
     to_translate = []
     reused_count = 0
     for a in articles:
         prev = existing_cache.get(a["id"])
-        if prev and prev.get("fact_detail") and prev.get("context_impact") and prev.get("tldr"):
-            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text", "context_impact", "outlook_prediction", "terms"):
+        # Reuse cached AI enrichment even when context_impact/outlook_prediction were intentionally left empty ("")
+        if prev and prev.get("fact_detail") and prev.get("tldr") and (
+            prev.get("lang") == "zh" or prev.get("title_zh") != prev.get("title_en")
+        ):
+            for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text"):
                 if prev.get(k):
                     a[k] = prev[k]
+            a["context_impact"] = prev.get("context_impact") or ""
+            a["outlook_prediction"] = prev.get("outlook_prediction") or ""
+            a["terms"] = prev.get("terms") or []
             reused_count += 1
         else:
             to_translate.append(a)
@@ -2041,7 +2259,7 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
     for i in range(0, len(to_translate), 4):
         chunk = to_translate[i : i + 4]
         try:
-            out = call_llm_json(_build_article_prompt(chunk), cfg)
+            out = call_llm_json(_build_article_prompt(chunk), cfgs)
             for item in out.get("items", []):
                 if item.get("id"):
                     enriched_map[item["id"]] = item
@@ -2050,7 +2268,7 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
             for single in chunk:
                 time.sleep(1.0)
                 try:
-                    out = call_llm_json(_build_article_prompt([single]), cfg)
+                    out = call_llm_json(_build_article_prompt([single]), cfgs)
                     for item in out.get("items", []):
                         if item.get("id"):
                             enriched_map[item["id"]] = item
@@ -2095,29 +2313,30 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
         ai_full_queue = []
         for a in ordered_for_full:
             raw = (a.get("full_text_raw") or "").strip()
-            # Native Chinese sources (Mainland + TW/Global ZH): preserve full unabridged text immediately at 0 tokens!
-            if a.get("lang") == "zh" and len(raw) >= 120:
-                if not a.get("full_text_zh") or len(raw) > len(a.get("full_text_zh") or ""):
+            # Already has a solid Simplified Chinese full text in cache (skip re-translating unless cached text is still Traditional)
+            cached_ft = (a.get("full_text_zh") or "").strip()
+            if a.get("has_full_text") and len(cached_ft) >= 280 and not (a.get("origin_tag") == "台湾" and _contains_traditional_zh(cached_ft)):
+                full_done += 1
+                continue
+            # Mainland / already-Simplified Chinese sources: preserve full unabridged text immediately at 0 tokens!
+            if a.get("lang") == "zh" and len(raw) >= 120 and (a.get("origin_tag") == "国内" or not _contains_traditional_zh(raw)):
+                if not cached_ft or len(raw) > len(cached_ft):
                     a["full_text_zh"] = sanitize_article_text(raw)
                 a["has_full_text"] = True
                 full_done += 1
                 continue
-            # Already has a solid full translation in cache
-            if a.get("has_full_text") and len(a.get("full_text_zh") or "") >= 280:
-                full_done += 1
-                continue
             # Short native signals (Telegram / Bluesky / Polymarket) don't need extra full-text pass
-            if len(raw) < 280:
+            if len(raw) < 280 and a.get("lang") != "zh":
                 if not a.get("full_text_zh"):
                     a["full_text_zh"] = a.get("fact_detail") or raw
                     a["has_full_text"] = len(a["full_text_zh"]) >= 120
                 continue
-            if len(ai_full_queue) < MAX_FULLTEXT_CALLS:
+            if len(raw) >= 120 and len(ai_full_queue) < MAX_FULLTEXT_CALLS:
                 ai_full_queue.append(a)
 
         def _translate_one_full(art):
             try:
-                return art, translate_full_article_to_zh(art, cfg), None
+                return art, translate_full_article_to_zh(art, cfgs), None
             except Exception as exc:
                 return art, "", exc
 
@@ -2148,15 +2367,20 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
         official_only = [a for a in articles if not a.get("is_unverified")]
         brief_list = [
             f"[{a['id']}][{a['category']}/{a.get('origin_tag','')}] {a['title_zh']}：{a['tldr']}"
-            for a in official_only[:25]
+            for a in official_only[:30]
         ]
         exec_prompt = f"""基于今日国内外（含台湾）与全球军事、政治、金融、游戏及科技要闻，用【纯简体中文】编写高密度的「今日核心脉络」（绝不允许出现繁体字或简繁混杂）。
 
-【硬性写作要求 — 事实精准、拒绝空话与断句】
+【硬性写作要求 — 事实精准、严格对应领域、拒绝空话与断句】
 1. 严禁使用“关注XX布局”“关注政策影响”“迎来新动向”“聚焦XX进展”“值得留意”等无信息量套话！
 2. 严禁夸大事件进度：原文是“研议/计划/选定原型/讨论”就必须写“拟/研议/启动”，绝不能写成“已实施/已完成”！
 3. headline 用 16~26 字完整概括今日 2 条最重磅新闻（中间用“ · ”隔开），必须是完整通顺短语，绝不允许截断在半个词！
-4. threads 输出 4 条（每条 45~75 字），分别覆盖：军事地缘、资本芯片、两岸国内、游戏科技，说出【主体 + 具体事件 + 关键数字或直接后果】，并附对应 article_id。
+4. threads 输出 4 条（每条 45~75 字），严格对应以下领域并只从对应分类的条目中选取 article_id：
+   - 第1条 `AI前沿`：仅选 `[ai/...]` 条目（大模型发布、算力芯片、开源生态或 AI 监管突破）
+   - 第2条 `军事地缘`：仅选 `[military/...]` 或国际冲突 `[politics/...]` 条目
+   - 第3条 `资本市场`：仅选 `[finance/...]` 条目
+   - 第4条 `两岸科游`：仅选 `[/国内]`、`[/台湾]`、`[gaming/...]` 或 `[entertainment/...]` 条目
+   每条说出【主体 + 具体事件 + 关键数字或直接后果】，并附准确对应的 article_id。
 5. watchpoints 输出 3 条具体的未来 1~3 天触发事件/价格关口/时间节点（拒绝泛泛而谈）。
 
 新闻列表：
@@ -2179,7 +2403,8 @@ def enrich_articles_with_ai(articles, cfg, existing_cache=None, want_fulltext=Tr
     "具体节点/条件3"
   ]
 }}"""
-        return call_llm_json(exec_prompt, cfg)
+        exec_cfgs = detect_exec_llm_configs(cfgs)
+        return call_llm_json(exec_prompt, exec_cfgs)
     except Exception as e:
         print(f"[WARN] AI exec summary failed: {e}", file=sys.stderr)
         return None
@@ -2303,13 +2528,14 @@ def assign_featured(articles, per_cat_official=3, per_cat_signal=2):
 # Compatible byte-for-byte with browser Web Crypto API (crypto.subtle)
 # ---------------------------------------------------------------------------
 
-def _aes256_gcm_encrypt(plaintext_bytes, passphrase):
+def _aes256_gcm_encrypt(plaintext_bytes, passphrase, compress=True):
     salt = os.urandom(16)
     iv = os.urandom(12)
+    payload = gzip.compress(plaintext_bytes, compresslevel=6) if compress else plaintext_bytes
     key = hashlib.pbkdf2_hmac("sha256", passphrase.encode("utf-8"), salt, VAULT_ITERATIONS, dklen=32)
     try:
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-        ct = AESGCM(key).encrypt(iv, plaintext_bytes, None)
+        ct = AESGCM(key).encrypt(iv, payload, None)
     except ImportError:
         js = (
             "const c=require('crypto'),k=Buffer.from(process.argv[1],'base64'),"
@@ -2322,13 +2548,14 @@ def _aes256_gcm_encrypt(plaintext_bytes, passphrase):
         )
         proc = subprocess.run(
             ["node", "-e", js, base64.b64encode(key).decode("ascii"), base64.b64encode(iv).decode("ascii")],
-            input=plaintext_bytes,
+            input=payload,
             capture_output=True,
             check=True,
         )
         ct = base64.b64decode(proc.stdout.decode("ascii").strip())
     return {
-        "v": 1,
+        "v": 2 if compress else 1,
+        "enc": "gzip" if compress else "none",
         "alg": "AES-256-GCM",
         "kdf": "PBKDF2-SHA256",
         "iterations": VAULT_ITERATIONS,
@@ -2346,7 +2573,7 @@ def _aes256_gcm_decrypt(vault_obj, passphrase):
     key = hashlib.pbkdf2_hmac("sha256", passphrase.encode("utf-8"), salt, iters, dklen=32)
     try:
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-        return AESGCM(key).decrypt(iv, ct, None)
+        raw = AESGCM(key).decrypt(iv, ct, None)
     except ImportError:
         js = (
             "const c=require('crypto'),k=Buffer.from(process.argv[1],'base64'),"
@@ -2363,7 +2590,10 @@ def _aes256_gcm_decrypt(vault_obj, passphrase):
             capture_output=True,
             check=True,
         )
-        return proc.stdout
+        raw = proc.stdout
+    if vault_obj.get("enc") == "gzip" or (len(raw) >= 2 and raw[0] == 0x1F and raw[1] == 0x8B):
+        return gzip.decompress(raw)
+    return raw
 
 
 def load_private_vault(passphrase):
@@ -2385,11 +2615,11 @@ def save_private_vault(fulltext_map, passphrase, updated_at_cst):
         ensure_ascii=False,
         separators=(",", ":"),
     ).encode("utf-8")
-    encrypted = _aes256_gcm_encrypt(payload_bytes, passphrase)
+    encrypted = _aes256_gcm_encrypt(payload_bytes, passphrase, compress=True)
     VAULT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(VAULT_PATH, "w", encoding="utf-8") as f:
-        json.dump(encrypted, f, ensure_ascii=False, indent=2)
-    print(f"[OK] Wrote encrypted private full-text vault {VAULT_PATH} ({len(fulltext_map)} articles, {VAULT_PATH.stat().st_size} bytes)")
+        json.dump(encrypted, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"[OK] Wrote compressed AES-256-GCM vault {VAULT_PATH} ({len(fulltext_map)} articles, {VAULT_PATH.stat().st_size} bytes)")
 
 
 def load_existing_cache(passphrase=""):
@@ -2406,6 +2636,7 @@ def load_existing_cache(passphrase=""):
             continue
     # Restore previously translated full texts from encrypted private vault so incremental cache stays 0-token
     # Always re-sanitize restored vault text so stale boilerplate is scrubbed (and noise-only entries auto-refetch)
+    vault_map = {}
     if passphrase:
         vault_map = load_private_vault(passphrase)
         if vault_map:
@@ -2417,7 +2648,38 @@ def load_existing_cache(passphrase=""):
                     cache[aid]["has_full_text"] = True
                     restored += 1
             print(f"[INFO] Decrypted private vault into incremental cache: {restored}/{len(vault_map)} full articles")
-    return cache
+    return cache, vault_map
+
+
+def filter_pre_ai_articles(articles, existing_cache, now_cst):
+    """Drop already-archived stale articles (>48h) before AI calls to avoid wasting tokens and Actions time."""
+    now_ts = int(now_cst.timestamp())
+    active_cutoff = now_ts - ACTIVE_WINDOW_HOURS * 3600
+    grace_cutoff = now_ts - 72 * 3600
+
+    # Count fresh official articles per category so slow feeds (e.g. military) never starve
+    fresh_cat_counts = {}
+    for a in articles:
+        if not a.get("is_unverified") and infer_article_ts(a, now_cst) >= active_cutoff:
+            c = a.get("category")
+            fresh_cat_counts[c] = fresh_cat_counts.get(c, 0) + 1
+
+    kept = []
+    dropped = 0
+    for a in articles:
+        ts = infer_article_ts(a, now_cst)
+        if ts >= active_cutoff:
+            kept.append(a)
+        elif a.get("id") in existing_cache:
+            dropped += 1
+        elif not a.get("is_unverified") and ts >= grace_cutoff and fresh_cat_counts.get(a.get("category"), 0) < 6:
+            fresh_cat_counts[a.get("category")] = fresh_cat_counts.get(a.get("category"), 0) + 1
+            kept.append(a)
+        else:
+            dropped += 1
+    if dropped:
+        print(f"[INFO] Pre-AI stale filter dropped {dropped} expired (>48h) articles before translation")
+    return kept
 
 
 def load_json_articles(path):
@@ -2518,13 +2780,20 @@ def main():
 
     prev_briefing_articles = load_json_articles(OUT_PATH)
     prev_archive_articles = load_json_articles(ARCHIVE_PATH)
-    existing_cache = load_existing_cache(reader_passphrase)
+    existing_cache, prev_vault = load_existing_cache(reader_passphrase)
     articles, active_sources, total_sources = fetch_all_news(per_cat=10)
     print(f"[INFO] Fetched {len(articles)} live authoritative articles from {active_sources}/{total_sources} feeds")
 
     signal_articles, active_sig_sources, total_sig_sources = fetch_all_signals(per_cat=4)
     print(f"[INFO] Fetched {len(signal_articles)} unverified early signals from {active_sig_sources}/{total_sig_sources} sources")
     articles.extend(signal_articles)
+
+    # Pre-AI stale filtering + pre-AI dedup so we don't burn LLM calls on expired or duplicate stories
+    articles = filter_pre_ai_articles(articles, existing_cache, now_cst)
+    pre_dedup = len(articles)
+    articles = cluster_duplicate_stories(articles)
+    if len(articles) < pre_dedup:
+        print(f"[INFO] Pre-AI dedup merged stories: {pre_dedup} -> {len(articles)}")
 
     if want_fulltext:
         full_fetched = fetch_full_texts(articles, existing_cache)
@@ -2541,19 +2810,23 @@ def main():
         f"quakes={len(earth_snapshot['earthquakes'])}"
     )
 
-    cfg = detect_llm_config()
+    cfgs = detect_llm_configs()
     exec_summary = None
-    if cfg:
-        print(f"[INFO] Running free AI deep Chinese analysis via {cfg['provider']} ({cfg['model']})...")
-        exec_summary = enrich_articles_with_ai(articles, cfg, existing_cache, want_fulltext=want_fulltext)
+    if cfgs:
+        chain_desc = " -> ".join(f"{c.get('name', c['provider'])}({c['model']})" for c in cfgs)
+        print(f"[INFO] Running free AI deep Chinese analysis via {chain_desc}...")
+        exec_summary = enrich_articles_with_ai(articles, cfgs, existing_cache, want_fulltext=want_fulltext)
     else:
         print("[INFO] No LLM API key detected in env; reusing cached Chinese items.")
         for a in articles:
             prev = existing_cache.get(a["id"])
             if prev and prev.get("fact_detail"):
-                for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text", "context_impact", "outlook_prediction", "terms"):
+                for k in ("region_zh", "lat", "lon", "title_zh", "tldr", "fact_detail", "full_text_zh", "has_full_text"):
                     if prev.get(k):
                         a[k] = prev[k]
+                a["context_impact"] = prev.get("context_impact") or ""
+                a["outlook_prediction"] = prev.get("outlook_prediction") or ""
+                a["terms"] = prev.get("terms") or []
                 if not a.get("tldr"):
                     a["tldr"] = smart_tldr_fallback(a["fact_detail"], 54)
             else:
@@ -2577,10 +2850,11 @@ def main():
         a["terms"] = filter_article_terms(a.get("terms") or [], corpus)
         recalibrate_article_geo(a)
         a.pop("full_text_raw", None)
-        a.pop("is_soft_feature", None)
     before = len(articles)
     articles = cluster_duplicate_stories(articles)
     assign_featured(articles)
+    for a in articles:
+        a.pop("is_soft_feature", None)
     print(f"[INFO] Merged duplicate stories: {before} -> {len(articles)}")
 
     active_articles, archive_articles = split_active_and_archive(
@@ -2598,7 +2872,6 @@ def main():
     # Separate private unabridged full texts into AES-256-GCM vault and keep public JSONs 100% summary-compliant
     if reader_passphrase:
         vault_map = {}
-        prev_vault = load_private_vault(reader_passphrase)
         for pool in (active_articles, archive_articles):
             for a in pool:
                 aid = a.get("id")
@@ -2639,7 +2912,7 @@ def main():
         "active_window_hours": ACTIVE_WINDOW_HOURS,
         "archive_retention_days": ARCHIVE_RETENTION_DAYS,
         "archive_count": len(archive_articles),
-        "ai_enabled": bool(cfg),
+        "ai_enabled": bool(cfgs),
         "private_vault_enabled": bool(reader_passphrase),
         "executive_summary": exec_summary,
         "markets": markets,

@@ -10,8 +10,8 @@
   <title>WORLD PULSE · 全球情报速览</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
-  <link rel="apple-touch-icon" href="./assets/icon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=22" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./assets/styles.css?v=23" />
 </head>
 <body>
   <!-- Floating Toast & Pull-to-Refresh Indicator -->
@@ -84,10 +84,16 @@
             </div>
             <p class="hero-overview readable-area hidden" id="exec-overview"></p>
             <div class="hero-footer-row">
-              <button class="hero-expand-btn" id="btn-toggle-hero-more" aria-expanded="false">
-                <span id="hero-more-label">展开其余脉络与观察焦点</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
+              <div class="hero-footer-actions">
+                <button class="hero-expand-btn" id="btn-toggle-hero-more" aria-expanded="false">
+                  <span id="hero-more-label">展开其余脉络与观察焦点</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button class="hero-audio-btn" id="btn-hero-audio" title="语音播报今日核心脉络" aria-label="听今日简报">
+                  <span id="hero-audio-icon">🔊</span>
+                  <span id="hero-audio-label">听简报</span>
+                </button>
+              </div>
               <span class="hero-hint" id="hero-unread-hint"></span>
             </div>
           </div>
@@ -98,6 +104,7 @@
           <div class="sticky-nav-bar">
             <nav class="category-tabs" id="category-tabs" role="tablist">
               <button class="cat-tab active" data-cat="featured">推荐</button>
+              <button class="cat-tab" data-cat="ai">AI</button>
               <button class="cat-tab" data-cat="military">军事</button>
               <button class="cat-tab" data-cat="politics">政治</button>
               <button class="cat-tab" data-cat="finance">金融</button>
@@ -107,7 +114,8 @@
             </nav>
 
             <div class="nav-tools">
-              <button class="nav-tool-btn" id="btn-toggle-tools" title="搜索关键词" aria-label="搜索" aria-expanded="false">
+              <button class="nav-unread-btn" id="btn-unread-only" title="仅看未读报道" aria-pressed="false">未读</button>
+              <button class="nav-tool-btn" id="btn-toggle-tools" title="搜索与阅读工具" aria-label="搜索" aria-expanded="false">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
                 <span class="nav-tool-dot hidden" id="nav-tool-dot"></span>
               </button>
@@ -138,7 +146,7 @@
             </button>
           </div>
 
-          <!-- Collapsible Search Input Drawer -->
+          <!-- Collapsible Search Input & Quick Actions Drawer -->
           <div class="filter-drawer hidden" id="filter-drawer">
             <div class="toolbar-row">
               <div class="search-box">
@@ -147,6 +155,11 @@
                 <button class="search-clear-btn hidden" id="btn-clear-search" aria-label="清空搜索">✕</button>
               </div>
               <span class="feed-count-meta" id="feed-count-meta"></span>
+            </div>
+            <div class="drawer-quick-row">
+              <button class="drawer-action-pill" id="btn-mark-all-read" type="button">当前列表全标已读</button>
+              <button class="drawer-action-pill" id="btn-open-watchlist-cfg" type="button">配置关注词</button>
+              <div class="drawer-watch-tags" id="drawer-watch-tags"></div>
             </div>
           </div>
         </div>
@@ -190,7 +203,11 @@
         <div class="desktop-reader-topbar hidden" id="desktop-reader-topbar">
           <button class="sheet-back-btn" id="btn-desktop-back-digest">← 今日导读</button>
           <div class="reader-meta-pill" id="desktop-reader-meta"></div>
-          <button class="reader-save-icon-btn" id="btn-desktop-save" title="收藏" aria-label="收藏文章">☆</button>
+          <div class="reader-top-actions">
+            <button class="reader-tool-btn" id="btn-desktop-tts" title="语音朗读本篇" aria-label="语音朗读">🔊</button>
+            <button class="reader-tool-btn" id="btn-desktop-font" title="切换正文字号" aria-label="切换字号">Aa</button>
+            <button class="reader-save-icon-btn" id="btn-desktop-save" title="收藏" aria-label="收藏文章">☆</button>
+          </div>
         </div>
         <div class="reader-progress-track" aria-hidden="true">
           <div class="reader-progress-fill" id="desktop-progress-fill"></div>
@@ -227,7 +244,11 @@
         <div class="reader-topbar">
           <button class="sheet-back-btn" id="btn-close-reader" aria-label="返回简报">← 返回</button>
           <div class="reader-meta-pill" id="reader-meta-pill"></div>
-          <button class="reader-save-icon-btn" id="btn-reader-save" title="收藏" aria-label="收藏文章">☆</button>
+          <div class="reader-top-actions">
+            <button class="reader-tool-btn" id="btn-reader-tts" title="语音朗读本篇" aria-label="语音朗读">🔊</button>
+            <button class="reader-tool-btn" id="btn-reader-font" title="切换正文字号" aria-label="切换字号">Aa</button>
+            <button class="reader-save-icon-btn" id="btn-reader-save" title="收藏" aria-label="收藏文章">☆</button>
+          </div>
         </div>
         <div class="reader-progress-track" aria-hidden="true">
           <div class="reader-progress-fill" id="reader-progress-fill"></div>
@@ -282,6 +303,7 @@
             <span class="globe-legend-sub">虚圈 = 未证实前哨</span>
           </div>
           <div class="news-cat-legend" id="globe-cat-legend">
+            <button class="cat-legend-chip" data-news-cat="ai"><span class="gdot gdot-ai"></span>AI</button>
             <button class="cat-legend-chip" data-news-cat="military"><span class="gdot gdot-military"></span>军事</button>
             <button class="cat-legend-chip" data-news-cat="politics"><span class="gdot gdot-politics"></span>政治</button>
             <button class="cat-legend-chip" data-news-cat="finance"><span class="gdot gdot-finance"></span>金融</button>
@@ -372,8 +394,37 @@
           </select>
         </div>
 
+        <div class="settings-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="cfg-font-size">正文字号</label>
+            <select id="cfg-font-size" class="form-control">
+              <option value="sm">偏小（14.5px）</option>
+              <option value="md">标准（15.5px）</option>
+              <option value="lg">舒适大字（17px）</option>
+              <option value="xl">护眼特大（18.5px）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfg-line-height">正文行距</label>
+            <select id="cfg-line-height" class="form-control">
+              <option value="tight">紧凑（1.72）</option>
+              <option value="normal">标准（1.90）</option>
+              <option value="loose">宽松呼吸（2.08）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cfg-watchlist">我的关注关键词（逗号或空格分隔）</label>
+          <input id="cfg-watchlist" class="form-control" type="text" placeholder="如：英伟达, 台积电, 霍尔木兹, Switch" autocomplete="off" />
+          <label class="settings-check-row">
+            <input type="checkbox" id="cfg-watchlist-pin" checked />
+            <span>命中关注词的新闻自动置顶并标亮提示</span>
+          </label>
+        </div>
+
         <p class="settings-intro" style="margin-top:12px">
-          已内置 <strong>245+</strong> 个军事、政治、金融与科技大白话词条，阅读时轻点带点状底线的专业词即可 0 延迟秒懂。
+          已内置 <strong>245+</strong> 个军事、政治、金融与科技大白话词条，阅读时轻点带点状底线的专业词即可 0 延迟秒懂；移动端阅读器支持<strong>左右滑动</strong>切换上下篇。
         </p>
 
         <details class="settings-advanced" id="settings-advanced">
@@ -422,9 +473,9 @@
     </div>
   </div>
 
-  <script src="./assets/wave.js?v=22"></script>
-  <script src="./assets/globe.js?v=22"></script>
-  <script src="./assets/explainer.js?v=22"></script>
-  <script src="./assets/app.js?v=22"></script>
+  <script src="./assets/wave.js?v=23"></script>
+  <script src="./assets/globe.js?v=23"></script>
+  <script src="./assets/explainer.js?v=23"></script>
+  <script src="./assets/app.js?v=23"></script>
 </body>
 </html>

@@ -16,15 +16,16 @@
 - **手动同步最新简报**：您可随时点击页面右上角「刷新」图标，或在移动端页面顶部**下拉刷新**，立即同步云端最新一期简报。
 
 ### 2. 核心阅读与交互体验
-- **桌面双栏编辑室 × 移动端轻快单列**
+- **桌面双栏编辑室 × 移动端准原生单列**
   - **桌面与平板宽屏（`≥ 960px`）**：自动展开为双栏阅读布局——左侧速刷简报流，右侧常驻深读面板（未选文章时展示「今日核心脉络导读」与未来 1~3 天观察焦点，点击左侧任意条目即可在右侧顺畅深读与切换上下篇）。
-  - **手机竖屏**：精简首屏导读高度，打开即可直接浏览首屏新闻；支持自然下拉关闭抽屉与顶部阅读进度条。
-  - **报刊级视觉与双主题统一**：大标题、头条卡片与人物引语采用衬线字体层次，搭配 **暗夜暖炭** 与 **日间暖纸** 双主题（含 3D 地球仪画布同步切换配色）。
+  - **手机竖屏与手势**：精简首屏导读高度，支持自然下拉刷新、抽屉下拉关闭、阅读器内**左右滑动切换上下篇**、**正文字号与行距调节**、**单篇阅读进度自动记忆**以及 **「听简报 / 朗读正文」** 语音播报。
+  - **高效筛选与关注词**：支持「仅看未读」一键切换、「当前列表全标已读」、以及个人**关注关键词（Watchlist）**自动置顶并标亮命中报道。
+  - **报刊级视觉与双主题统一**：大标题、头条卡片与人物引语采用衬线字体层次，搭配 **暗夜暖炭** 与 **日间暖纸** 双主题（含 3D 地球仪画布同步切换配色，离屏或关闭抽屉自动暂停动画省电）。
 - **可交互全球行情条（5 日迷你走势 + 联动筛新闻）**
   - 顶部实时呈现标普 500、纳斯达克、现货黄金、WTI 原油、美元指数、比特币、美元/人民币及 **5 日迷你折线图**。
   - **点击任意行情胶囊**，即可一键筛选站内与该资产高度相关的今日及近期报道；默认遵循中文读者习惯的 **红涨绿跌**，您也可在「设置」中随时切换为美股「绿涨红跌」。
 - **清晰频道架构 × 常驻两岸与海外视角**
-  - 频道栏纯净聚焦 **推荐 / 军事 / 政治 / 金融 / 游戏 / 科娱 / 全部**；下方常驻 **全区域 / 国内 / 台湾 / 华语 / 海外** 地区视角筛选，右侧独立设有 **历史 / 收藏** 快捷入口。
+  - 频道栏纯净聚焦 **推荐 / AI / 军事 / 政治 / 金融 / 游戏 / 科娱 / 全部**；下方常驻 **全区域 / 国内 / 台湾 / 华语 / 海外** 地区视角筛选，右侧独立设有 **历史 / 收藏** 快捷入口。
   - 各领域提供 **`权威报道` | `● 传闻风声`** 二级切换——权威通讯社报道与未证实前哨风声（赔率异动、OSINT 开源情报、社区爆料）严格隔离，所有未证实条目均带有琥珀色虚线边框与顶部警示说明。
 - **合规公开摘要 × 可选私人加密全文（双视角架构）**
   - **公开访问默认合规**：列表呈现精炼速览，点进阅读器呈现高密度「事实概要」「背景与影响」「后续观察与推演」「同题多源」及「权威原文」直达链接，**公开 JSON 不存储第三方媒体完整全文**，充分尊重原媒体版权。
@@ -43,7 +44,8 @@
 
 ## 收录信源一览
 
-### 40 家两岸及海外权威媒体
+### 50 家 AI、两岸及海外权威媒体
+- **AI**：量子位 QbitAI、OpenAI News、Google DeepMind、Google AI Blog、Hugging Face Blog、TechCrunch AI、The Verge AI、Ars Technica AI、MIT Tech Review AI、The Decoder（外加 Hugging Face Daily Papers、Simon Willison、MarkTechPost、Ethan Mollick 及 Polymarket/HN AI 前哨）
 - **军事**：Defense News、Breaking Defense、USNI News、The War Zone、Defense One、Military Times
 - **政治**：中新网、中央社 CNA（政治 / 国际）、BBC 中文、德国之声中文、BBC World、The Guardian、Al Jazeera、France 24
 - **金融**：中新网财经、FT 中文网、中央社 CNA 财经、CNBC（Top / Markets / Economy）、BBC Business、Financial Times + 全球 7 大市场指数/大宗商品/汇率实时快照
@@ -69,23 +71,23 @@
 请点击页面右上角 **Fork**，将本仓库复制至您的个人 GitHub 账号下（`<您的用户名>/World-Pulse`）。
 
 ### 第二步：开启免费静态托管（任选其一）
-- **方式 A · GitHub Pages（最为便捷）**
+- **方式 A · GitHub Pages（推荐，零仓库膨胀）**
   1. 进入您 Fork 后的仓库 **Settings → Pages**。
-  2. Source 选择 `Deploy from a branch`，Branch 选择 `main` / `/(root)`，点击 **Save**。
+  2. Source 选择 `Deploy from a branch`，Branch 选择 **`gh-pages`** / `/(root)`，点击 **Save**（工作流每次会自动维护单提交滚动的 `gh-pages` 分支，`main` 分支保持纯代码不膨胀）。
   3. 约 1 分钟后，您即可通过 `https://<您的用户名>.github.io/World-Pulse/` 访问。
 - **方式 B · Cloudflare Workers / Pages（全球加速，绑定域名可直连）**
-  1. 登录免费的 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create application → Connect GitHub**，选择您 Fork 后的仓库（仓库根目录已附带 `wrangler.jsonc`，开箱即用）。
+  1. 登录免费的 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create application → Connect GitHub**，选择您 Fork 后的仓库并将生产分支设为 **`gh-pages`**（仓库根目录已附带 `wrangler.jsonc`，开箱即用）。
   2. 若需免代理直连访问，您可在项目 **Domains → Add Domain** 绑定个人域名。
 
-### 第三步：配置免费 AI 自动更新（每日 4 次，零费用）
-后台脚本内置**增量缓存**（已处理旧闻零重复消耗）、**全链路正文去噪**、**3 路并发全文直译**与 **7 分钟超时保护**，使用免费模型即可稳定运行：
+### 第三步：配置免费 AI 自动更新（每日 4 次，多模型容灾）
+后台脚本内置**可配置信源表（`data/sources.json`）**、**前置去重与 48h 过滤**、**增量缓存**、**多模型自动容灾回退**、`gzip + AES-256-GCM` 私人全文压缩加密与 **7 分钟超时保护**，使用免费模型即可稳定运行：
 
-1. 请前往以下任意一家平台免费注册并获取 API Key：
+1. 请前往以下任意一家（或多家组合容灾）免费注册并获取 API Key：
    - **智谱 BigModel（推荐，国内直连，`glm-4-flash` 永久免费）**：[智谱开放平台](https://open.bigmodel.cn/) → Secret 名称填写 `ZHIPU_API_KEY`
    - **Google Gemini**：[Google AI Studio](https://aistudio.google.com/apikey) → Secret 名称填写 `GEMINI_API_KEY`
    - **硅基流动 SiliconFlow**：Secret 名称填写 `SILICONFLOW_API_KEY`（默认免费 `Qwen/Qwen2.5-7B-Instruct`）
    - **Groq**：Secret 名称填写 `GROQ_API_KEY`
-   - **任意 OpenAI 兼容接口**：同时配置 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`
+   - **任意 OpenAI 兼容接口**：同时配置 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`（另可选配 `EXEC_LLM_MODEL` 为每日核心脉络单独指定更强模型）
 2. 打开您仓库的 **Settings → Secrets and variables → Actions → New repository secret**，填入上述 Key。
    - *(可选 · 私人完整全文模式)*：若您希望在保持公开页面合规的同时，为个人设备解锁完整不缩写中文译文，可额外新增 Secret `READER_PASSPHRASE`（自定义私人解锁口令），随后在网页右上角「设置 → 高级与站点所有者选项」中输入同一口令即可本机 AES-256 解密阅读；不配置则默认保持纯合规摘要模式。
 3. 前往仓库顶部 **Actions → Update Global Intelligence Briefing → Run workflow** 手动触发一次试跑。此后系统将在每日北京时间 **07:30 / 12:30 / 18:30 / 23:30** 全自动抓取、去噪清洗、更新地球态势并维护 14 天归档。
