@@ -1,0 +1,99 @@
+name: Update Global Intelligence Briefing
+
+on:
+  schedule:
+    # 每天北京时间 07:30, 12:30, 18:30, 23:30 自动刷新权威全球中文深度简报（完全免费）
+    - cron: '30 23,4,10,15 * * *'
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: '仅同步前端代码到 gh-pages（跳过本次抓取）'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-briefing
+  cancel-in-progress: false
+
+jobs:
+  update-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Hydrate incremental data cache from gh-pages
+        run: |
+          if git fetch --depth=1 origin gh-pages 2>/dev/null; then
+            for f in data/briefing.json data/archive.json data/fulltext.enc.json; do
+              if git cat-file -e "origin/gh-pages:$f" 2>/dev/null; then
+                git show "origin/gh-pages:$f" > "$f"
+                echo "[OK] Hydrated $f from origin/gh-pages"
+              fi
+            done
+          else
+            echo "[INFO] No origin/gh-pages branch yet; using baseline data from main."
+          fi
+
+      - name: Setup Python
+        if: github.event_name != 'push' && github.event.inputs.skip_fetch != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install optional AES-GCM crypto helper
+        if: github.event_name != 'push' && github.event.inputs.skip_fetch != 'true'
+        run: python -m pip install --quiet cryptography || true
+
+      - name: Fetch authoritative news & generate Chinese deep briefing
+        if: github.event_name != 'push' && github.event.inputs.skip_fetch != 'true'
+        env:
+          # 配置多个免费 API Key 可自动容灾回退（遇到 400 审核拦截或 429 限流自动切换备用模型）
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          # 可选：为每日核心脉络导读指定更强模型
+          EXEC_LLM_API_KEY: ${{ secrets.EXEC_LLM_API_KEY }}
+          EXEC_LLM_BASE_URL: ${{ secrets.EXEC_LLM_BASE_URL }}
+          EXEC_LLM_MODEL: ${{ secrets.EXEC_LLM_MODEL }}
+          # 可选：私人阅读口令，完整全文经 gzip + AES-256-GCM 加密存入 data/fulltext.enc.json
+          READER_PASSPHRASE: ${{ secrets.READER_PASSPHRASE }}
+        run: python scripts/fetch_and_analyze.py
+
+      - name: Publish single-commit rolling gh-pages branch (zero repo bloat)
+        run: |
+          STAGE_DIR="$(mktemp -d)"
+          tar --exclude='.git' --exclude='__pycache__' -cf - . | tar -xf - -C "$STAGE_DIR"
+          cd "$STAGE_DIR"
+          git init -q
+          git config user.name "world-pulse-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan gh-pages
+          git add -A
+          MSG="deploy: global briefing $(date -u +'%Y-%m-%d %H:%M UTC')"
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            MSG="deploy: sync frontend from main $(date -u +'%Y-%m-%d %H:%M UTC')"
+          fi
+          git commit -q -m "$MSG"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin gh-pages
+          echo "[OK] Published rolling single-commit gh-pages snapshot."

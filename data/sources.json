@@ -1,0 +1,110 @@
+{
+  "_comment": "WORLD PULSE 信源配置文件。可随时增删条目，或给单条添加 \"enabled\": false 临时停用。",
+  "feeds": {
+    "ai": [
+      { "name": "量子位 QbitAI", "tier": "国内权威 AI 媒体", "url": "https://www.qbitai.com/feed", "lang": "zh", "origin": "国内" },
+      { "name": "OpenAI News", "tier": "OpenAI 官方发布", "url": "https://openai.com/news/rss.xml", "lang": "en", "origin": "国际" },
+      { "name": "Google DeepMind", "tier": "DeepMind 官方博客", "url": "https://deepmind.google/blog/rss.xml", "lang": "en", "origin": "国际" },
+      { "name": "Google AI Blog", "tier": "Google AI 官方动态", "url": "https://blog.google/technology/ai/rss/", "lang": "en", "origin": "国际" },
+      { "name": "Hugging Face Blog", "tier": "开源大模型生态官方", "url": "https://huggingface.co/blog/feed.xml", "lang": "en", "origin": "国际" },
+      { "name": "TechCrunch AI", "tier": "硅谷 AI 行业与融资", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "lang": "en", "origin": "国际" },
+      { "name": "The Verge AI", "tier": "前沿 AI 产品与政策", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "lang": "en", "origin": "国际" },
+      { "name": "Ars Technica AI", "tier": "硬核 AI 技术与安全", "url": "https://arstechnica.com/ai/feed/", "lang": "en", "origin": "国际" },
+      { "name": "MIT Tech Review AI", "tier": "MIT 科技评论 AI", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed", "lang": "en", "origin": "国际" },
+      { "name": "The Decoder", "tier": "全球 AI 极速情报", "url": "https://the-decoder.com/feed/", "lang": "en", "origin": "国际" }
+    ],
+    "military": [
+      { "name": "Defense News", "tier": "权威防务媒体", "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml", "lang": "en", "origin": "国际" },
+      { "name": "Breaking Defense", "tier": "权威防务与军工", "url": "https://breakingdefense.com/feed/", "lang": "en", "origin": "国际" },
+      { "name": "USNI News", "tier": "美国海军学会新闻", "url": "https://news.usni.org/feed", "lang": "en", "origin": "国际" },
+      { "name": "The War Zone", "tier": "深度装备与战情", "url": "https://www.twz.com/feed", "lang": "en", "origin": "国际" },
+      { "name": "Defense One", "tier": "美国国安与防务", "url": "https://www.defenseone.com/rss/all/", "lang": "en", "origin": "国际" },
+      { "name": "Military Times", "tier": "美国防务动态", "url": "https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml", "lang": "en", "origin": "国际" }
+    ],
+    "politics": [
+      { "name": "中新网要闻", "tier": "中国新闻网", "url": "https://www.chinanews.com.cn/rss/scroll-news.xml", "lang": "zh", "origin": "国内" },
+      { "name": "中央社 CNA 政治", "tier": "台湾中央通讯社", "url": "https://feeds.feedburner.com/rsscna/politics", "lang": "zh", "origin": "台湾" },
+      { "name": "中央社 CNA 国际", "tier": "台湾中央通讯社", "url": "https://feeds.feedburner.com/rsscna/intworld", "lang": "zh", "origin": "台湾" },
+      { "name": "BBC 中文", "tier": "BBC 国际中文部", "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "lang": "zh", "origin": "华语国际" },
+      { "name": "德国之声中文", "tier": "DW 中文国际", "url": "https://rss.dw.com/xml/rss-chi-all", "lang": "zh", "origin": "华语国际" },
+      { "name": "BBC World", "tier": "BBC 国际部", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "lang": "en", "origin": "国际" },
+      { "name": "The Guardian", "tier": "英国卫报国际", "url": "https://www.theguardian.com/world/rss", "lang": "en", "origin": "国际" },
+      { "name": "Al Jazeera", "tier": "半岛电视台国际", "url": "https://www.aljazeera.com/xml/rss/all.xml", "lang": "en", "origin": "国际" },
+      { "name": "France 24", "tier": "法兰西 24 台", "url": "https://www.france24.com/en/rss", "lang": "en", "origin": "国际" }
+    ],
+    "finance": [
+      { "name": "中新网财经", "tier": "中国新闻网财经", "url": "https://www.chinanews.com.cn/rss/finance.xml", "lang": "zh", "origin": "国内" },
+      { "name": "FT 中文网", "tier": "英国金融时报中文", "url": "https://www.ftchinese.com/rss/feed", "lang": "zh", "origin": "华语国际" },
+      { "name": "中央社 CNA 财经", "tier": "台湾中央社财经", "url": "https://feeds.feedburner.com/rsscna/finance", "lang": "zh", "origin": "台湾" },
+      { "name": "CNBC Top", "tier": "CNBC 全球财经", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "lang": "en", "origin": "国际" },
+      { "name": "CNBC Markets", "tier": "CNBC 国际市场", "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html", "lang": "en", "origin": "国际" },
+      { "name": "CNBC Economy", "tier": "CNBC 宏观经济", "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "lang": "en", "origin": "国际" },
+      { "name": "BBC Business", "tier": "BBC 商业财经", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "lang": "en", "origin": "国际" },
+      { "name": "Financial Times", "tier": "英国金融时报", "url": "https://www.ft.com/rss/home", "lang": "en", "origin": "国际" }
+    ],
+    "gaming": [
+      { "name": "游研社", "tier": "国内深度游戏媒体", "url": "https://www.yystv.cn/rss/feed", "lang": "zh", "origin": "国内" },
+      { "name": "触乐", "tier": "国内权威游戏报道", "url": "https://www.chuapp.com/feed", "lang": "zh", "origin": "国内" },
+      { "name": "机核 GCORES", "tier": "国内游戏与次文化", "url": "https://www.gcores.com/rss", "lang": "zh", "origin": "国内" },
+      { "name": "巴哈姆特 GNN", "tier": "台湾权威游戏动漫", "url": "https://gnn.gamer.com.tw/rss.xml", "lang": "zh", "origin": "台湾" },
+      { "name": "4Gamers TW", "tier": "台湾游戏与电竞", "url": "https://www.4gamers.com.tw/rss/latest-news", "lang": "zh", "origin": "台湾" },
+      { "name": "IGN", "tier": "全球游戏资讯", "url": "https://feeds.feedburner.com/ign/all", "lang": "en", "origin": "国际" },
+      { "name": "PC Gamer", "tier": "全球 PC 游戏媒体", "url": "https://www.pcgamer.com/rss/", "lang": "en", "origin": "国际" },
+      { "name": "Eurogamer", "tier": "欧洲深度游戏评论", "url": "https://www.eurogamer.net/feed", "lang": "en", "origin": "国际" },
+      { "name": "Gematsu", "tier": "日系与主机游戏快讯", "url": "https://www.gematsu.com/feed", "lang": "en", "origin": "国际" }
+    ],
+    "entertainment": [
+      { "name": "IT之家", "tier": "国内科技数码快讯", "url": "https://www.ithome.com/rss/", "lang": "zh", "origin": "国内" },
+      { "name": "爱范儿", "tier": "国内前沿科技生活", "url": "https://www.ifanr.com/feed", "lang": "zh", "origin": "国内" },
+      { "name": "少数派", "tier": "数字效率与科技", "url": "https://sspai.com/feed", "lang": "zh", "origin": "国内" },
+      { "name": "The Verge", "tier": "前沿科技与流行文化", "url": "https://www.theverge.com/rss/index.xml", "lang": "en", "origin": "国际" },
+      { "name": "Ars Technica", "tier": "深度科技与科学", "url": "https://feeds.arstechnica.com/arstechnica/index", "lang": "en", "origin": "国际" },
+      { "name": "Variety", "tier": "好莱坞权威文娱", "url": "https://variety.com/feed/", "lang": "en", "origin": "国际" },
+      { "name": "BBC Sport", "tier": "BBC 国际体育", "url": "https://feeds.bbci.co.uk/sport/rss.xml", "lang": "en", "origin": "国际" },
+      { "name": "NASA IOTD", "tier": "NASA 每日天文", "url": "https://www.nasa.gov/feeds/iotd-feed/", "lang": "en", "origin": "国际" }
+    ]
+  },
+  "signal_rss_feeds": {
+    "ai": [
+      { "name": "Simon Willison", "tier": "一线 AI 工程深度观察", "url": "https://simonwillison.net/atom/everything/", "lang": "en", "origin": "国际", "signal_type": "rumor" },
+      { "name": "MarkTechPost", "tier": "开源模型与前沿研究快报", "url": "https://www.marktechpost.com/feed/", "lang": "en", "origin": "国际", "signal_type": "osint" },
+      { "name": "Ethan Mollick", "tier": "Bluesky AI 应用前沿实测", "url": "https://bsky.app/profile/emollick.bsky.social/rss", "lang": "en", "origin": "国际", "signal_type": "rumor" }
+    ],
+    "military": [
+      { "name": "OSINTtechnical", "tier": "Bluesky 开源防务情报", "url": "https://bsky.app/profile/osinttechnical.bsky.social/rss", "lang": "en", "origin": "国际", "signal_type": "osint" },
+      { "name": "Liveuamap", "tier": "地缘战情实时追踪", "url": "https://bsky.app/profile/liveuamap.com/rss", "lang": "en", "origin": "国际", "signal_type": "osint" }
+    ],
+    "politics": [
+      { "name": "BNO News", "tier": "突发前哨快讯", "url": "https://bsky.app/profile/bnonews.com/rss", "lang": "en", "origin": "国际", "signal_type": "osint" }
+    ],
+    "finance": [
+      { "name": "Unusual Whales", "tier": "华尔街异动前哨", "url": "https://bsky.app/profile/unusualwhales.bsky.social/rss", "lang": "en", "origin": "国际", "signal_type": "rumor" },
+      { "name": "ZeroHedge", "tier": "另类宏观与市场风声", "url": "https://feeds.feedburner.com/zerohedge/feed", "lang": "en", "origin": "国际", "signal_type": "rumor" }
+    ],
+    "gaming": [
+      { "name": "Insider Gaming", "tier": "游戏与硬件舅舅党爆料", "url": "https://insider-gaming.com/feed/", "lang": "en", "origin": "国际", "signal_type": "rumor" },
+      { "name": "Jason Schreier", "tier": "游戏行业内幕记者", "url": "https://bsky.app/profile/jasonschreier.bsky.social/rss", "lang": "en", "origin": "国际", "signal_type": "rumor" },
+      { "name": "Tom Warren", "tier": "微软与游戏圈内幕", "url": "https://bsky.app/profile/tomwarren.co.uk/rss", "lang": "en", "origin": "国际", "signal_type": "rumor" },
+      { "name": "VGC 爆料前哨", "tier": "游戏产业传闻追踪", "url": "https://www.videogameschronicle.com/feed/", "lang": "en", "origin": "国际", "signal_type": "rumor" }
+    ],
+    "entertainment": [
+      { "name": "9to5Mac 供应链", "tier": "苹果供应链与未发布硬件风声", "url": "https://9to5mac.com/feed/", "lang": "en", "origin": "国际", "signal_type": "rumor" }
+    ]
+  },
+  "telegram_signal_channels": [
+    { "name": "Clash Report", "tier": "Telegram 地缘冲突前哨", "handle": "clashreport", "category": "military", "signal_type": "osint" },
+    { "name": "OSINTdefender", "tier": "Telegram 全球开源防务", "handle": "OSINTdefender", "category": "military", "signal_type": "osint" },
+    { "name": "Bellum Acta", "tier": "Telegram 战情监控频道", "handle": "BellumActaNews", "category": "military", "signal_type": "osint" },
+    { "name": "Disclose.tv", "tier": "Telegram 全球突发风声", "handle": "disclosetv", "category": "politics", "signal_type": "osint" },
+    { "name": "Watcher.Guru", "tier": "Telegram 财经与加密速报", "handle": "WatcherGuru", "category": "finance", "signal_type": "osint" }
+  ],
+  "market_symbols": [
+    { "name": "标普500", "symbol": "^GSPC", "decimals": 2 },
+    { "name": "纳斯达克", "symbol": "^IXIC", "decimals": 2 },
+    { "name": "现货黄金", "symbol": "GC=F", "decimals": 1 },
+    { "name": "WTI原油", "symbol": "CL=F", "decimals": 2 },
+    { "name": "美元指数", "symbol": "DX-Y.NYB", "decimals": 2 },
+    { "name": "比特币", "symbol": "BTC-USD", "decimals": 0 },
+    { "name": "美元/人民币", "symbol": "CNY=X", "decimals": 4 }
+  ]
+}
